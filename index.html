@@ -293,14 +293,43 @@
 <!-- Golden Ratio Vertical Free-form Curves (38.2% and 61.8%) -->
 <svg class="fixed inset-0 w-full h-full pointer-events-none z-[5] opacity-[0.04]" preserveAspectRatio="none" viewBox="0 0 1440 900" xmlns="http://www.w3.org/2000/svg">
 <!-- φ line at 38.2% -->
-<path d="M550,0 C545,120 560,200 548,320 S540,480 555,600 S545,780 550,900" fill="none" stroke="#e9c176" stroke-width="1.5"/>
+<path id="phi-path-1" d="M550,0 C545,120 560,200 548,320 S540,480 555,600 S545,780 550,900" fill="none" stroke="#e9c176" stroke-width="1.5"/>
 <path d="M552,0 C558,150 542,280 555,400 S548,550 540,700 S560,820 553,900" fill="none" stroke="#e9c176" stroke-width="0.5" stroke-dasharray="4,8"/>
 <!-- φ line at 61.8% -->
-<path d="M890,0 C895,100 880,240 892,360 S900,500 885,640 S895,800 890,900" fill="none" stroke="#2c3e54" stroke-width="1.5"/>
+<path id="phi-path-2" d="M890,0 C895,100 880,240 892,360 S900,500 885,640 S895,800 890,900" fill="none" stroke="#2c3e54" stroke-width="1.5"/>
 <path d="M888,0 C882,130 898,260 885,400 S892,520 900,680 S880,800 888,900" fill="none" stroke="#2c3e54" stroke-width="0.5" stroke-dasharray="4,8"/>
 <!-- Intersection accent dots -->
 <circle cx="550" cy="345" r="3" fill="#e9c176" opacity="0.3"/>
 <circle cx="890" cy="556" r="3" fill="#2c3e54" opacity="0.3"/>
+</svg>
+<!-- Comet/shooting star overlay (scroll-linked, hidden until scroll) -->
+<svg id="phi-stars" class="fixed inset-0 w-full h-full pointer-events-none z-[6]" preserveAspectRatio="none" viewBox="0 0 1440 900" xmlns="http://www.w3.org/2000/svg" style="opacity:0;mix-blend-mode:screen">
+  <defs>
+    <linearGradient id="trail-grad-1" gradientUnits="userSpaceOnUse" x1="550" y1="0" x2="550" y2="0">
+      <stop offset="0%" stop-color="#e9c176" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#e9c176" stop-opacity="1"/>
+    </linearGradient>
+    <linearGradient id="trail-grad-2" gradientUnits="userSpaceOnUse" x1="890" y1="0" x2="890" y2="0">
+      <stop offset="0%" stop-color="#8bb4d6" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#8bb4d6" stop-opacity="0.9"/>
+    </linearGradient>
+    <filter id="comet-glow-1" x="-300%" y="-300%" width="700%" height="700%">
+      <feGaussianBlur stdDeviation="5" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="comet-glow-2" x="-300%" y="-300%" width="700%" height="700%">
+      <feGaussianBlur stdDeviation="4" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <!-- φ1 comet (gold) -->
+  <polyline id="comet1-trail" fill="none" stroke="url(#trail-grad-1)" stroke-width="3" stroke-linecap="round"/>
+  <circle id="comet1-glow" r="14" fill="#e9c176" opacity="0.45" filter="url(#comet-glow-1)"/>
+  <circle id="comet1-core" r="3" fill="#ffffff" opacity="1"/>
+  <!-- φ2 comet (blue-silver) -->
+  <polyline id="comet2-trail" fill="none" stroke="url(#trail-grad-2)" stroke-width="2.5" stroke-linecap="round"/>
+  <circle id="comet2-glow" r="11" fill="#8bb4d6" opacity="0.38" filter="url(#comet-glow-2)"/>
+  <circle id="comet2-core" r="2.5" fill="#ffffff" opacity="1"/>
 </svg>
 <!-- Section 1: Hero - Enhanced for AI/Tech Focus -->
 <section class="relative min-h-screen flex flex-col justify-center items-center px-10 pt-32 pb-20 overflow-hidden bg-gradient-to-b from-[#0e1a2a] via-[#152538] to-[#1c3048] text-white grain-dark">
@@ -311,7 +340,7 @@
 <div class="absolute top-[20%] left-[30%] w-[40%] h-[40%] rounded-full bg-indigo-400/5 blur-[120px]"></div>
 </div>
 <div class="relative z-10 max-w-6xl w-full text-center flex flex-col items-center">
-<span class="inline-block px-4 py-1.5 mb-8 rounded-full glass-card text-tertiary-fixed text-xs font-black tracking-[0.3em] uppercase">
+<span class="inline-block px-4 py-1.5 mb-8 rounded-full bg-tertiary-fixed/15 border border-tertiary-fixed/50 backdrop-blur-sm text-tertiary-fixed text-xs font-black tracking-[0.3em] uppercase">
                     Unlocking Universal Potential via AI
                 </span>
 <h1 class="text-4xl sm:text-6xl md:text-[7rem] font-headline font-extrabold tracking-tighter mb-8 leading-[0.95] text-balance">
@@ -916,5 +945,60 @@ if (el) {
     setTimeout(() => { el.textContent = phrases[idx]; el.style.opacity = 1; }, 400);
   }, 3000);
 }
+</script>
+<script>
+// Scroll-linked comet animation along φ golden-ratio lines
+(function () {
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  if (window.innerWidth < 768) return;
+
+  var TRAIL = 14, STEP = 0.018;
+
+  var starsSvg = document.getElementById('phi-stars');
+  var p1 = document.getElementById('phi-path-1');
+  var p2 = document.getElementById('phi-path-2');
+  if (!starsSvg || !p1 || !p2) return;
+
+  var len1 = p1.getTotalLength();
+  var len2 = p2.getTotalLength();
+
+  function updateComet(prefix, path, len, gradId, progress) {
+    var headDist = len * Math.min(progress, 0.98);
+    var pts = [];
+    for (var i = 0; i < TRAIL; i++) {
+      var d = Math.max(0, headDist - i * STEP * len);
+      pts.push(path.getPointAtLength(d));
+    }
+    document.getElementById(prefix + '-trail').setAttribute('points',
+      pts.map(function (p) { return p.x + ',' + p.y; }).join(' '));
+    var grad = document.getElementById(gradId);
+    if (grad) {
+      var tail = pts[pts.length - 1], head = pts[0];
+      grad.setAttribute('x1', tail.x); grad.setAttribute('y1', tail.y);
+      grad.setAttribute('x2', head.x); grad.setAttribute('y2', head.y);
+    }
+    document.getElementById(prefix + '-glow').setAttribute('cx', pts[0].x);
+    document.getElementById(prefix + '-glow').setAttribute('cy', pts[0].y);
+    document.getElementById(prefix + '-core').setAttribute('cx', pts[0].x);
+    document.getElementById(prefix + '-core').setAttribute('cy', pts[0].y);
+  }
+
+  var raf = null;
+  function tick() {
+    raf = null;
+    var docH = document.documentElement.scrollHeight - window.innerHeight;
+    var prog = docH > 0 ? window.scrollY / docH : 0;
+    var fade = Math.min(prog / 0.015, 1);
+    starsSvg.style.opacity = fade;
+    if (fade > 0) {
+      updateComet('comet1', p1, len1, 'trail-grad-1', prog);
+      updateComet('comet2', p2, len2, 'trail-grad-2', prog);
+    }
+  }
+
+  window.addEventListener('scroll', function () {
+    if (!raf) raf = requestAnimationFrame(tick);
+  }, { passive: true });
+})();
 </script>
 </body></html>
