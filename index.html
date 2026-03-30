@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 
-<html class="light" lang="en"><head>
+<html class="light overflow-x-hidden" lang="en"><head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
 <title>PeakMind Tech | AI Solutions for SMEs - Fluid Wisdom in Motion</title>
@@ -73,6 +73,7 @@
       }
     </script>
 <style>
+      html, body { max-width: 100%; overflow-x: hidden; }
       .material-symbols-outlined {
         font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
       }
@@ -146,11 +147,42 @@
       }
       @media (prefers-reduced-motion: reduce) {
         .animate-float, .animate-pulse { animation: none !important; }
-        .reveal { opacity: 1 !important; transform: none !important; }
+        .reveal, .stat-card { opacity: 1 !important; transform: none !important; }
         * { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
       }
-      #mobile-menu { display: none; }
-      #mobile-menu.open { display: flex; }
+      #mobile-menu {
+        display: flex;
+        flex-direction: column;
+        visibility: hidden;
+        opacity: 0;
+        transform: translateY(-8px);
+        transition:
+          opacity 0.25s cubic-bezier(0.23, 1, 0.32, 1),
+          transform 0.25s cubic-bezier(0.23, 1, 0.32, 1),
+          visibility 0s linear 0.25s;
+        pointer-events: none;
+      }
+      #mobile-menu.open {
+        visibility: visible;
+        opacity: 1;
+        transform: translateY(0);
+        transition:
+          opacity 0.25s cubic-bezier(0.23, 1, 0.32, 1),
+          transform 0.25s cubic-bezier(0.23, 1, 0.32, 1),
+          visibility 0s linear 0s;
+        pointer-events: auto;
+      }
+      #mobile-menu a,
+      #mobile-menu .px-4 {
+        opacity: 0;
+        transform: translateY(-4px);
+        transition: opacity 0.2s cubic-bezier(0.23,1,0.32,1), transform 0.2s cubic-bezier(0.23,1,0.32,1);
+      }
+      #mobile-menu.open a:nth-child(1) { opacity:1; transform:translateY(0); transition-delay:0.05s; }
+      #mobile-menu.open a:nth-child(2) { opacity:1; transform:translateY(0); transition-delay:0.09s; }
+      #mobile-menu.open a:nth-child(3) { opacity:1; transform:translateY(0); transition-delay:0.13s; }
+      #mobile-menu.open a:nth-child(4) { opacity:1; transform:translateY(0); transition-delay:0.17s; }
+      #mobile-menu.open .px-4          { opacity:1; transform:translateY(0); transition-delay:0.21s; }
       /* AI Typewriter */
       .typewriter { border-right: 2px solid #e9c176; white-space: nowrap; overflow: hidden; animation: blink 0.7s step-end infinite; }
       @keyframes blink { 50% { border-color: transparent; } }
@@ -160,13 +192,67 @@
       @keyframes pulse-ring { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.5; transform: scale(1.05); } }
       .flow-line { background: linear-gradient(180deg, #e9c176 0%, transparent 100%); }
       .ai-dots { background-image: radial-gradient(circle, rgba(233,193,118,0.1) 1px, transparent 1px); background-size: 24px 24px; }
+      /* --- UIUX Polish --- */
+      /* Scroll progress indicator */
+      #scroll-progress {
+        position: fixed; top: 0; left: 0; height: 3px; width: 0%;
+        background: linear-gradient(90deg, #e9c176, #d4af37);
+        z-index: 200; pointer-events: none;
+      }
+      /* Nav scroll state — more opaque when page is scrolled */
+      #nav-wrapper.scrolled .glass-nav {
+        background: rgba(255, 255, 255, 0.96);
+        box-shadow: 0 24px 64px rgba(0, 0, 0, 0.14);
+        transition: background 0.4s ease, box-shadow 0.4s ease;
+      }
+      /* Typewriter fade */
+      #ai-typewriter { transition: opacity 0.4s ease; }
+      /* Stat card stagger reveal */
+      .stat-card {
+        opacity: 0;
+        transform: translateY(24px);
+        transition: opacity 0.6s cubic-bezier(0.23,1,0.32,1), transform 0.6s cubic-bezier(0.23,1,0.32,1);
+      }
+      .stat-card.visible { opacity: 1; transform: translateY(0); }
+      .stat-card:nth-child(1) { transition-delay: 0s; }
+      .stat-card:nth-child(2) { transition-delay: 0.1s; }
+      .stat-card:nth-child(3) { transition-delay: 0.2s; }
+      .stat-card:nth-child(4) { transition-delay: 0.3s; }
+      /* Capabilities card enhanced hover */
+      #ai-capabilities .group {
+        transition: transform 0.3s cubic-bezier(0.23,1,0.32,1), box-shadow 0.3s ease, border-color 0.3s ease;
+      }
+      #ai-capabilities .group:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 14px 36px rgba(44,62,84,0.1);
+      }
+      #ai-capabilities .group .material-symbols-outlined {
+        display: block;
+        transition: transform 0.3s cubic-bezier(0.23,1,0.32,1), color 0.3s ease;
+      }
+      #ai-capabilities .group:hover .material-symbols-outlined {
+        transform: translateY(-5px) scale(1.18);
+      }
+      /* CTA button shimmer sweep */
+      .cta-btn { position: relative; overflow: hidden; }
+      .cta-btn::after {
+        content: ''; position: absolute; top: 0; left: -100%;
+        width: 55%; height: 100%;
+        background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+        transform: skewX(-20deg); pointer-events: none;
+      }
+      .cta-btn:hover::after { animation: cta-sweep 0.65s ease forwards; }
+      @keyframes cta-sweep { to { left: 160%; } }
     </style>
 </head>
 <body class="bg-surface font-body text-on-surface selection:bg-tertiary-fixed-dim selection:text-on-tertiary-fixed overflow-x-hidden">
+<!-- Scroll progress indicator -->
+<div id="scroll-progress" aria-hidden="true"></div>
 <!-- Skip to main content (a11y) -->
 <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[100] focus:bg-primary focus:text-white focus:px-4 focus:py-2 focus:rounded-lg">Skip to main content</a>
 <!-- Top Navigation Shell -->
-<nav class="fixed top-0 left-0 right-0 z-50 flex justify-between items-center px-4 md:px-8 py-3 glass-nav rounded-full mt-4 md:mt-6 mx-4 md:mx-auto max-w-5xl shadow-[0px_20px_40px_rgba(0,0,0,0.08)] font-manrope font-medium tracking-tight text-sm">
+<div id="nav-wrapper" class="fixed top-0 left-0 right-0 z-50 mt-4 md:mt-6 px-4 md:px-8">
+<nav class="w-full flex justify-between items-center px-4 md:px-8 py-3 glass-nav rounded-full shadow-[0px_20px_40px_rgba(0,0,0,0.08)] font-manrope font-medium tracking-tight text-sm">
 <a href="/" class="flex items-center gap-2 group cursor-pointer">
 <div class="w-8 h-8 rounded-lg overflow-hidden flex items-center justify-center bg-primary">
 <img alt="PeakMind Logo" class="w-6 h-6 object-contain filter invert" data-alt="Minimalist abstract logo representing two mountain peaks with a circular mind icon between them, clean white lines on dark navy background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD2eXm3cnwqSSIamNz0Xov7HzIhuDRqBPJqdn_qVC4B6YXlzqbzhv7STz-udEYGuQKTW8XGTFENv-XwYjS5dUTwVc_xf4SMIZabL5eedFBTjQbtMGeORVBn-Auyn-eEcqvLwIun_gH6Oju7G6T0yB_VV_1HmIMBy1pVfIS8ZZ45Xj9h9zRrHVc97x9R2_E-jwckBL7IzLDQcDTuwARobnsJjFbSJRduwBRMJr9v9sILfrbp6_Nyl1ijaanQIlpAermtE7vRXf_c0zPI"/>
@@ -186,13 +272,14 @@
 <a href="/about.html#contact" class="hidden md:inline-block bg-primary text-white px-6 py-2 rounded-full font-bold hover:scale-105 active:scale-95 transition-all duration-300 ease-out-quint shadow-lg cursor-pointer">
                 Connect
             </a>
-<button id="menu-toggle" class="md:hidden p-2 text-primary cursor-pointer" aria-label="Open menu" onclick="document.getElementById('mobile-menu').classList.toggle('open')">
-<span class="material-symbols-outlined text-2xl">menu</span>
+<button id="menu-toggle" class="md:hidden p-2 text-primary cursor-pointer" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu" onclick="toggleMobileMenu()">
+<span id="menu-icon" class="material-symbols-outlined text-2xl">menu</span>
 </button>
 </div>
 </nav>
+</div>
 <!-- Mobile Menu Dropdown (outside nav to preserve pill shape) -->
-<div id="mobile-menu" class="fixed top-[4.5rem] left-4 right-4 z-40 flex-col gap-1 py-3 glass-nav rounded-2xl shadow-[0px_20px_40px_rgba(0,0,0,0.12)] font-manrope font-medium tracking-tight text-sm md:hidden">
+<div id="mobile-menu" class="fixed top-[4.5rem] left-4 right-4 z-40 gap-1 py-3 glass-nav rounded-2xl shadow-[0px_20px_40px_rgba(0,0,0,0.12)] font-manrope font-medium tracking-tight text-sm md:hidden" aria-hidden="true">
 <a class="block text-center text-primary font-bold py-3 hover:bg-surface-container-low rounded-xl mx-2" href="/">Home</a>
 <a class="block text-center text-slate-500 py-3 hover:bg-surface-container-low rounded-xl mx-2" href="/services.html">Services</a>
 <a class="block text-center text-slate-500 py-3 hover:bg-surface-container-low rounded-xl mx-2" href="/portfolio.html">Portfolio</a>
@@ -206,14 +293,43 @@
 <!-- Golden Ratio Vertical Free-form Curves (38.2% and 61.8%) -->
 <svg class="fixed inset-0 w-full h-full pointer-events-none z-[5] opacity-[0.04]" preserveAspectRatio="none" viewBox="0 0 1440 900" xmlns="http://www.w3.org/2000/svg">
 <!-- φ line at 38.2% -->
-<path d="M550,0 C545,120 560,200 548,320 S540,480 555,600 S545,780 550,900" fill="none" stroke="#e9c176" stroke-width="1.5"/>
+<path id="phi-path-1" d="M550,0 C545,120 560,200 548,320 S540,480 555,600 S545,780 550,900" fill="none" stroke="#e9c176" stroke-width="1.5"/>
 <path d="M552,0 C558,150 542,280 555,400 S548,550 540,700 S560,820 553,900" fill="none" stroke="#e9c176" stroke-width="0.5" stroke-dasharray="4,8"/>
 <!-- φ line at 61.8% -->
-<path d="M890,0 C895,100 880,240 892,360 S900,500 885,640 S895,800 890,900" fill="none" stroke="#2c3e54" stroke-width="1.5"/>
+<path id="phi-path-2" d="M890,0 C895,100 880,240 892,360 S900,500 885,640 S895,800 890,900" fill="none" stroke="#2c3e54" stroke-width="1.5"/>
 <path d="M888,0 C882,130 898,260 885,400 S892,520 900,680 S880,800 888,900" fill="none" stroke="#2c3e54" stroke-width="0.5" stroke-dasharray="4,8"/>
 <!-- Intersection accent dots -->
 <circle cx="550" cy="345" r="3" fill="#e9c176" opacity="0.3"/>
 <circle cx="890" cy="556" r="3" fill="#2c3e54" opacity="0.3"/>
+</svg>
+<!-- Comet/shooting star overlay (scroll-linked, hidden until scroll) -->
+<svg id="phi-stars" class="fixed inset-0 w-full h-full pointer-events-none z-[6]" preserveAspectRatio="none" viewBox="0 0 1440 900" xmlns="http://www.w3.org/2000/svg" style="opacity:0;mix-blend-mode:screen">
+  <defs>
+    <linearGradient id="trail-grad-1" gradientUnits="userSpaceOnUse" x1="550" y1="0" x2="550" y2="0">
+      <stop offset="0%" stop-color="#e9c176" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#e9c176" stop-opacity="1"/>
+    </linearGradient>
+    <linearGradient id="trail-grad-2" gradientUnits="userSpaceOnUse" x1="890" y1="0" x2="890" y2="0">
+      <stop offset="0%" stop-color="#8bb4d6" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#8bb4d6" stop-opacity="0.9"/>
+    </linearGradient>
+    <filter id="comet-glow-1" x="-300%" y="-300%" width="700%" height="700%">
+      <feGaussianBlur stdDeviation="5" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="comet-glow-2" x="-300%" y="-300%" width="700%" height="700%">
+      <feGaussianBlur stdDeviation="4" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <!-- φ1 comet (gold) -->
+  <polyline id="comet1-trail" fill="none" stroke="url(#trail-grad-1)" stroke-width="3" stroke-linecap="round"/>
+  <circle id="comet1-glow" r="14" fill="#e9c176" opacity="0.45" filter="url(#comet-glow-1)"/>
+  <circle id="comet1-core" r="3" fill="#ffffff" opacity="1"/>
+  <!-- φ2 comet (blue-silver) -->
+  <polyline id="comet2-trail" fill="none" stroke="url(#trail-grad-2)" stroke-width="2.5" stroke-linecap="round"/>
+  <circle id="comet2-glow" r="11" fill="#8bb4d6" opacity="0.38" filter="url(#comet-glow-2)"/>
+  <circle id="comet2-core" r="2.5" fill="#ffffff" opacity="1"/>
 </svg>
 <!-- Section 1: Hero - Enhanced for AI/Tech Focus -->
 <section class="relative min-h-screen flex flex-col justify-center items-center px-10 pt-32 pb-20 overflow-hidden bg-gradient-to-b from-[#0e1a2a] via-[#152538] to-[#1c3048] text-white grain-dark">
@@ -224,7 +340,7 @@
 <div class="absolute top-[20%] left-[30%] w-[40%] h-[40%] rounded-full bg-indigo-400/5 blur-[120px]"></div>
 </div>
 <div class="relative z-10 max-w-6xl w-full text-center flex flex-col items-center">
-<span class="inline-block px-4 py-1.5 mb-8 rounded-full glass-card text-tertiary-fixed text-xs font-black tracking-[0.3em] uppercase">
+<span class="inline-block px-4 py-1.5 mb-8 rounded-full bg-tertiary-fixed/15 border border-tertiary-fixed/50 backdrop-blur-sm text-tertiary-fixed text-xs font-black tracking-[0.3em] uppercase">
                     Unlocking Universal Potential via AI
                 </span>
 <h1 class="text-4xl sm:text-6xl md:text-[7rem] font-headline font-extrabold tracking-tighter mb-8 leading-[0.95] text-balance">
@@ -270,10 +386,10 @@
 </div>
 </section>
 <!-- Transition: Hero dark → Mission light -->
-<div aria-hidden="true" class="relative w-full z-[4] grain-transition" style="margin-top:-12px;margin-bottom:-12px;height:100px">
-<svg class="w-full block" style="height:100px" viewBox="0 0 1440 100" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
-<rect width="1440" height="100" fill="#1c3048"/>
-<path d="M0,35 C360,95 540,15 890,70 S1200,25 1440,60 L1440,100 L0,100 Z" fill="#f5f2ee"/>
+<div aria-hidden="true" class="relative w-full z-[4] grain-transition" style="margin-top:-12px;margin-bottom:-12px;height:120px">
+<svg class="w-full block" style="height:120px" viewBox="0 0 1440 120" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+<rect width="1440" height="120" fill="#1c3048"/>
+<path d="M0,80 C300,15 520,105 780,28 S1150,95 1440,48 L1440,120 L0,120 Z" fill="#f5f2ee"/>
 </svg>
 </div>
 <!-- Section 2: Mission -->
@@ -319,7 +435,7 @@
 <div aria-hidden="true" class="relative w-full z-[4] grain-transition" style="margin-top:-12px;margin-bottom:-12px;height:100px">
 <svg class="w-full block" style="height:100px" viewBox="0 0 1440 100" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
 <rect width="1440" height="100" fill="#f5f2ee"/>
-<path d="M0,40 C200,92 600,8 900,65 S1200,18 1440,52 L1440,100 L0,100 Z" fill="#0e1a2a"/>
+<path d="M0,18 C160,82 340,12 500,72 C660,98 820,8 980,68 C1110,92 1290,22 1440,50 L1440,100 L0,100 Z" fill="#0e1a2a"/>
 </svg>
 </div>
 <!-- Section: AI Impact Stats -->
@@ -330,22 +446,22 @@
 <h2 class="text-3xl sm:text-5xl font-headline font-extrabold tracking-tighter">Real Results for Real Businesses</h2>
 </div>
 <div class="grid grid-cols-2 md:grid-cols-4 gap-6 md:gap-8">
-<div class="text-center p-6 rounded-2xl bg-white/5 border border-white/10">
-<div class="text-4xl md:text-5xl font-black text-tertiary-fixed mb-2 counter">340%</div>
+<div class="text-center p-6 rounded-2xl bg-white/5 border border-white/10 stat-card">
+<div class="text-4xl md:text-5xl font-black text-tertiary-fixed mb-2 counter" data-count="340" data-suffix="%">340%</div>
 <p class="text-xs sm:text-sm text-slate-400 uppercase tracking-widest font-bold">Efficiency Boost</p>
 <p class="text-xs text-slate-500 mt-2">Workflow Automation</p>
 </div>
-<div class="text-center p-6 rounded-2xl bg-white/5 border border-white/10">
-<div class="text-4xl md:text-5xl font-black text-tertiary-fixed mb-2 counter">50+</div>
+<div class="text-center p-6 rounded-2xl bg-white/5 border border-white/10 stat-card">
+<div class="text-4xl md:text-5xl font-black text-tertiary-fixed mb-2 counter" data-count="50" data-suffix="+">50+</div>
 <p class="text-xs sm:text-sm text-slate-400 uppercase tracking-widest font-bold">SMEs Onboarded</p>
 <p class="text-xs text-slate-500 mt-2">Across Industries</p>
 </div>
-<div class="text-center p-6 rounded-2xl bg-white/5 border border-white/10">
+<div class="text-center p-6 rounded-2xl bg-white/5 border border-white/10 stat-card">
 <div class="text-4xl md:text-5xl font-black text-tertiary-fixed mb-2 counter">&lt;2wk</div>
 <p class="text-xs sm:text-sm text-slate-400 uppercase tracking-widest font-bold">Time to Deploy</p>
 <p class="text-xs text-slate-500 mt-2">From Kickoff to Live</p>
 </div>
-<div class="text-center p-6 rounded-2xl bg-white/5 border border-white/10">
+<div class="text-center p-6 rounded-2xl bg-white/5 border border-white/10 stat-card">
 <div class="text-4xl md:text-5xl font-black text-tertiary-fixed mb-2 counter">24/7</div>
 <p class="text-xs sm:text-sm text-slate-400 uppercase tracking-widest font-bold">Always-On AI</p>
 <p class="text-xs text-slate-500 mt-2">Autonomous Intelligence</p>
@@ -354,15 +470,15 @@
 </div>
 </section>
 <!-- Transition: Stats dark → Process light -->
-<div aria-hidden="true" class="relative w-full z-[4] grain-transition" style="margin-top:-12px;margin-bottom:-12px;height:100px">
-<svg class="w-full block" style="height:100px" viewBox="0 0 1440 100" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
-<rect width="1440" height="100" fill="#1c3048"/>
-<path d="M0,30 C320,88 640,18 960,72 S1280,28 1440,55 L1440,100 L0,100 Z" fill="#f5f2ee"/>
+<div aria-hidden="true" class="relative w-full z-[4] grain-transition" style="margin-top:-12px;margin-bottom:-12px;height:90px">
+<svg class="w-full block" style="height:90px" viewBox="0 0 1440 90" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+<rect width="1440" height="90" fill="#1c3048"/>
+<path d="M0,68 C480,5 960,78 1440,28 L1440,90 L0,90 Z" fill="#f5f2ee"/>
 </svg>
 </div>
 <!-- Section: AI Deployment Process -->
-<section class="py-16 md:py-32 px-6 md:px-10 bg-[#f5f2ee] relative grain">
-<div class="max-w-6xl mx-auto">
+<section class="py-16 md:py-20 px-6 md:px-10 bg-[#f5f2ee] relative grain">
+<div class="max-w-7xl mx-auto">
 <div class="text-center mb-16">
 <span class="inline-block px-4 py-1.5 mb-6 rounded-full bg-primary/5 text-primary text-xs font-black tracking-[0.2em] uppercase">Our Process</span>
 <h2 class="text-3xl sm:text-5xl font-headline font-extrabold tracking-tighter text-primary mb-4">AI in 4 Steps</h2>
@@ -426,8 +542,16 @@
 </div>
 </section>
 
+<!-- Transition: Process light → Capabilities light -->
+<div aria-hidden="true" class="relative w-full z-[4] grain-transition" style="margin-top:-12px;margin-bottom:-12px;height:80px">
+<svg class="w-full block" style="height:80px" viewBox="0 0 1440 80" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+<rect width="1440" height="80" fill="#f5f2ee"/>
+<path d="M0,20 C200,72 500,8 800,55 C1000,75 1200,18 1440,42 L1440,80 L0,80 Z" fill="#f0ede9"/>
+</svg>
+</div>
+
 <!-- Section: AI Capabilities -->
-<section class="py-16 md:py-24 px-6 md:px-10 bg-[#f0ede9] relative grain">
+<section id="ai-capabilities" class="py-12 md:py-16 px-6 md:px-10 bg-[#f0ede9] relative grain">
 <div class="max-w-7xl mx-auto">
 <div class="text-center mb-16">
 <span class="inline-block px-4 py-1.5 mb-6 rounded-full bg-primary/5 text-primary text-xs font-black tracking-[0.2em] uppercase">AI Capabilities</span>
@@ -469,7 +593,7 @@
 </section>
 
 <!-- Section 3: Services (Bento / Pill Grid) -->
-<section class="py-16 md:py-32 px-6 md:px-10 bg-[#f0ede9] relative grain">
+<section class="py-12 md:py-20 px-6 md:px-10 bg-[#f0ede9] relative grain">
 <div class="max-w-7xl mx-auto">
 <div class="mb-20 text-center max-w-3xl mx-auto">
 <h2 class="text-5xl font-headline font-extrabold tracking-tighter text-primary mb-6">Celestial Spheres</h2>
@@ -529,10 +653,10 @@
 </div>
 </section>
 <!-- Transition: Celestial light → CTA dark -->
-<div aria-hidden="true" class="relative w-full z-[4] grain-transition" style="margin-top:-12px;margin-bottom:-12px;height:100px">
-<svg class="w-full block" style="height:100px" viewBox="0 0 1440 100" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
-<rect width="1440" height="100" fill="#f0ede9"/>
-<path d="M0,45 C250,88 550,12 850,62 S1150,18 1440,50 L1440,100 L0,100 Z" fill="#0e1a2a"/>
+<div aria-hidden="true" class="relative w-full z-[4] grain-transition" style="margin-top:-12px;margin-bottom:-12px;height:110px">
+<svg class="w-full block" style="height:110px" viewBox="0 0 1440 110" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+<rect width="1440" height="110" fill="#f0ede9"/>
+<path d="M0,12 C120,95 280,5 520,82 C720,108 950,15 1200,70 C1320,92 1400,38 1440,55 L1440,110 L0,110 Z" fill="#0e1a2a"/>
 </svg>
 </div>
 <!-- Section 4: Interactive CTA -->
@@ -549,7 +673,7 @@
                 </p>
 <div class="relative inline-block group">
 <div class="absolute -inset-8 bg-tertiary-fixed/30 blur-3xl rounded-full group-hover:bg-tertiary-fixed/50 transition-all duration-500"></div>
-<a href="/about.html#contact" class="relative inline-block px-10 py-5 sm:px-20 sm:py-8 bg-tertiary-fixed text-primary text-lg sm:text-2xl font-black rounded-full shadow-[0_20px_60px_rgba(233,193,118,0.4)] hover:scale-110 active:scale-95 transition-all duration-500 ease-out-quint glow-on-hover whitespace-nowrap">
+<a href="/about.html#contact" class="cta-btn relative inline-block px-10 py-5 sm:px-14 sm:py-6 bg-tertiary-fixed text-primary text-lg sm:text-2xl font-black rounded-full shadow-[0_20px_60px_rgba(233,193,118,0.4)] hover:scale-110 active:scale-95 transition-all duration-500 ease-out-quint glow-on-hover whitespace-nowrap overflow-hidden">
                         Begin Your Journey
                     </a>
 </div>
@@ -562,10 +686,10 @@
 </div>
 </section>
 <!-- Transition: CTA dark → Footer light -->
-<div aria-hidden="true" class="relative w-full z-[4] grain-transition" style="margin-top:-12px;margin-bottom:-12px;height:80px">
-<svg class="w-full block" style="height:80px" viewBox="0 0 1440 80" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
-<rect width="1440" height="80" fill="#1c3048"/>
-<path d="M0,25 C350,78 650,12 1000,58 S1280,18 1440,45 L1440,80 L0,80 Z" fill="#faf8f5"/>
+<div aria-hidden="true" class="relative w-full z-[4] grain-transition" style="margin-top:-12px;margin-bottom:-12px;height:70px">
+<svg class="w-full block" style="height:70px" viewBox="0 0 1440 70" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+<rect width="1440" height="70" fill="#1c3048"/>
+<path d="M0,48 C360,18 720,58 1080,22 C1260,8 1380,38 1440,32 L1440,70 L0,70 Z" fill="#faf8f5"/>
 </svg>
 </div>
 </main>
@@ -582,7 +706,7 @@
   <div class="text-slate-400 opacity-60">&copy; 2026 PeakMind Tech. Fluid Wisdom in Motion.</div>
 </div>
 <!-- Desktop: horizontal layout -->
-<div class="hidden md:flex justify-between items-center gap-4">
+<div class="hidden md:flex justify-between items-center gap-4 pr-24">
   <div class="whitespace-nowrap">&copy; 2026 PeakMind Tech. Fluid Wisdom in Motion.</div>
   <div class="flex gap-8">
     <a class="text-slate-400 hover:text-primary transition-colors" href="/about.html">About</a>
@@ -590,16 +714,86 @@
     <a class="text-slate-400 hover:text-primary transition-colors" href="/portfolio.html">Portfolio</a>
     <a class="text-slate-400 hover:text-primary transition-colors" href="/about.html#contact">Contact</a>
   </div>
-  <div class="flex gap-4">
-    <a class="w-10 h-10 flex items-center justify-center rounded-full border border-slate-200 hover:bg-primary hover:text-white transition-all" href="#">
-      <span class="material-symbols-outlined text-sm">public</span>
-    </a>
-    <a class="w-10 h-10 flex items-center justify-center rounded-full border border-slate-200 hover:bg-primary hover:text-white transition-all" href="#">
-      <span class="material-symbols-outlined text-sm">share</span>
-    </a>
-  </div>
 </div>
 </footer>
+<script>
+(function () {
+  var toggle = document.getElementById('menu-toggle');
+  var menu   = document.getElementById('mobile-menu');
+  var icon   = document.getElementById('menu-icon');
+  if (!toggle || !menu || !icon) return;
+
+  var _scrollY = 0;
+
+  function lockScroll() {
+    _scrollY = window.scrollY;
+    document.body.style.overflow = 'hidden';
+    document.body.style.position = 'fixed';
+    document.body.style.top = '-' + _scrollY + 'px';
+    document.body.style.width = '100%';
+  }
+
+  function unlockScroll() {
+    document.body.style.overflow = '';
+    document.body.style.position = '';
+    document.body.style.top = '';
+    document.body.style.width = '';
+    window.scrollTo(0, _scrollY);
+  }
+
+  function openMenu() {
+    menu.classList.add('open');
+    menu.setAttribute('aria-hidden', 'false');
+    toggle.setAttribute('aria-expanded', 'true');
+    toggle.setAttribute('aria-label', 'Close menu');
+    icon.textContent = 'close';
+    lockScroll();
+  }
+
+  function closeMenu() {
+    menu.classList.remove('open');
+    menu.setAttribute('aria-hidden', 'true');
+    toggle.setAttribute('aria-expanded', 'false');
+    toggle.setAttribute('aria-label', 'Open menu');
+    icon.textContent = 'menu';
+    unlockScroll();
+  }
+
+  window.toggleMobileMenu = function () {
+    menu.classList.contains('open') ? closeMenu() : openMenu();
+  };
+
+  // Esc close + focus trap
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && menu.classList.contains('open')) {
+      closeMenu(); toggle.focus(); return;
+    }
+    if (e.key === 'Tab' && menu.classList.contains('open')) {
+      var focusable = menu.querySelectorAll('a, button');
+      var first = focusable[0], last = focusable[focusable.length - 1];
+      if (e.shiftKey) {
+        if (document.activeElement === first) { e.preventDefault(); last.focus(); }
+      } else {
+        if (document.activeElement === last) { e.preventDefault(); first.focus(); }
+      }
+    }
+  });
+
+  // Close on link click
+  menu.querySelectorAll('a').forEach(function (link) {
+    link.addEventListener('click', function () { setTimeout(closeMenu, 120); });
+  });
+
+  // Close on outside click
+  document.addEventListener('click', function (e) {
+    if (menu.classList.contains('open') &&
+        !menu.contains(e.target) &&
+        !toggle.contains(e.target)) {
+      closeMenu();
+    }
+  });
+})();
+</script>
 <!-- Floating AI Assistant -->
 <div class="fixed bottom-6 right-6 z-50 group">
 <div class="absolute bottom-16 right-0 bg-white rounded-2xl p-4 shadow-2xl border border-slate-100 w-64 opacity-0 group-hover:opacity-100 transition-all duration-300 pointer-events-none">
@@ -676,15 +870,25 @@ const observer = new IntersectionObserver((entries) => {
 }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
 document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
 
-// Subtle parallax on scroll
+// Parallax + nav scroll state + scroll progress bar
+const navWrapper = document.getElementById('nav-wrapper');
+const progressBar = document.getElementById('scroll-progress');
 let parallaxTicking = false;
 window.addEventListener('scroll', () => {
   if (!parallaxTicking) {
     requestAnimationFrame(() => {
       const scrolled = window.pageYOffset;
+      // Parallax
       document.querySelectorAll('.parallax-slow').forEach(el => {
         el.style.transform = `translateY(${scrolled * 0.05}px)`;
       });
+      // Nav scroll state
+      if (navWrapper) navWrapper.classList.toggle('scrolled', scrolled > 40);
+      // Progress bar
+      if (progressBar) {
+        const docH = document.documentElement.scrollHeight - window.innerHeight;
+        progressBar.style.width = (docH > 0 ? (scrolled / docH * 100) : 0) + '%';
+      }
       parallaxTicking = false;
     });
     parallaxTicking = true;
@@ -692,6 +896,39 @@ window.addEventListener('scroll', () => {
 }, { passive: true });
 </script>
 <script>
+// Stat counter animation (scroll-triggered)
+(function() {
+  function animateCount(el) {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var target = parseInt(el.dataset.count);
+    var suffix = el.dataset.suffix || '';
+    if (!target) return;
+    var start = null, duration = 1400;
+    requestAnimationFrame(function step(ts) {
+      if (!start) start = ts;
+      var p = Math.min((ts - start) / duration, 1);
+      var ease = 1 - Math.pow(1 - p, 4); // ease-out-quart
+      el.textContent = Math.round(ease * target) + suffix;
+      if (p < 1) requestAnimationFrame(step);
+    });
+  }
+  var cards = Array.from(document.querySelectorAll('.stat-card'));
+  var delays = [0, 120, 240, 360];
+  var statObs = new IntersectionObserver(function(entries) {
+    entries.forEach(function(entry) {
+      if (!entry.isIntersecting) return;
+      var idx = cards.indexOf(entry.target);
+      entry.target.classList.add('visible');
+      var counterEl = entry.target.querySelector('.counter[data-count]');
+      if (counterEl) {
+        setTimeout(function() { animateCount(counterEl); }, (delays[idx] || 0) + 150);
+      }
+      statObs.unobserve(entry.target);
+    });
+  }, { threshold: 0.3 });
+  cards.forEach(function(el) { statObs.observe(el); });
+})();
+
 const phrases = [
   'Efficiency increased by 340%',
   'Customer response time: -82%',
@@ -708,5 +945,60 @@ if (el) {
     setTimeout(() => { el.textContent = phrases[idx]; el.style.opacity = 1; }, 400);
   }, 3000);
 }
+</script>
+<script>
+// Scroll-linked comet animation along φ golden-ratio lines
+(function () {
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  if (window.innerWidth < 768) return;
+
+  var TRAIL = 14, STEP = 0.018;
+
+  var starsSvg = document.getElementById('phi-stars');
+  var p1 = document.getElementById('phi-path-1');
+  var p2 = document.getElementById('phi-path-2');
+  if (!starsSvg || !p1 || !p2) return;
+
+  var len1 = p1.getTotalLength();
+  var len2 = p2.getTotalLength();
+
+  function updateComet(prefix, path, len, gradId, progress) {
+    var headDist = len * Math.min(progress, 0.98);
+    var pts = [];
+    for (var i = 0; i < TRAIL; i++) {
+      var d = Math.max(0, headDist - i * STEP * len);
+      pts.push(path.getPointAtLength(d));
+    }
+    document.getElementById(prefix + '-trail').setAttribute('points',
+      pts.map(function (p) { return p.x + ',' + p.y; }).join(' '));
+    var grad = document.getElementById(gradId);
+    if (grad) {
+      var tail = pts[pts.length - 1], head = pts[0];
+      grad.setAttribute('x1', tail.x); grad.setAttribute('y1', tail.y);
+      grad.setAttribute('x2', head.x); grad.setAttribute('y2', head.y);
+    }
+    document.getElementById(prefix + '-glow').setAttribute('cx', pts[0].x);
+    document.getElementById(prefix + '-glow').setAttribute('cy', pts[0].y);
+    document.getElementById(prefix + '-core').setAttribute('cx', pts[0].x);
+    document.getElementById(prefix + '-core').setAttribute('cy', pts[0].y);
+  }
+
+  var raf = null;
+  function tick() {
+    raf = null;
+    var docH = document.documentElement.scrollHeight - window.innerHeight;
+    var prog = docH > 0 ? window.scrollY / docH : 0;
+    var fade = Math.min(prog / 0.015, 1);
+    starsSvg.style.opacity = fade;
+    if (fade > 0) {
+      updateComet('comet1', p1, len1, 'trail-grad-1', prog);
+      updateComet('comet2', p2, len2, 'trail-grad-2', prog);
+    }
+  }
+
+  window.addEventListener('scroll', function () {
+    if (!raf) raf = requestAnimationFrame(tick);
+  }, { passive: true });
+})();
 </script>
 </body></html>
