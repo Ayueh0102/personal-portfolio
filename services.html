@@ -1,303 +1,512 @@
 <!DOCTYPE html>
-
-<html class="light" lang="en"><head>
+<html class="light overflow-x-hidden" lang="en">
+<head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>Services | PeakMind Tech (丘山科技)</title>
-<!-- Fonts -->
-<link href="https://fonts.googleapis.com" rel="preconnect"/>
-<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
-<!-- Icons -->
-<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
-<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
-<!-- Tailwind -->
+<title>Services | PeakMind Tech – Intelligence, Engineered for You</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%23020817'/><text x='16' y='22' font-size='18' text-anchor='middle' fill='%23e9c176' font-family='sans-serif' font-weight='bold'>P</text></svg>"/>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200;300;400;500;600;700;800&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
 <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
 <script id="tailwind-config">
-      tailwind.config = {
-        darkMode: "class",
-        theme: {
-          extend: {
-            colors: {
-              "surface-dim": "#d9dadb",
-              "on-secondary-container": "#785a1a",
-              "primary-container": "#1b263b",
-              "on-background": "#191c1d",
-              "on-error-container": "#93000a",
-              "error": "#ba1a1a",
-              "surface-bright": "#f8f9fa",
-              "on-tertiary-fixed-variant": "#574423",
-              "inverse-surface": "#2e3132",
-              "surface-container-high": "#e7e8e9",
-              "on-primary-fixed": "#101b30",
-              "on-surface-variant": "#45474d",
-              "secondary-container": "#fed488",
-              "on-secondary-fixed-variant": "#5d4201",
-              "on-tertiary-container": "#a28963",
-              "tertiary-container": "#332306",
-              "inverse-primary": "#bbc6e2",
-              "tertiary-fixed": "#fcdeb3",
-              "primary-fixed": "#d7e2ff",
-              "tertiary": "#1a0f00",
-              "on-primary-fixed-variant": "#3c475d",
-              "surface-container-low": "#f3f4f5",
-              "on-tertiary-fixed": "#271901",
-              "secondary-fixed": "#ffdea5",
-              "on-primary": "#ffffff",
-              "surface-container-highest": "#e1e3e4",
-              "on-primary-container": "#828da7",
-              "error-container": "#ffdad6",
-              "outline-variant": "#c5c6cd",
-              "surface-container-lowest": "#ffffff",
-              "outline": "#75777d",
-              "surface-tint": "#545e76",
-              "on-error": "#ffffff",
-              "surface-variant": "#e1e3e4",
-              "secondary-fixed-dim": "#e9c176",
-              "surface": "#f8f9fa",
-              "on-secondary-fixed": "#261900",
-              "background": "#f8f9fa",
-              "secondary": "#775a19",
-              "inverse-on-surface": "#f0f1f2",
-              "primary-fixed-dim": "#bbc6e2",
-              "on-tertiary": "#ffffff",
-              "on-surface": "#191c1d",
-              "primary": "#051125",
-              "tertiary-fixed-dim": "#dfc299",
-              "on-secondary": "#ffffff",
-              "surface-container": "#edeeef"
-            },
-            fontFamily: {
-              "headline": ["Manrope"],
-              "body": ["Inter"],
-              "label": ["Inter"]
-            },
-            borderRadius: {"DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem"},
-          },
+  tailwind.config = {
+    darkMode: "class",
+    theme: {
+      extend: {
+        colors: {
+          "primary": "#2c3e54","primary-deep": "#1e2d40","surface": "#f5f2ee",
+          "on-tertiary": "#ffffff","error-container": "#ffdad6","tertiary-fixed": "#e9c176",
+          "on-error-container": "#93000a","tertiary-fixed-dim": "#d4af37",
+          "surface-container-highest": "#e8e4df","on-tertiary-container": "#9a7d3f",
+          "on-primary-fixed-variant": "#4a5a6e","outline-variant": "#d1cdc8",
+          "surface-bright": "#f8f5f1","primary-container": "#354d66",
+          "secondary-container": "#ddd8d2","on-secondary-container": "#5c6a7a",
+          "secondary-fixed-dim": "#c2bdb7","on-error": "#ffffff","inverse-surface": "#3a3a3a",
+          "background": "#f5f2ee","surface-container-high": "#ece8e3","on-secondary": "#ffffff",
+          "on-secondary-fixed": "#1a2533","error": "#ba1a1a","surface-tint": "#6b7a8e",
+          "on-surface": "#2c2c2c","on-surface-variant": "#5a5a5a","on-background": "#2c2c2c",
+          "outline": "#8a8a8a","surface-dim": "#e0dcd7","primary-fixed": "#d7e2ff",
+          "surface-container-low": "#f0ede9","inverse-on-surface": "#f0f1f2",
+          "on-secondary-fixed-variant": "#4a5668","primary-fixed-dim": "#bbc6e2",
+          "surface-variant": "#ebe7e2","inverse-primary": "#bbc6e2",
+          "surface-container": "#eae6e1","surface-container-lowest": "#faf8f5",
+          "on-tertiary-fixed": "#3d2f12","on-primary-fixed": "#1a2535",
+          "on-tertiary-fixed-variant": "#7a6530","tertiary-container": "#4a3a1e","tertiary": "#2a1f0a"
         },
-      }
-    </script>
+        fontFamily: {
+          "headline": ["Manrope","sans-serif"],"body": ["Manrope","sans-serif"],"label": ["Manrope","sans-serif"]
+        },
+        borderRadius: {"DEFAULT": "1rem","lg": "2rem","xl": "3rem","full": "9999px"},
+      },
+    },
+  }
+</script>
 <style>
-        .material-symbols-outlined {
-            font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
-        }
-        .text-gradient-gold {
-            background: linear-gradient(135deg, #775a19 0%, #e9c176 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
-    </style>
+  html, body { max-width: 100%; overflow-x: hidden; }
+  .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+  .ease-out-quint { transition-timing-function: cubic-bezier(0.23, 1, 0.32, 1); }
+  .glass-card { background: rgba(255,255,255,0.65); backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px); border: 1px solid rgba(255,255,255,0.3); }
+  .glass-card-dark { background: rgba(255,255,255,0.08); backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px); border: 1px solid rgba(255,255,255,0.12); }
+  a:focus-visible, button:focus-visible { outline: 2px solid #e9c176; outline-offset: 2px; border-radius: 4px; }
+  .glass-nav { background: rgba(255,255,255,0.7); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); border: 1px solid rgba(255,255,255,0.4); }
+  .text-balance { text-wrap: balance; }
+  .neural-mesh { background-image: radial-gradient(circle at 2px 2px, rgba(255,255,255,0.04) 1px, transparent 0); background-size: 40px 40px; }
+  .card-3d { transition: transform 0.5s cubic-bezier(0.23,1,0.32,1), box-shadow 0.5s ease; transform-style: preserve-3d; perspective: 1000px; }
+  .card-3d:hover { transform: perspective(1000px) rotateY(-3deg) rotateX(3deg) translateZ(20px); box-shadow: 20px 20px 60px rgba(0,0,0,0.12), -5px -5px 20px rgba(255,255,255,0.6); }
+  .reveal { opacity: 0; transform: translateY(40px); transition: opacity 0.8s cubic-bezier(0.23,1,0.32,1), transform 0.8s cubic-bezier(0.23,1,0.32,1); }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+  .depth-shadow { box-shadow: 0 25px 50px -12px rgba(0,0,0,0.25), 0 0 0 1px rgba(255,255,255,0.1); }
+  @media (prefers-reduced-motion: reduce) {
+    .reveal, .stat-card { opacity: 1 !important; transform: none !important; }
+    * { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+  }
+  #mobile-menu { display: flex; flex-direction: column; visibility: hidden; opacity: 0; transform: translateY(-8px); transition: opacity 0.25s cubic-bezier(0.23,1,0.32,1), transform 0.25s cubic-bezier(0.23,1,0.32,1), visibility 0s linear 0.25s; pointer-events: none; }
+  #mobile-menu.open { visibility: visible; opacity: 1; transform: translateY(0); transition: opacity 0.25s cubic-bezier(0.23,1,0.32,1), transform 0.25s cubic-bezier(0.23,1,0.32,1), visibility 0s linear 0s; pointer-events: auto; }
+  #mobile-menu a, #mobile-menu .px-4 { opacity: 0; transform: translateY(-4px); transition: opacity 0.2s cubic-bezier(0.23,1,0.32,1), transform 0.2s cubic-bezier(0.23,1,0.32,1); }
+  #mobile-menu.open a:nth-child(1) { opacity:1; transform:translateY(0); transition-delay:0.05s; }
+  #mobile-menu.open a:nth-child(2) { opacity:1; transform:translateY(0); transition-delay:0.09s; }
+  #mobile-menu.open a:nth-child(3) { opacity:1; transform:translateY(0); transition-delay:0.13s; }
+  #mobile-menu.open a:nth-child(4) { opacity:1; transform:translateY(0); transition-delay:0.17s; }
+  #mobile-menu.open .px-4 { opacity:1; transform:translateY(0); transition-delay:0.21s; }
+  .pulse-ring { animation: pulse-ring 2s cubic-bezier(0.4,0,0.6,1) infinite; }
+  @keyframes pulse-ring { 0%,100% { opacity:1; transform:scale(1); } 50% { opacity:0.5; transform:scale(1.05); } }
+  #scroll-progress { position:fixed; top:0; left:0; height:3px; width:0%; background:linear-gradient(90deg,#e9c176,#d4af37); z-index:200; pointer-events:none; }
+  #nav-wrapper.scrolled .glass-nav { background:rgba(255,255,255,0.96); box-shadow:0 24px 64px rgba(0,0,0,0.14); transition:background 0.4s ease,box-shadow 0.4s ease; }
+  .stat-card { opacity:0; transform:translateY(24px); transition:opacity 0.6s cubic-bezier(0.23,1,0.32,1),transform 0.6s cubic-bezier(0.23,1,0.32,1); }
+  .stat-card.visible { opacity:1; transform:translateY(0); }
+  .stat-card:nth-child(1) { transition-delay:0s; }
+  .stat-card:nth-child(2) { transition-delay:0.1s; }
+  .stat-card:nth-child(3) { transition-delay:0.2s; }
+  .cta-btn { position:relative; overflow:hidden; }
+  .cta-btn::after { content:''; position:absolute; top:0; left:-100%; width:55%; height:100%; background:linear-gradient(90deg,transparent,rgba(255,255,255,0.3),transparent); transform:skewX(-20deg); pointer-events:none; }
+  .cta-btn:hover::after { animation:cta-sweep 0.65s ease forwards; }
+  @keyframes cta-sweep { to { left:160%; } }
+  /* Terminal card */
+  .terminal { background: #0d1b2a; border: 1px solid rgba(233,193,118,0.2); font-family: 'Courier New', monospace; }
+  .terminal-dot { width: 12px; height: 12px; border-radius: 50%; display: inline-block; }
+  /* Service card hover -->
+  .service-feature { transition: transform 0.3s cubic-bezier(0.23,1,0.32,1); }
+  .service-feature:hover { transform: translateX(6px); }
+</style>
 </head>
-<body class="bg-surface text-on-surface font-body selection:bg-secondary-container selection:text-on-secondary-container">
-<!-- TopNavBar -->
-<nav class="bg-white/80 dark:bg-[#051125]/80 backdrop-blur-xl docked full-width top-0 sticky z-50 shadow-sm dark:shadow-none">
-<div class="flex justify-between items-center max-w-7xl mx-auto px-6 py-4 w-full">
-<a href="/" class="flex items-center gap-3">
-<img alt="PeakMind Tech Logo" class="h-10 w-10" data-alt="minimalist geometric logo for a tech company in navy and white with sharp architectural lines" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBGJGvJMNahJkZAWsmUIlb2w197JRu9dZeiSWMARpyLWBy3KDuGXMkZSVbX7Gs52x7IYQOaZ2bNlhBqL5DJXNrF_4g1IRhOjv7iCcblzIVf6iEcIH9aED2_he2cCBTL-nQrDDMteF_27l2DOo3pSC-tIXVNNAwzJ6Ve8j7iDKtwJhp1Mp-nvOwLVVJQX6HgnLC5Esj0wf0vANVsxYZCI137RNRlhN8Cc1d4S_HFt3MlZXWMY-D-WtQVfdPwFR4m-1JjiUGF1mCKH4Dp"/>
-<span class="text-xl font-bold text-[#051125] dark:text-white tracking-tighter font-headline">PeakMind Tech</span>
-</a>
-<div class="hidden md:flex items-center gap-8 font-headline font-semibold tracking-tight">
-<a class="text-[#775a19] dark:text-[#775a19] border-b-2 border-[#775a19] pb-1" href="/services.html">Services</a>
-<a class="text-slate-600 dark:text-slate-300 hover:text-[#051125] dark:hover:text-white transition-colors" href="/portfolio.html">Portfolio</a>
-<a class="text-slate-600 dark:text-slate-300 hover:text-[#051125] dark:hover:text-white transition-colors" href="/about.html">About</a>
-<a class="text-slate-600 dark:text-slate-300 hover:text-[#051125] dark:hover:text-white transition-colors" href="/about.html#contact">Contact</a>
+<body class="bg-surface font-body text-on-surface selection:bg-tertiary-fixed-dim selection:text-on-tertiary-fixed overflow-x-hidden">
+
+<div id="scroll-progress" aria-hidden="true"></div>
+<a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[100] focus:bg-primary focus:text-white focus:px-4 focus:py-2 focus:rounded-lg">Skip to main content</a>
+
+<!-- Nav -->
+<div id="nav-wrapper" class="fixed top-0 left-0 right-0 z-50 mt-4 md:mt-6 px-4 md:px-8">
+  <nav class="w-full flex justify-between items-center px-4 md:px-8 py-3 glass-nav rounded-full shadow-[0px_20px_40px_rgba(0,0,0,0.08)] font-manrope font-medium tracking-tight text-sm">
+    <a href="/" class="flex items-center gap-2 group cursor-pointer">
+      <div class="w-8 h-8 rounded-lg overflow-hidden flex items-center justify-center bg-primary">
+        <img alt="PeakMind Logo" class="w-6 h-6 object-contain filter invert" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD2eXm3cnwqSSIamNz0Xov7HzIhuDRqBPJqdn_qVC4B6YXlzqbzhv7STz-udEYGuQKTW8XGTFENv-XwYjS5dUTwVc_xf4SMIZabL5eedFBTjQbtMGeORVBn-Auyn-eEcqvLwIun_gH6Oju7G6T0yB_VV_1HmIMBy1pVfIS8ZZ45Xj9h9zRrHVc97x9R2_E-jwckBL7IzLDQcDTuwARobnsJjFbSJRduwBRMJr9v9sILfrbp6_Nyl1ijaanQIlpAermtE7vRXf_c0zPI"/>
+      </div>
+      <span class="text-xl font-bold tracking-tighter text-primary">PeakMind Tech</span>
+    </a>
+    <div class="hidden md:flex items-center gap-8">
+      <a class="text-slate-500 hover:text-primary transition-colors hover:scale-105 transition-transform duration-300 ease-out-quint" href="/">Home</a>
+      <a class="text-primary font-bold border-b-2 border-primary pb-1 hover:scale-105 transition-transform duration-300 ease-out-quint" href="/services.html">Services</a>
+      <a class="text-slate-500 hover:text-primary transition-colors hover:scale-105 transition-transform duration-300 ease-out-quint" href="/portfolio.html">Portfolio</a>
+      <a class="text-slate-500 hover:text-primary transition-colors hover:scale-105 transition-transform duration-300 ease-out-quint" href="/about.html">About</a>
+    </div>
+    <div class="flex items-center gap-4">
+      <button class="p-2 text-slate-500 hover:text-primary transition-colors cursor-pointer" aria-label="Search">
+        <span class="material-symbols-outlined">search</span>
+      </button>
+      <a href="/about.html#contact" class="hidden md:inline-block bg-primary text-white px-6 py-2 rounded-full font-bold hover:scale-105 active:scale-95 transition-all duration-300 ease-out-quint shadow-lg cursor-pointer">Connect</a>
+      <button id="menu-toggle" class="md:hidden p-2 text-primary cursor-pointer" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu" onclick="toggleMobileMenu()">
+        <span id="menu-icon" class="material-symbols-outlined text-2xl">menu</span>
+      </button>
+    </div>
+  </nav>
 </div>
-<button class="bg-primary text-on-primary px-6 py-2.5 rounded hover:opacity-80 transition-all duration-300 scale-95 active:scale-90 font-headline font-bold text-sm uppercase tracking-wider">
-                Get a Consultation
-            </button>
+
+<!-- Mobile Menu -->
+<div id="mobile-menu" class="fixed top-[4.5rem] left-4 right-4 z-40 gap-1 py-3 glass-nav rounded-2xl shadow-[0px_20px_40px_rgba(0,0,0,0.12)] font-manrope font-medium tracking-tight text-sm md:hidden" aria-hidden="true">
+  <a class="block text-center text-slate-500 py-3 hover:bg-surface-container-low rounded-xl mx-2" href="/">Home</a>
+  <a class="block text-center text-primary font-bold py-3 hover:bg-surface-container-low rounded-xl mx-2" href="/services.html">Services</a>
+  <a class="block text-center text-slate-500 py-3 hover:bg-surface-container-low rounded-xl mx-2" href="/portfolio.html">Portfolio</a>
+  <a class="block text-center text-slate-500 py-3 hover:bg-surface-container-low rounded-xl mx-2" href="/about.html">About</a>
+  <div class="px-4 pt-1 pb-2">
+    <a class="block text-center bg-primary text-white py-3 rounded-full font-bold" href="/about.html#contact">Connect</a>
+  </div>
 </div>
-<div class="bg-gradient-to-r from-transparent via-[#775a19]/10 to-transparent h-[1px] w-full absolute bottom-0"></div>
-</nav>
-<main>
-<!-- Hero Section -->
-<header class="relative py-24 md:py-32 overflow-hidden bg-primary">
-<div class="absolute inset-0 opacity-20 pointer-events-none" style="background-image: radial-gradient(circle at 20% 30%, #775a19 0%, transparent 50%);"></div>
-<div class="max-w-7xl mx-auto px-6 relative z-10">
-<div class="max-w-3xl">
-<span class="inline-block px-3 py-1 bg-secondary-container text-on-secondary-container text-xs font-bold tracking-widest uppercase mb-6 rounded-sm">Our Expertise</span>
-<h1 class="text-5xl md:text-7xl font-headline font-extrabold text-on-primary tracking-tighter mb-8 leading-[1.1]">
-                        Architectural <span class="text-gradient-gold">Precision</span> <br/>for Modern Business.
-                    </h1>
-<p class="text-xl text-on-primary-container font-body leading-relaxed mb-10 max-w-2xl">
-                        At PeakMind Tech (丘山科技), we don't just provide services—we build the intellectual scaffolding that supports your transition into an AI-first economy.
-                    </p>
-</div>
-</div>
-</header>
-<!-- Service Section 1: AI Integration -->
-<section class="py-24 bg-surface">
-<div class="max-w-7xl mx-auto px-6 grid grid-cols-1 lg:grid-cols-12 gap-16 items-center">
-<div class="lg:col-span-7">
-<div class="bg-surface-container-low p-8 md:p-12 rounded-lg relative overflow-hidden group">
-<img alt="AI Automation Interface" class="w-full h-auto rounded shadow-2xl grayscale hover:grayscale-0 transition-all duration-700" data-alt="A clean, dark high-tech software interface showing neural network nodes and data flows in a sophisticated gold and navy palette" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBL5AiKMwtFzQdP57G7DJmUfilDOft9I_8o85M3nhOxEitE3brpGVgU8qdxxpLNzjwbl9jD3LzDXY6kBs45isDpj9KUPstVoMd3rTKpFGPz1FkyShVbGe15a8p8cSM8tIsH3taMn_ccZhCY2JeQfkwiit-u9zUJwfDWCjaPHrG2vLwrCWL1D0Cem0XHj4s7o74YlLH_qC42w6OSaQX-fTlQaXL2oWVjQB57xa3U1R3KG4kQ3jBYBJ555yvz8SbxB_qVO--o5wtMnvIr"/>
-<div class="absolute top-0 right-0 p-8">
-<span class="material-symbols-outlined text-secondary text-6xl opacity-20 group-hover:opacity-100 transition-opacity" data-icon="neurology">neurology</span>
-</div>
-</div>
-</div>
-<div class="lg:col-span-5">
-<h2 class="text-sm font-bold text-secondary tracking-[0.2em] uppercase mb-4">01 — Intelligence</h2>
-<h3 class="text-4xl font-headline font-bold text-primary mb-6 leading-tight">AI Integration &amp; Automation</h3>
-<p class="text-on-surface-variant mb-8 text-lg leading-relaxed">
-                        We specialize in custom LLM deployments and intelligent automation tailored for small-to-medium enterprises. Our goal is to ground ethereal AI concepts into practical, revenue-driving tools.
-                    </p>
-<ul class="space-y-6 mb-10">
-<li class="flex gap-4">
-<span class="material-symbols-outlined text-secondary" data-icon="token">token</span>
-<div>
-<h4 class="font-bold text-primary">Custom LLM Implementation</h4>
-<p class="text-sm text-on-surface-variant">Private, secure large language models trained on your proprietary data.</p>
-</div>
-</li>
-<li class="flex gap-4">
-<span class="material-symbols-outlined text-secondary" data-icon="auto_awesome">auto_awesome</span>
-<div>
-<h4 class="font-bold text-primary">Workflow Automation</h4>
-<p class="text-sm text-on-surface-variant">Eliminate repetitive tasks with AI-driven logic and seamless API integrations.</p>
-</div>
-</li>
-<li class="flex gap-4">
-<span class="material-symbols-outlined text-secondary" data-icon="insights">insights</span>
-<div>
-<h4 class="font-bold text-primary">Data Insight Chips</h4>
-<p class="text-sm text-on-surface-variant">Real-time business intelligence dashboards that highlight growth opportunities.</p>
-</div>
-</li>
-</ul>
-<button class="flex items-center gap-2 group text-primary font-bold tracking-tight">
-                        Explore AI Solutions
-                        <span class="material-symbols-outlined group-hover:translate-x-1 transition-transform" data-icon="arrow_forward">arrow_forward</span>
-</button>
-</div>
-</div>
+
+<main id="main-content" class="relative w-full z-[3]">
+
+<!-- φ lines SVG -->
+<svg class="fixed inset-0 w-full h-full pointer-events-none z-[5] opacity-[0.04]" preserveAspectRatio="none" viewBox="0 0 1440 900" xmlns="http://www.w3.org/2000/svg">
+  <path id="phi-path-1" d="M550,0 C545,120 560,200 548,320 S540,480 555,600 S545,780 550,900" fill="none" stroke="#e9c176" stroke-width="1.5"/>
+  <path d="M552,0 C558,150 542,280 555,400 S548,550 540,700 S560,820 553,900" fill="none" stroke="#e9c176" stroke-width="0.5" stroke-dasharray="4,8"/>
+  <path id="phi-path-2" d="M890,0 C895,100 880,240 892,360 S900,500 885,640 S895,800 890,900" fill="none" stroke="#2c3e54" stroke-width="1.5"/>
+  <path d="M888,0 C882,130 898,260 885,400 S892,520 900,680 S880,800 888,900" fill="none" stroke="#2c3e54" stroke-width="0.5" stroke-dasharray="4,8"/>
+  <circle cx="550" cy="345" r="3" fill="#e9c176" opacity="0.3"/>
+  <circle cx="890" cy="556" r="3" fill="#2c3e54" opacity="0.3"/>
+</svg>
+<!-- Comet overlay -->
+<svg id="phi-stars" class="fixed inset-0 w-full h-full pointer-events-none z-[6]" preserveAspectRatio="none" viewBox="0 0 1440 900" xmlns="http://www.w3.org/2000/svg" style="opacity:0;mix-blend-mode:screen">
+  <defs>
+    <linearGradient id="trail-grad-1" gradientUnits="userSpaceOnUse" x1="550" y1="0" x2="550" y2="0"><stop offset="0%" stop-color="#e9c176" stop-opacity="0"/><stop offset="100%" stop-color="#e9c176" stop-opacity="1"/></linearGradient>
+    <linearGradient id="trail-grad-2" gradientUnits="userSpaceOnUse" x1="890" y1="0" x2="890" y2="0"><stop offset="0%" stop-color="#8bb4d6" stop-opacity="0"/><stop offset="100%" stop-color="#8bb4d6" stop-opacity="0.9"/></linearGradient>
+    <filter id="comet-glow-1" x="-300%" y="-300%" width="700%" height="700%"><feGaussianBlur stdDeviation="5" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+    <filter id="comet-glow-2" x="-300%" y="-300%" width="700%" height="700%"><feGaussianBlur stdDeviation="4" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  </defs>
+  <polyline id="comet1-trail" fill="none" stroke="url(#trail-grad-1)" stroke-width="3" stroke-linecap="round"/>
+  <circle id="comet1-glow" r="14" fill="#e9c176" opacity="0.45" filter="url(#comet-glow-1)"/>
+  <circle id="comet1-core" r="3" fill="#ffffff" opacity="1"/>
+  <polyline id="comet2-trail" fill="none" stroke="url(#trail-grad-2)" stroke-width="2.5" stroke-linecap="round"/>
+  <circle id="comet2-glow" r="11" fill="#8bb4d6" opacity="0.38" filter="url(#comet-glow-2)"/>
+  <circle id="comet2-core" r="2.5" fill="#ffffff" opacity="1"/>
+</svg>
+
+<!-- Section 1: Hero -->
+<section class="relative min-h-[72vh] flex flex-col justify-center items-center px-6 md:px-10 pt-32 pb-20 overflow-hidden bg-gradient-to-b from-[#0e1a2a] via-[#152538] to-[#1c3048] text-white grain-dark">
+  <div class="absolute inset-0 z-0 neural-mesh">
+    <div class="absolute top-[-15%] right-[-5%] w-[65%] h-[90%] rounded-full bg-blue-400/8 blur-[180px]"></div>
+    <div class="absolute bottom-0 left-[-5%] w-[50%] h-[60%] rounded-full bg-tertiary-fixed/6 blur-[150px]"></div>
+  </div>
+  <div class="relative z-10 max-w-4xl w-full text-center flex flex-col items-center">
+    <span class="inline-block px-4 py-1.5 mb-8 rounded-full bg-tertiary-fixed/15 border border-tertiary-fixed/50 backdrop-blur-sm text-tertiary-fixed text-xs font-black tracking-[0.3em] uppercase">What We Do</span>
+    <h1 class="text-4xl sm:text-6xl md:text-7xl font-headline font-extrabold tracking-tighter mb-6 leading-[0.95] text-balance">
+      Intelligence,<br/>
+      <span class="bg-clip-text text-transparent bg-gradient-to-r from-white via-tertiary-fixed to-tertiary-fixed-dim">Engineered for You</span>
+    </h1>
+    <p class="text-lg md:text-xl text-white/70 font-light max-w-2xl leading-relaxed text-balance mb-10">
+      From deep-learning pipelines to resilient digital infrastructure — we architect the intelligence layer your business deserves.
+    </p>
+    <!-- 3 service pills -->
+    <div class="flex flex-wrap justify-center gap-3">
+      <a href="#ai-integration" class="px-5 py-2 rounded-full glass-card-dark text-white/90 text-sm font-semibold hover:border-tertiary-fixed/40 transition-all hover:scale-105">
+        <span class="material-symbols-outlined text-tertiary-fixed text-base align-[-3px] mr-1">neurology</span>AI Integration
+      </a>
+      <a href="#web-dev" class="px-5 py-2 rounded-full glass-card-dark text-white/90 text-sm font-semibold hover:border-tertiary-fixed/40 transition-all hover:scale-105">
+        <span class="material-symbols-outlined text-tertiary-fixed text-base align-[-3px] mr-1">code</span>Web Development
+      </a>
+      <a href="#security" class="px-5 py-2 rounded-full glass-card-dark text-white/90 text-sm font-semibold hover:border-tertiary-fixed/40 transition-all hover:scale-105">
+        <span class="material-symbols-outlined text-tertiary-fixed text-base align-[-3px] mr-1">security</span>Security
+      </a>
+    </div>
+  </div>
 </section>
-<!-- Service Section 2: Web Dev (Asymmetric Layout) -->
-<section class="py-24 bg-surface-container-low">
-<div class="max-w-7xl mx-auto px-6">
-<div class="flex flex-col lg:flex-row gap-16 items-start">
-<div class="lg:w-1/2 lg:sticky lg:top-32">
-<h2 class="text-sm font-bold text-secondary tracking-[0.2em] uppercase mb-4">02 — Experience</h2>
-<h3 class="text-4xl font-headline font-bold text-primary mb-6 leading-tight">Bespoke Web Development</h3>
-<p class="text-on-surface-variant mb-10 text-lg leading-relaxed">
-                            We build digital gateways that reflect the prestige of your brand. From high-conversion e-commerce platforms to secure corporate portals, our code is as elegant as our design.
-                        </p>
-<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-<div class="p-6 bg-surface-container-lowest border-b-2 border-transparent hover:border-secondary transition-all">
-<span class="material-symbols-outlined text-primary mb-4" data-icon="shopping_bag">shopping_bag</span>
-<h4 class="font-bold mb-2">E-commerce</h4>
-<p class="text-sm text-on-surface-variant">Scalable, lightning-fast shopping experiences.</p>
+
+<!-- Transition: Hero dark → AI Integration light -->
+<div aria-hidden="true" class="relative w-full z-[4] grain-transition" style="margin-top:-12px;margin-bottom:-12px;height:120px">
+  <svg class="w-full block" style="height:120px" viewBox="0 0 1440 120" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+    <rect width="1440" height="120" fill="#1c3048"/>
+    <path d="M0,80 C300,15 520,105 780,28 S1150,95 1440,48 L1440,120 L0,120 Z" fill="#f5f2ee"/>
+  </svg>
 </div>
-<div class="p-6 bg-surface-container-lowest border-b-2 border-transparent hover:border-secondary transition-all">
-<span class="material-symbols-outlined text-primary mb-4" data-icon="hub">hub</span>
-<h4 class="font-bold mb-2">Corporate Portals</h4>
-<p class="text-sm text-on-surface-variant">Internal hubs for secure collaboration.</p>
-</div>
-</div>
-</div>
-<div class="lg:w-1/2 space-y-12">
-<div class="bg-primary p-1 rounded-lg">
-<img alt="Web Development Detail" class="w-full h-auto rounded-sm object-cover aspect-[4/5]" data-alt="Close up of high-end laptop screen showing sophisticated code and a minimalist website layout in gold and navy colors" src="https://lh3.googleusercontent.com/aida-public/AB6AXuByiuSKo4DPW67xjDaBJl230Ig5ArPS5DPA33SbqDGOpGO-lfeyfF8vbXUiOOGkUNnb2gE2Ei5icm3HFNoZhKskN1U9ieX_B9b1oRBbx6BuGKBI59iYENPBpovRZtzswRwRDu-C_kdR2rRIQi0nj-8-lFpZ89QpmMnwppnGp1yuw-_y2C4vm3h_1evEvIOBD4kvz56F0HfkiTZY9PEmTC2GnG2wnPL741EV4cmKb8p76YvZ4d7hZdAKKM3LtMSnEBJQNIDoQY8eGvYL"/>
-</div>
-<div class="p-8 bg-surface-container-lowest shadow-sm">
-<blockquote class="text-xl font-headline italic text-primary leading-relaxed">
-                                "The transition to a digital portal built by PeakMind Tech didn't just improve our workflow—it redefined our client's perception of our authority."
-                            </blockquote>
-<cite class="block mt-4 text-sm font-bold text-secondary not-italic">— CEO, Obsidian Logistics</cite>
-</div>
-</div>
-</div>
-</div>
-</section>
-<!-- Service Section 3: Passive Detection Systems -->
-<section class="py-24 bg-surface">
-<div class="max-w-7xl mx-auto px-6">
-<div class="text-center max-w-2xl mx-auto mb-20">
-<h2 class="text-sm font-bold text-secondary tracking-[0.2em] uppercase mb-4">03 — Security</h2>
-<h3 class="text-4xl font-headline font-bold text-primary mb-6">Passive Detection Systems</h3>
-<p class="text-on-surface-variant leading-relaxed">Advanced hardware and software synergy designed for the protection of high-value industrial and commercial assets.</p>
-</div>
-<div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-<!-- Bento Grid Style -->
-<div class="md:col-span-2 bg-primary-container p-10 flex flex-col justify-between min-h-[400px] relative overflow-hidden">
-<div class="relative z-10">
-<h4 class="text-2xl font-headline font-bold text-on-primary mb-4">Industrial Surveillance</h4>
-<p class="text-on-primary-container max-w-md">Real-time thermal and motion intelligence that operates without human intervention, providing 24/7 celestial oversight.</p>
-</div>
-<div class="flex gap-4 mt-8 relative z-10">
-<span class="bg-secondary/20 text-secondary-fixed-dim px-4 py-1 rounded-full text-xs font-bold border border-secondary/30">Thermal Logic</span>
-<span class="bg-secondary/20 text-secondary-fixed-dim px-4 py-1 rounded-full text-xs font-bold border border-secondary/30">Passive I/O</span>
-</div>
-<div class="absolute bottom-0 right-0 w-2/3 h-2/3 opacity-30">
-<img alt="Sensor Grid" class="w-full h-full object-cover" data-alt="Abstract visualization of a sensor grid and heat signatures in dark navy and glowing amber tones" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBk60qAjlvPkGI4TuG8NW44VFcS8UwABaCN9svWZk4q1F4yz8JD9B6HPdR2wO6xXlBsPCkYy7AGEyvI42CBO-1LjRAAeIapjFvycXLU9yY5ZgmFmbs364Y4PfILeT_GN8Q6bu4jHiNUZlKJjzhtUdDbGsjxVLPdJC9YgRZYGSb_LBBvnO93RW4rHuHZldskfhv3fX8S1VfquYKf0CRpr0YwQYsi8d0jgdtnIdrix6uxrktzzkW_amkq8AewnKrvnPiszfe0CBv0Dvkw"/>
-</div>
-</div>
-<div class="bg-secondary text-on-secondary p-10 flex flex-col justify-center text-center">
-<span class="material-symbols-outlined text-6xl mb-6" data-icon="visibility_lock">visibility_lock</span>
-<h4 class="text-2xl font-headline font-bold mb-4">Unseen Protection</h4>
-<p class="opacity-90 text-sm leading-relaxed">Our systems are designed to be non-intrusive, integrating seamlessly into your existing architecture while providing maximum security coverage.</p>
-</div>
-<div class="md:col-span-3 grid grid-cols-1 md:grid-cols-3 gap-8 mt-4">
-<div class="bg-surface-container-low p-8">
-<span class="text-3xl font-headline font-black text-secondary mb-2 block">99.9%</span>
-<p class="text-xs font-bold text-primary uppercase tracking-widest mb-4">Reliability Rate</p>
-<p class="text-sm text-on-surface-variant">Critical uptime for industrial environments where failure is not an option.</p>
-</div>
-<div class="bg-surface-container-low p-8">
-<span class="text-3xl font-headline font-black text-secondary mb-2 block">&lt; 50ms</span>
-<p class="text-xs font-bold text-primary uppercase tracking-widest mb-4">Detection Latency</p>
-<p class="text-sm text-on-surface-variant">Instantaneous processing through edge-computing integration.</p>
-</div>
-<div class="bg-surface-container-low p-8">
-<span class="text-3xl font-headline font-black text-secondary mb-2 block">Zero</span>
-<p class="text-xs font-bold text-primary uppercase tracking-widest mb-4">False Positives</p>
-<p class="text-sm text-on-surface-variant">Advanced algorithmic filtering ensures you only act on genuine signals.</p>
-</div>
-</div>
-</div>
-</div>
-</section>
-<!-- Insight CTA Section -->
-<section class="py-24 bg-primary text-on-primary">
-<div class="max-w-4xl mx-auto px-6 text-center">
-<h3 class="text-3xl md:text-5xl font-headline font-extrabold mb-8 tracking-tighter">Ready to <span class="text-gradient-gold">Ground</span> your Innovation?</h3>
-<p class="text-on-primary-container text-lg mb-10">We invite you to a celestial consultation to map out your technical future.</p>
-<div class="flex flex-col sm:flex-row gap-4 justify-center">
-<button class="bg-secondary text-on-secondary px-10 py-4 font-headline font-bold rounded-sm hover:opacity-90 transition-all text-sm uppercase tracking-widest">Get AI Insights</button>
-<button class="bg-transparent border border-outline-variant/30 text-on-primary px-10 py-4 font-headline font-bold rounded-sm hover:bg-white/5 transition-all text-sm uppercase tracking-widest">View Portfolio</button>
-</div>
-</div>
-</section>
-</main>
-<!-- Footer -->
-<footer class="bg-[#f8f9fa] dark:bg-[#051125] full-width py-16 mt-20 border-t border-[#775a19]/10">
-<div class="grid grid-cols-1 md:grid-cols-4 gap-12 max-w-7xl mx-auto px-8 w-full font-['Inter'] text-sm leading-relaxed">
-<div class="md:col-span-1">
-<span class="text-lg font-black text-[#051125] dark:text-white mb-6 block">PeakMind Tech</span>
-<p class="text-slate-500 dark:text-slate-400">Celestial Tech for Earthly Business. Bridging the gap between complexity and clarity.</p>
-</div>
-<div>
-<h4 class="font-bold text-primary mb-6">Quick Links</h4>
-<ul class="space-y-4">
-<li><a class="text-slate-500 dark:text-slate-400 hover:text-[#775a19] dark:hover:text-[#775a19] hover:underline decoration-[#775a19] underline-offset-4 transition-all duration-200" href="#">Services</a></li>
-<li><a class="text-slate-500 dark:text-slate-400 hover:text-[#775a19] dark:hover:text-[#775a19] hover:underline decoration-[#775a19] underline-offset-4 transition-all duration-200" href="#">Portfolio</a></li>
-<li><a class="text-slate-500 dark:text-slate-400 hover:text-[#775a19] dark:hover:text-[#775a19] hover:underline decoration-[#775a19] underline-offset-4 transition-all duration-200" href="#">About</a></li>
-</ul>
-</div>
-<div>
-<h4 class="font-bold text-primary mb-6">Legal</h4>
-<ul class="space-y-4">
-<li><a class="text-slate-500 dark:text-slate-400 hover:text-[#775a19] dark:hover:text-[#775a19] hover:underline decoration-[#775a19] underline-offset-4 transition-all duration-200" href="#">Privacy Policy</a></li>
-<li><a class="text-slate-500 dark:text-slate-400 hover:text-[#775a19] dark:hover:text-[#775a19] hover:underline decoration-[#775a19] underline-offset-4 transition-all duration-200" href="#">Terms of Service</a></li>
-</ul>
-</div>
-<div>
-<h4 class="font-bold text-primary mb-6">Contact</h4>
-<p class="text-slate-500 dark:text-slate-400">hello@peakmind.tech</p>
-<p class="text-slate-500 dark:text-slate-400 mt-2">Hong Kong | Shanghai</p>
-</div>
-</div>
-<div class="max-w-7xl mx-auto px-8 mt-16 pt-8 border-t border-outline-variant/10 text-center text-slate-400 text-xs">
-            © 2026 PeakMind Tech. Celestial Tech for Earthly Business.
+
+<!-- Section 2: AI Integration -->
+<section id="ai-integration" class="py-20 md:py-28 px-6 md:px-10 bg-[#f5f2ee] relative grain">
+  <div class="max-w-6xl mx-auto relative z-10">
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-16 items-center">
+      <!-- Image -->
+      <div class="reveal order-2 md:order-1">
+        <div class="rounded-2xl overflow-hidden depth-shadow group">
+          <img alt="AI Automation Interface" class="w-full h-auto object-cover grayscale group-hover:grayscale-0 transition-all duration-700" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBL5AiKMwtFzQdP57G7DJmUfilDOft9I_8o85M3nhOxEitE3brpGVgU8qdxxpLNzjwbl9jD3LzDXY6kBs45isDpj9KUPstVoMd3rTKpFGPz1FkyShVbGe15a8p8cSM8tIsH3taMn_ccZhCY2JeQfkwiit-u9zUJwfDWCjaPHrG2vLwrCWL1D0Cem0XHj4s7o74YlLH_qC42w6OSaQX-fTlQaXL2oWVjQB57xa3U1R3KG4kQ3jBYBJ555yvz8SbxB_qVO--o5wtMnvIr"/>
         </div>
+      </div>
+      <!-- Content -->
+      <div class="reveal order-1 md:order-2 space-y-8" style="transition-delay:0.1s">
+        <div class="inline-flex items-center gap-3 text-on-surface-variant font-bold tracking-widest uppercase text-xs">
+          <span class="w-8 h-[1px] bg-primary"></span>Service 01
+        </div>
+        <h2 class="text-4xl md:text-5xl font-headline font-extrabold tracking-tighter text-primary leading-tight">AI Integration</h2>
+        <p class="text-on-surface-variant leading-relaxed">We design and deploy custom AI systems that slot directly into your existing workflows — from intelligent data pipelines to autonomous decision engines.</p>
+        <div class="space-y-3">
+          <div class="service-feature flex items-center gap-3 p-4 glass-card rounded-xl">
+            <span class="material-symbols-outlined text-tertiary-fixed-dim">check_circle</span>
+            <span class="text-sm font-medium text-primary">Custom LLM fine-tuning &amp; deployment</span>
+          </div>
+          <div class="service-feature flex items-center gap-3 p-4 glass-card rounded-xl" style="transition-delay:0.05s">
+            <span class="material-symbols-outlined text-tertiary-fixed-dim">check_circle</span>
+            <span class="text-sm font-medium text-primary">Workflow automation &amp; intelligent agents</span>
+          </div>
+          <div class="service-feature flex items-center gap-3 p-4 glass-card rounded-xl" style="transition-delay:0.1s">
+            <span class="material-symbols-outlined text-tertiary-fixed-dim">check_circle</span>
+            <span class="text-sm font-medium text-primary">Predictive analytics &amp; demand forecasting</span>
+          </div>
+          <div class="service-feature flex items-center gap-3 p-4 glass-card rounded-xl" style="transition-delay:0.15s">
+            <span class="material-symbols-outlined text-tertiary-fixed-dim">check_circle</span>
+            <span class="text-sm font-medium text-primary">Multi-modal data processing pipelines</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Transition: AI Integration light → Web Dev dark -->
+<div aria-hidden="true" class="relative w-full z-[4] grain-transition" style="margin-top:-12px;margin-bottom:-12px;height:100px">
+  <svg class="w-full block" style="height:100px" viewBox="0 0 1440 100" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+    <rect width="1440" height="100" fill="#f5f2ee"/>
+    <path d="M0,18 C160,82 340,12 500,72 C660,98 820,8 980,68 C1110,92 1290,22 1440,50 L1440,100 L0,100 Z" fill="#0e1a2a"/>
+  </svg>
+</div>
+
+<!-- Section 3: Web Development -->
+<section id="web-dev" class="py-20 md:py-28 px-6 md:px-10 bg-gradient-to-b from-[#0e1a2a] to-[#1c3048] text-white relative grain-dark">
+  <div class="max-w-6xl mx-auto relative z-10">
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-16 items-center">
+      <!-- Content -->
+      <div class="reveal space-y-8">
+        <div class="inline-flex items-center gap-3 text-tertiary-fixed/70 font-bold tracking-widest uppercase text-xs">
+          <span class="w-8 h-[1px] bg-tertiary-fixed/40"></span>Service 02
+        </div>
+        <h2 class="text-4xl md:text-5xl font-headline font-extrabold tracking-tighter text-white leading-tight">
+          Web<br/>
+          <span class="bg-clip-text text-transparent bg-gradient-to-r from-tertiary-fixed to-tertiary-fixed-dim">Development</span>
+        </h2>
+        <p class="text-white/70 leading-relaxed">Bespoke digital platforms built for performance, scale, and brand integrity. We build systems that move as fast as your ambition demands.</p>
+        <div class="space-y-4">
+          <div class="flex items-start gap-4">
+            <div class="w-8 h-8 rounded-xl bg-tertiary-fixed/20 flex items-center justify-center flex-shrink-0 mt-0.5">
+              <span class="material-symbols-outlined text-tertiary-fixed text-base">speed</span>
+            </div>
+            <div>
+              <p class="font-bold text-white text-sm">Performance-first architecture</p>
+              <p class="text-white/50 text-sm mt-1">Sub-second load times through edge deployment and intelligent caching strategies.</p>
+            </div>
+          </div>
+          <div class="flex items-start gap-4">
+            <div class="w-8 h-8 rounded-xl bg-tertiary-fixed/20 flex items-center justify-center flex-shrink-0 mt-0.5">
+              <span class="material-symbols-outlined text-tertiary-fixed text-base">devices</span>
+            </div>
+            <div>
+              <p class="font-bold text-white text-sm">Adaptive, cross-platform design</p>
+              <p class="text-white/50 text-sm mt-1">Flawless experience from mobile to large-format displays — every pixel intentional.</p>
+            </div>
+          </div>
+          <div class="flex items-start gap-4">
+            <div class="w-8 h-8 rounded-xl bg-tertiary-fixed/20 flex items-center justify-center flex-shrink-0 mt-0.5">
+              <span class="material-symbols-outlined text-tertiary-fixed text-base">integration_instructions</span>
+            </div>
+            <div>
+              <p class="font-bold text-white text-sm">AI-native integration</p>
+              <p class="text-white/50 text-sm mt-1">Every web product we build is ready to plug into your AI stack on day one.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- Terminal card -->
+      <div class="reveal" style="transition-delay:0.12s">
+        <div class="terminal rounded-2xl overflow-hidden depth-shadow">
+          <!-- Header bar -->
+          <div class="flex items-center gap-2 px-4 py-3 border-b border-tertiary-fixed/10">
+            <span class="terminal-dot bg-[#ff5f57]"></span>
+            <span class="terminal-dot bg-[#ffbd2e]"></span>
+            <span class="terminal-dot bg-[#28c840]"></span>
+            <span class="ml-4 text-white/30 text-xs">peakmind-deploy — zsh</span>
+          </div>
+          <!-- Terminal content -->
+          <div class="p-6 text-sm leading-relaxed space-y-1">
+            <p class="text-white/30">$ peakmind build --target production</p>
+            <p class="text-green-400">✓ Compiling assets...</p>
+            <p class="text-green-400">✓ Optimising images (92% reduction)</p>
+            <p class="text-green-400">✓ Edge deployment to 48 nodes</p>
+            <p class="text-green-400">✓ AI integration layer synced</p>
+            <p class="text-tertiary-fixed">✓ Lighthouse score: <span class="font-bold">98 / 100</span></p>
+            <p class="text-white/30 mt-4">$ peakmind ai-connect --model custom-llm</p>
+            <p class="text-green-400">✓ Model endpoint registered</p>
+            <p class="text-green-400">✓ API gateway configured</p>
+            <p class="text-tertiary-fixed">✓ <span class="font-bold">Deployment complete.</span> Your site is live.</p>
+            <p class="text-white/40 mt-2 flex items-center gap-1">
+              <span class="inline-block w-2 h-4 bg-tertiary-fixed/70 animate-pulse"></span>
+            </p>
+          </div>
+        </div>
+        <blockquote class="mt-6 glass-card-dark p-6 rounded-2xl">
+          <p class="text-white/80 italic text-sm leading-relaxed">"The transition to a digital portal built by PeakMind didn't just improve our workflow — it redefined our client's perception of our authority."</p>
+          <p class="text-tertiary-fixed text-xs font-bold uppercase tracking-widest mt-3">— Director of Operations, Retail Client</p>
+        </blockquote>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Transition: Web Dev dark → Security light -->
+<div aria-hidden="true" class="relative w-full z-[4] grain-transition" style="margin-top:-12px;margin-bottom:-12px;height:100px">
+  <svg class="w-full block" style="height:100px" viewBox="0 0 1440 100" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+    <rect width="1440" height="100" fill="#1c3048"/>
+    <path d="M0,60 C240,10 480,90 720,30 C960,90 1200,10 1440,60 L1440,100 L0,100 Z" fill="#f8f5f1"/>
+  </svg>
+</div>
+
+<!-- Section 4: Security -->
+<section id="security" class="py-20 md:py-28 px-6 md:px-10 bg-[#f8f5f1] relative grain">
+  <div class="max-w-6xl mx-auto relative z-10">
+    <div class="text-center mb-14 reveal">
+      <div class="inline-flex items-center gap-3 text-on-surface-variant font-bold tracking-widest uppercase text-xs mb-6">
+        <span class="w-8 h-[1px] bg-primary"></span>Service 03<span class="w-8 h-[1px] bg-primary"></span>
+      </div>
+      <h2 class="text-4xl md:text-5xl font-headline font-extrabold tracking-tighter text-primary leading-tight">Passive Security Detection</h2>
+      <p class="mt-4 text-on-surface-variant max-w-xl mx-auto leading-relaxed">Invisible, always-on threat intelligence. Our AI-powered passive detection layer identifies anomalies before they become incidents.</p>
+    </div>
+    <!-- Bento grid -->
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+      <!-- Large card -->
+      <div class="md:col-span-2 glass-card p-8 rounded-2xl card-3d reveal overflow-hidden relative group">
+        <div class="absolute top-0 right-0 w-48 h-48 rounded-full bg-tertiary-fixed/5 -mr-12 -mt-12"></div>
+        <div class="w-14 h-14 rounded-2xl bg-primary/10 flex items-center justify-center mb-6">
+          <span class="material-symbols-outlined text-primary text-3xl">security</span>
+        </div>
+        <h3 class="text-2xl font-bold text-primary font-headline mb-3">Threat-Aware Intelligence</h3>
+        <p class="text-on-surface-variant leading-relaxed text-sm mb-6">Our passive monitoring framework analyses network behaviour, user patterns, and system telemetry to surface anomalies in real time — without disrupting your operations.</p>
+        <div class="rounded-xl overflow-hidden h-40 mt-2">
+          <img alt="Sensor Grid Visualization" class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-700" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBk60qAjlvPkGI4TuG8NW44VFcS8UwABaCN9svWZk4q1F4yz8JD9B6HPdR2wO6xXlBsPCkYy7AGEyvI42CBO-1LjRAAeIapjFvycXLU9yY5ZgmFmbs364Y4PfILeT_GN8Q6bu4jHiNUZlKJjzhtUdDbGsjxVLPdJC9YgRZYGSb_LBBvnO93RW4rHuHZldskfhv3fX8S1VfquYKf0CRpr0YwQYsi8d0jgdtnIdrix6uxrktzzkW_amkq8AewnKrvnPiszfe0CBv0Dvkw"/>
+        </div>
+      </div>
+      <!-- Small cards -->
+      <div class="flex flex-col gap-6">
+        <div class="glass-card p-6 rounded-2xl reveal flex-1" style="transition-delay:0.1s">
+          <div class="w-10 h-10 rounded-xl bg-blue-400/10 flex items-center justify-center mb-4">
+            <span class="material-symbols-outlined text-blue-400 text-xl">radar</span>
+          </div>
+          <h4 class="font-bold text-primary font-headline mb-2">Passive Detection</h4>
+          <p class="text-on-surface-variant text-xs leading-relaxed">Zero-touch monitoring that runs silently alongside your infrastructure — no agents, no interruptions, no blind spots.</p>
+        </div>
+        <div class="glass-card p-6 rounded-2xl stat-card reveal" style="transition-delay:0.18s">
+          <p class="text-xs font-bold uppercase tracking-widest text-on-surface-variant mb-3">Mean Time to Detect</p>
+          <p class="text-5xl font-black text-primary font-headline"><span class="counter" data-count="94" data-suffix="%">94%</span></p>
+          <p class="text-sm text-on-surface-variant mt-2">of threats flagged before breach</p>
+          <div class="mt-4 w-full bg-surface-container-high rounded-full h-1.5">
+            <div class="bg-gradient-to-r from-tertiary-fixed to-tertiary-fixed-dim h-1.5 rounded-full" style="width:94%"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Transition: Security light → CTA dark -->
+<div aria-hidden="true" class="relative w-full z-[4] grain-transition" style="margin-top:-12px;margin-bottom:-12px;height:100px">
+  <svg class="w-full block" style="height:100px" viewBox="0 0 1440 100" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+    <rect width="1440" height="100" fill="#f8f5f1"/>
+    <path d="M0,18 C160,82 340,12 500,72 C660,98 820,8 980,68 C1110,92 1290,22 1440,50 L1440,100 L0,100 Z" fill="#0e1a2a"/>
+  </svg>
+</div>
+
+<!-- Section 5: CTA -->
+<section class="py-24 md:py-32 px-6 md:px-10 bg-gradient-to-b from-[#0e1a2a] to-[#1c3048] text-white relative grain-dark overflow-hidden">
+  <div class="absolute inset-0 z-0 neural-mesh">
+    <div class="absolute top-[-10%] right-[-5%] w-[60%] h-[120%] rounded-full bg-tertiary-fixed/5 blur-[180px]"></div>
+  </div>
+  <div class="relative z-10 max-w-3xl mx-auto text-center reveal">
+    <span class="inline-block px-4 py-1.5 mb-8 rounded-full bg-tertiary-fixed/15 border border-tertiary-fixed/50 backdrop-blur-sm text-tertiary-fixed text-xs font-black tracking-[0.3em] uppercase">Ready to Begin</span>
+    <h2 class="text-4xl sm:text-5xl md:text-6xl font-headline font-extrabold tracking-tighter mb-6 leading-tight">
+      Ground Your<br/>
+      <span class="bg-clip-text text-transparent bg-gradient-to-r from-white via-tertiary-fixed to-tertiary-fixed-dim">Innovation</span>
+    </h2>
+    <p class="text-white/70 text-lg font-light mb-10 leading-relaxed">Every transformation starts with a single conversation. Tell us where you are — we'll show you where you could be.</p>
+    <div class="flex flex-col sm:flex-row gap-4 justify-center">
+      <a href="/about.html#contact" class="cta-btn inline-flex items-center justify-center gap-2 px-10 py-5 bg-tertiary-fixed text-primary-deep rounded-full font-bold text-base hover:scale-105 active:scale-95 transition-all duration-300 shadow-[0_8px_30px_rgba(233,193,118,0.35)] cursor-pointer">
+        Start the Conversation
+        <span class="material-symbols-outlined text-xl">arrow_forward</span>
+      </a>
+      <a href="/portfolio.html" class="inline-flex items-center justify-center gap-2 px-10 py-5 glass-card-dark text-white rounded-full font-bold text-base hover:scale-105 active:scale-95 transition-all duration-300 cursor-pointer">
+        See Our Work
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- Transition to footer -->
+<div aria-hidden="true" class="relative w-full z-[4] grain-transition" style="margin-top:-12px;margin-bottom:-12px;height:70px">
+  <svg class="w-full block" style="height:70px" viewBox="0 0 1440 70" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+    <rect width="1440" height="70" fill="#1c3048"/>
+    <path d="M0,48 C360,18 720,58 1080,22 C1260,8 1380,38 1440,32 L1440,70 L0,70 Z" fill="#faf8f5"/>
+  </svg>
+</div>
+
+</main>
+
+<!-- Footer -->
+<footer class="bg-[#faf8f5] w-full px-6 md:px-16 pb-4 md:pb-5 font-manrope text-xs tracking-widest uppercase text-slate-400 relative z-[2]" style="margin-top:-60px;padding-top:calc(60px + 1rem)">
+  <div class="flex flex-col items-center gap-3 md:hidden pr-16 pb-4">
+    <div class="flex gap-6">
+      <a class="text-slate-400 hover:text-primary transition-colors" href="/about.html">About</a>
+      <a class="text-slate-400 hover:text-primary transition-colors" href="/services.html">Services</a>
+      <a class="text-slate-400 hover:text-primary transition-colors" href="/portfolio.html">Portfolio</a>
+      <a class="text-slate-400 hover:text-primary transition-colors" href="/about.html#contact">Contact</a>
+    </div>
+    <div class="text-slate-400 opacity-60">&copy; 2026 PeakMind Tech. Fluid Wisdom in Motion.</div>
+  </div>
+  <div class="hidden md:flex justify-between items-center gap-4 pr-24">
+    <div class="whitespace-nowrap">&copy; 2026 PeakMind Tech. Fluid Wisdom in Motion.</div>
+    <div class="flex gap-8">
+      <a class="text-slate-400 hover:text-primary transition-colors" href="/about.html">About</a>
+      <a class="text-slate-400 hover:text-primary transition-colors" href="/services.html">Services</a>
+      <a class="text-slate-400 hover:text-primary transition-colors" href="/portfolio.html">Portfolio</a>
+      <a class="text-slate-400 hover:text-primary transition-colors" href="/about.html#contact">Contact</a>
+    </div>
+  </div>
 </footer>
-</body></html>
+
+<!-- FAB -->
+<div class="fixed bottom-6 right-6 z-50 group">
+  <div class="absolute bottom-16 right-0 bg-white rounded-2xl p-4 shadow-2xl border border-slate-100 w-64 opacity-0 group-hover:opacity-100 transition-all duration-300 pointer-events-none">
+    <p class="text-sm text-primary font-bold mb-1">PeakMind AI</p>
+    <p class="text-xs text-on-surface-variant">Questions about AI integration? Let our consultants help you get started.</p>
+  </div>
+  <a href="/about.html#contact" class="w-14 h-14 bg-gradient-to-br from-tertiary-fixed to-tertiary-fixed-dim rounded-full flex items-center justify-center shadow-[0_8px_30px_rgba(233,193,118,0.4)] hover:scale-110 active:scale-95 transition-all duration-300 pulse-ring cursor-pointer">
+    <span class="material-symbols-outlined text-primary text-2xl">auto_awesome</span>
+  </a>
+</div>
+
+<!-- Scripts -->
+<script>
+(function () {
+  var toggle = document.getElementById('menu-toggle'), menu = document.getElementById('mobile-menu'), icon = document.getElementById('menu-icon');
+  if (!toggle || !menu || !icon) return;
+  var _scrollY = 0;
+  function lockScroll() { _scrollY=window.scrollY; document.body.style.overflow='hidden'; document.body.style.position='fixed'; document.body.style.top='-'+_scrollY+'px'; document.body.style.width='100%'; }
+  function unlockScroll() { document.body.style.overflow=''; document.body.style.position=''; document.body.style.top=''; document.body.style.width=''; window.scrollTo(0,_scrollY); }
+  function openMenu() { menu.classList.add('open'); menu.setAttribute('aria-hidden','false'); toggle.setAttribute('aria-expanded','true'); toggle.setAttribute('aria-label','Close menu'); icon.textContent='close'; lockScroll(); }
+  function closeMenu() { menu.classList.remove('open'); menu.setAttribute('aria-hidden','true'); toggle.setAttribute('aria-expanded','false'); toggle.setAttribute('aria-label','Open menu'); icon.textContent='menu'; unlockScroll(); }
+  window.toggleMobileMenu = function () { menu.classList.contains('open') ? closeMenu() : openMenu(); };
+  document.addEventListener('keydown', function (e) { if(e.key==='Escape'&&menu.classList.contains('open')){closeMenu();toggle.focus();return;} if(e.key==='Tab'&&menu.classList.contains('open')){var f=menu.querySelectorAll('a,button'),first=f[0],last=f[f.length-1];if(e.shiftKey){if(document.activeElement===first){e.preventDefault();last.focus();}}else{if(document.activeElement===last){e.preventDefault();first.focus();}}} });
+  menu.querySelectorAll('a').forEach(function(l){l.addEventListener('click',function(){setTimeout(closeMenu,120);});});
+  document.addEventListener('click', function (e) { if(menu.classList.contains('open')&&!menu.contains(e.target)&&!toggle.contains(e.target)){closeMenu();} });
+})();
+</script>
+<script>
+(function() {
+  function makeTile(alpha){const c=document.createElement('canvas'),ctx=c.getContext('2d');c.width=128;c.height=128;const img=ctx.createImageData(128,128),d=img.data;for(let i=0;i<d.length;i+=4){const v=Math.random()*255;d[i]=v;d[i+1]=v;d[i+2]=v;d[i+3]=alpha;}ctx.putImageData(img,0,0);return c.toDataURL('image/png');}
+  const lightUrl=makeTile(18),darkUrl=makeTile(14);
+  function grainOffset(el){const top=el.getBoundingClientRect().top+window.scrollY;return '0 '+(-(top%128))+'px';}
+  function injectGrain(el,isDark,url,appendLast){const div=document.createElement('div');div.setAttribute('aria-hidden','true');div.style.cssText='position:absolute;inset:0;pointer-events:none;z-index:1;background-image:url('+url+');background-repeat:repeat;background-size:128px;background-position:'+grainOffset(el)+';'+(isDark?'mix-blend-mode:screen;opacity:0.6;':'mix-blend-mode:multiply;opacity:0.5;');el.style.position='relative';if(appendLast){el.appendChild(div);}else{el.insertBefore(div,el.firstChild);}}
+  document.querySelectorAll('.grain,.grain-dark').forEach(el=>{injectGrain(el,el.classList.contains('grain-dark'),el.classList.contains('grain-dark')?darkUrl:lightUrl);});
+  document.querySelectorAll('.grain-transition').forEach(el=>{injectGrain(el,true,darkUrl,true);injectGrain(el,false,lightUrl,true);});
+})();
+</script>
+<script>
+const observer = new IntersectionObserver((entries)=>{entries.forEach(entry=>{if(entry.isIntersecting)entry.target.classList.add('visible');});},{threshold:0.1,rootMargin:'0px 0px -50px 0px'});
+document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+const navWrapper=document.getElementById('nav-wrapper'),progressBar=document.getElementById('scroll-progress');
+let parallaxTicking=false;
+window.addEventListener('scroll',()=>{if(!parallaxTicking){requestAnimationFrame(()=>{const scrolled=window.pageYOffset;if(navWrapper)navWrapper.classList.toggle('scrolled',scrolled>40);if(progressBar){const docH=document.documentElement.scrollHeight-window.innerHeight;progressBar.style.width=(docH>0?(scrolled/docH*100):0)+'%';}parallaxTicking=false;});parallaxTicking=true;}},{passive:true});
+</script>
+<script>
+(function(){
+  function animateCount(el){if(window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;var target=parseInt(el.dataset.count),suffix=el.dataset.suffix||'';if(!target)return;var start=null,duration=1400;requestAnimationFrame(function step(ts){if(!start)start=ts;var p=Math.min((ts-start)/duration,1),ease=1-Math.pow(1-p,4);el.textContent=Math.round(ease*target)+suffix;if(p<1)requestAnimationFrame(step);});}
+  var cards=Array.from(document.querySelectorAll('.stat-card')),delays=[0,120,240,360];
+  var statObs=new IntersectionObserver(function(entries){entries.forEach(function(entry){if(!entry.isIntersecting)return;var idx=cards.indexOf(entry.target);entry.target.classList.add('visible');var counterEl=entry.target.querySelector('.counter[data-count]');if(counterEl){setTimeout(function(){animateCount(counterEl);},(delays[idx]||0)+150);}statObs.unobserve(entry.target);});},{threshold:0.3});
+  cards.forEach(function(el){statObs.observe(el);});
+})();
+</script>
+<script>
+(function(){
+  if(window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  if(window.innerWidth<768)return;
+  var TRAIL=14,STEP=0.018,starsSvg=document.getElementById('phi-stars'),p1=document.getElementById('phi-path-1'),p2=document.getElementById('phi-path-2');
+  if(!starsSvg||!p1||!p2)return;
+  var len1=p1.getTotalLength(),len2=p2.getTotalLength();
+  function updateComet(prefix,path,len,gradId,progress){var headDist=len*Math.min(progress,0.98),pts=[];for(var i=0;i<TRAIL;i++){var d=Math.max(0,headDist-i*STEP*len);pts.push(path.getPointAtLength(d));}document.getElementById(prefix+'-trail').setAttribute('points',pts.map(function(p){return p.x+','+p.y;}).join(' '));var grad=document.getElementById(gradId);if(grad){var tail=pts[pts.length-1],head=pts[0];grad.setAttribute('x1',tail.x);grad.setAttribute('y1',tail.y);grad.setAttribute('x2',head.x);grad.setAttribute('y2',head.y);}document.getElementById(prefix+'-glow').setAttribute('cx',pts[0].x);document.getElementById(prefix+'-glow').setAttribute('cy',pts[0].y);document.getElementById(prefix+'-core').setAttribute('cx',pts[0].x);document.getElementById(prefix+'-core').setAttribute('cy',pts[0].y);}
+  var raf=null;
+  function tick(){raf=null;var docH=document.documentElement.scrollHeight-window.innerHeight,prog=docH>0?window.scrollY/docH:0,fade=Math.min(prog/0.015,1);starsSvg.style.opacity=fade;if(fade>0){updateComet('comet1',p1,len1,'trail-grad-1',prog);updateComet('comet2',p2,len2,'trail-grad-2',prog);}}
+  window.addEventListener('scroll',function(){if(!raf)raf=requestAnimationFrame(tick);},{passive:true});
+})();
+</script>
+</body>
+</html>
