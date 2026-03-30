@@ -1,0 +1,11 @@
+node_modules/
+.playwright-mcp/
+stitch-html/
+
+# Screenshots / temp images
+*.png
+*.jpeg
+*.jpg
+
+# OS
+.DS_Store

@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Services | PeakMind Tech (丘山科技)</title>
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<!-- Icons -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "surface-dim": "#d9dadb",
+              "on-secondary-container": "#785a1a",
+              "primary-container": "#1b263b",
+              "on-background": "#191c1d",
+              "on-error-container": "#93000a",
+              "error": "#ba1a1a",
+              "surface-bright": "#f8f9fa",
+              "on-tertiary-fixed-variant": "#574423",
+              "inverse-surface": "#2e3132",
+              "surface-container-high": "#e7e8e9",
+              "on-primary-fixed": "#101b30",
+              "on-surface-variant": "#45474d",
+              "secondary-container": "#fed488",
+              "on-secondary-fixed-variant": "#5d4201",
+              "on-tertiary-container": "#a28963",
+              "tertiary-container": "#332306",
+              "inverse-primary": "#bbc6e2",
+              "tertiary-fixed": "#fcdeb3",
+              "primary-fixed": "#d7e2ff",
+              "tertiary": "#1a0f00",
+              "on-primary-fixed-variant": "#3c475d",
+              "surface-container-low": "#f3f4f5",
+              "on-tertiary-fixed": "#271901",
+              "secondary-fixed": "#ffdea5",
+              "on-primary": "#ffffff",
+              "surface-container-highest": "#e1e3e4",
+              "on-primary-container": "#828da7",
+              "error-container": "#ffdad6",
+              "outline-variant": "#c5c6cd",
+              "surface-container-lowest": "#ffffff",
+              "outline": "#75777d",
+              "surface-tint": "#545e76",
+              "on-error": "#ffffff",
+              "surface-variant": "#e1e3e4",
+              "secondary-fixed-dim": "#e9c176",
+              "surface": "#f8f9fa",
+              "on-secondary-fixed": "#261900",
+              "background": "#f8f9fa",
+              "secondary": "#775a19",
+              "inverse-on-surface": "#f0f1f2",
+              "primary-fixed-dim": "#bbc6e2",
+              "on-tertiary": "#ffffff",
+              "on-surface": "#191c1d",
+              "primary": "#051125",
+              "tertiary-fixed-dim": "#dfc299",
+              "on-secondary": "#ffffff",
+              "surface-container": "#edeeef"
+            },
+            fontFamily: {
+              "headline": ["Manrope"],
+              "body": ["Inter"],
+              "label": ["Inter"]
+            },
+            borderRadius: {"DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem"},
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+        }
+        .text-gradient-gold {
+            background: linear-gradient(135deg, #775a19 0%, #e9c176 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+    </style>
+</head>
+<body class="bg-surface text-on-surface font-body selection:bg-secondary-container selection:text-on-secondary-container">
+<!-- TopNavBar -->
+<nav class="bg-white/80 dark:bg-[#051125]/80 backdrop-blur-xl docked full-width top-0 sticky z-50 shadow-sm dark:shadow-none">
+<div class="flex justify-between items-center max-w-7xl mx-auto px-6 py-4 w-full">
+<a href="/" class="flex items-center gap-3">
+<img alt="PeakMind Tech Logo" class="h-10 w-10" data-alt="minimalist geometric logo for a tech company in navy and white with sharp architectural lines" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBGJGvJMNahJkZAWsmUIlb2w197JRu9dZeiSWMARpyLWBy3KDuGXMkZSVbX7Gs52x7IYQOaZ2bNlhBqL5DJXNrF_4g1IRhOjv7iCcblzIVf6iEcIH9aED2_he2cCBTL-nQrDDMteF_27l2DOo3pSC-tIXVNNAwzJ6Ve8j7iDKtwJhp1Mp-nvOwLVVJQX6HgnLC5Esj0wf0vANVsxYZCI137RNRlhN8Cc1d4S_HFt3MlZXWMY-D-WtQVfdPwFR4m-1JjiUGF1mCKH4Dp"/>
+<span class="text-xl font-bold text-[#051125] dark:text-white tracking-tighter font-headline">PeakMind Tech</span>
+</a>
+<div class="hidden md:flex items-center gap-8 font-headline font-semibold tracking-tight">
+<a class="text-[#775a19] dark:text-[#775a19] border-b-2 border-[#775a19] pb-1" href="/services.html">Services</a>
+<a class="text-slate-600 dark:text-slate-300 hover:text-[#051125] dark:hover:text-white transition-colors" href="/portfolio.html">Portfolio</a>
+<a class="text-slate-600 dark:text-slate-300 hover:text-[#051125] dark:hover:text-white transition-colors" href="/about.html">About</a>
+<a class="text-slate-600 dark:text-slate-300 hover:text-[#051125] dark:hover:text-white transition-colors" href="/about.html#contact">Contact</a>
+</div>
+<button class="bg-primary text-on-primary px-6 py-2.5 rounded hover:opacity-80 transition-all duration-300 scale-95 active:scale-90 font-headline font-bold text-sm uppercase tracking-wider">
+                Get a Consultation
+            </button>
+</div>
+<div class="bg-gradient-to-r from-transparent via-[#775a19]/10 to-transparent h-[1px] w-full absolute bottom-0"></div>
+</nav>
+<main>
+<!-- Hero Section -->
+<header class="relative py-24 md:py-32 overflow-hidden bg-primary">
+<div class="absolute inset-0 opacity-20 pointer-events-none" style="background-image: radial-gradient(circle at 20% 30%, #775a19 0%, transparent 50%);"></div>
+<div class="max-w-7xl mx-auto px-6 relative z-10">
+<div class="max-w-3xl">
+<span class="inline-block px-3 py-1 bg-secondary-container text-on-secondary-container text-xs font-bold tracking-widest uppercase mb-6 rounded-sm">Our Expertise</span>
+<h1 class="text-5xl md:text-7xl font-headline font-extrabold text-on-primary tracking-tighter mb-8 leading-[1.1]">
+                        Architectural <span class="text-gradient-gold">Precision</span> <br/>for Modern Business.
+                    </h1>
+<p class="text-xl text-on-primary-container font-body leading-relaxed mb-10 max-w-2xl">
+                        At PeakMind Tech (丘山科技), we don't just provide services—we build the intellectual scaffolding that supports your transition into an AI-first economy.
+                    </p>
+</div>
+</div>
+</header>
+<!-- Service Section 1: AI Integration -->
+<section class="py-24 bg-surface">
+<div class="max-w-7xl mx-auto px-6 grid grid-cols-1 lg:grid-cols-12 gap-16 items-center">
+<div class="lg:col-span-7">
+<div class="bg-surface-container-low p-8 md:p-12 rounded-lg relative overflow-hidden group">
+<img alt="AI Automation Interface" class="w-full h-auto rounded shadow-2xl grayscale hover:grayscale-0 transition-all duration-700" data-alt="A clean, dark high-tech software interface showing neural network nodes and data flows in a sophisticated gold and navy palette" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBL5AiKMwtFzQdP57G7DJmUfilDOft9I_8o85M3nhOxEitE3brpGVgU8qdxxpLNzjwbl9jD3LzDXY6kBs45isDpj9KUPstVoMd3rTKpFGPz1FkyShVbGe15a8p8cSM8tIsH3taMn_ccZhCY2JeQfkwiit-u9zUJwfDWCjaPHrG2vLwrCWL1D0Cem0XHj4s7o74YlLH_qC42w6OSaQX-fTlQaXL2oWVjQB57xa3U1R3KG4kQ3jBYBJ555yvz8SbxB_qVO--o5wtMnvIr"/>
+<div class="absolute top-0 right-0 p-8">
+<span class="material-symbols-outlined text-secondary text-6xl opacity-20 group-hover:opacity-100 transition-opacity" data-icon="neurology">neurology</span>
+</div>
+</div>
+</div>
+<div class="lg:col-span-5">
+<h2 class="text-sm font-bold text-secondary tracking-[0.2em] uppercase mb-4">01 — Intelligence</h2>
+<h3 class="text-4xl font-headline font-bold text-primary mb-6 leading-tight">AI Integration &amp; Automation</h3>
+<p class="text-on-surface-variant mb-8 text-lg leading-relaxed">
+                        We specialize in custom LLM deployments and intelligent automation tailored for small-to-medium enterprises. Our goal is to ground ethereal AI concepts into practical, revenue-driving tools.
+                    </p>
+<ul class="space-y-6 mb-10">
+<li class="flex gap-4">
+<span class="material-symbols-outlined text-secondary" data-icon="token">token</span>
+<div>
+<h4 class="font-bold text-primary">Custom LLM Implementation</h4>
+<p class="text-sm text-on-surface-variant">Private, secure large language models trained on your proprietary data.</p>
+</div>
+</li>
+<li class="flex gap-4">
+<span class="material-symbols-outlined text-secondary" data-icon="auto_awesome">auto_awesome</span>
+<div>
+<h4 class="font-bold text-primary">Workflow Automation</h4>
+<p class="text-sm text-on-surface-variant">Eliminate repetitive tasks with AI-driven logic and seamless API integrations.</p>
+</div>
+</li>
+<li class="flex gap-4">
+<span class="material-symbols-outlined text-secondary" data-icon="insights">insights</span>
+<div>
+<h4 class="font-bold text-primary">Data Insight Chips</h4>
+<p class="text-sm text-on-surface-variant">Real-time business intelligence dashboards that highlight growth opportunities.</p>
+</div>
+</li>
+</ul>
+<button class="flex items-center gap-2 group text-primary font-bold tracking-tight">
+                        Explore AI Solutions
+                        <span class="material-symbols-outlined group-hover:translate-x-1 transition-transform" data-icon="arrow_forward">arrow_forward</span>
+</button>
+</div>
+</div>
+</section>
+<!-- Service Section 2: Web Dev (Asymmetric Layout) -->
+<section class="py-24 bg-surface-container-low">
+<div class="max-w-7xl mx-auto px-6">
+<div class="flex flex-col lg:flex-row gap-16 items-start">
+<div class="lg:w-1/2 lg:sticky lg:top-32">
+<h2 class="text-sm font-bold text-secondary tracking-[0.2em] uppercase mb-4">02 — Experience</h2>
+<h3 class="text-4xl font-headline font-bold text-primary mb-6 leading-tight">Bespoke Web Development</h3>
+<p class="text-on-surface-variant mb-10 text-lg leading-relaxed">
+                            We build digital gateways that reflect the prestige of your brand. From high-conversion e-commerce platforms to secure corporate portals, our code is as elegant as our design.
+                        </p>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+<div class="p-6 bg-surface-container-lowest border-b-2 border-transparent hover:border-secondary transition-all">
+<span class="material-symbols-outlined text-primary mb-4" data-icon="shopping_bag">shopping_bag</span>
+<h4 class="font-bold mb-2">E-commerce</h4>
+<p class="text-sm text-on-surface-variant">Scalable, lightning-fast shopping experiences.</p>
+</div>
+<div class="p-6 bg-surface-container-lowest border-b-2 border-transparent hover:border-secondary transition-all">
+<span class="material-symbols-outlined text-primary mb-4" data-icon="hub">hub</span>
+<h4 class="font-bold mb-2">Corporate Portals</h4>
+<p class="text-sm text-on-surface-variant">Internal hubs for secure collaboration.</p>
+</div>
+</div>
+</div>
+<div class="lg:w-1/2 space-y-12">
+<div class="bg-primary p-1 rounded-lg">
+<img alt="Web Development Detail" class="w-full h-auto rounded-sm object-cover aspect-[4/5]" data-alt="Close up of high-end laptop screen showing sophisticated code and a minimalist website layout in gold and navy colors" src="https://lh3.googleusercontent.com/aida-public/AB6AXuByiuSKo4DPW67xjDaBJl230Ig5ArPS5DPA33SbqDGOpGO-lfeyfF8vbXUiOOGkUNnb2gE2Ei5icm3HFNoZhKskN1U9ieX_B9b1oRBbx6BuGKBI59iYENPBpovRZtzswRwRDu-C_kdR2rRIQi0nj-8-lFpZ89QpmMnwppnGp1yuw-_y2C4vm3h_1evEvIOBD4kvz56F0HfkiTZY9PEmTC2GnG2wnPL741EV4cmKb8p76YvZ4d7hZdAKKM3LtMSnEBJQNIDoQY8eGvYL"/>
+</div>
+<div class="p-8 bg-surface-container-lowest shadow-sm">
+<blockquote class="text-xl font-headline italic text-primary leading-relaxed">
+                                "The transition to a digital portal built by PeakMind Tech didn't just improve our workflow—it redefined our client's perception of our authority."
+                            </blockquote>
+<cite class="block mt-4 text-sm font-bold text-secondary not-italic">— CEO, Obsidian Logistics</cite>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Service Section 3: Passive Detection Systems -->
+<section class="py-24 bg-surface">
+<div class="max-w-7xl mx-auto px-6">
+<div class="text-center max-w-2xl mx-auto mb-20">
+<h2 class="text-sm font-bold text-secondary tracking-[0.2em] uppercase mb-4">03 — Security</h2>
+<h3 class="text-4xl font-headline font-bold text-primary mb-6">Passive Detection Systems</h3>
+<p class="text-on-surface-variant leading-relaxed">Advanced hardware and software synergy designed for the protection of high-value industrial and commercial assets.</p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+<!-- Bento Grid Style -->
+<div class="md:col-span-2 bg-primary-container p-10 flex flex-col justify-between min-h-[400px] relative overflow-hidden">
+<div class="relative z-10">
+<h4 class="text-2xl font-headline font-bold text-on-primary mb-4">Industrial Surveillance</h4>
+<p class="text-on-primary-container max-w-md">Real-time thermal and motion intelligence that operates without human intervention, providing 24/7 celestial oversight.</p>
+</div>
+<div class="flex gap-4 mt-8 relative z-10">
+<span class="bg-secondary/20 text-secondary-fixed-dim px-4 py-1 rounded-full text-xs font-bold border border-secondary/30">Thermal Logic</span>
+<span class="bg-secondary/20 text-secondary-fixed-dim px-4 py-1 rounded-full text-xs font-bold border border-secondary/30">Passive I/O</span>
+</div>
+<div class="absolute bottom-0 right-0 w-2/3 h-2/3 opacity-30">
+<img alt="Sensor Grid" class="w-full h-full object-cover" data-alt="Abstract visualization of a sensor grid and heat signatures in dark navy and glowing amber tones" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBk60qAjlvPkGI4TuG8NW44VFcS8UwABaCN9svWZk4q1F4yz8JD9B6HPdR2wO6xXlBsPCkYy7AGEyvI42CBO-1LjRAAeIapjFvycXLU9yY5ZgmFmbs364Y4PfILeT_GN8Q6bu4jHiNUZlKJjzhtUdDbGsjxVLPdJC9YgRZYGSb_LBBvnO93RW4rHuHZldskfhv3fX8S1VfquYKf0CRpr0YwQYsi8d0jgdtnIdrix6uxrktzzkW_amkq8AewnKrvnPiszfe0CBv0Dvkw"/>
+</div>
+</div>
+<div class="bg-secondary text-on-secondary p-10 flex flex-col justify-center text-center">
+<span class="material-symbols-outlined text-6xl mb-6" data-icon="visibility_lock">visibility_lock</span>
+<h4 class="text-2xl font-headline font-bold mb-4">Unseen Protection</h4>
+<p class="opacity-90 text-sm leading-relaxed">Our systems are designed to be non-intrusive, integrating seamlessly into your existing architecture while providing maximum security coverage.</p>
+</div>
+<div class="md:col-span-3 grid grid-cols-1 md:grid-cols-3 gap-8 mt-4">
+<div class="bg-surface-container-low p-8">
+<span class="text-3xl font-headline font-black text-secondary mb-2 block">99.9%</span>
+<p class="text-xs font-bold text-primary uppercase tracking-widest mb-4">Reliability Rate</p>
+<p class="text-sm text-on-surface-variant">Critical uptime for industrial environments where failure is not an option.</p>
+</div>
+<div class="bg-surface-container-low p-8">
+<span class="text-3xl font-headline font-black text-secondary mb-2 block">&lt; 50ms</span>
+<p class="text-xs font-bold text-primary uppercase tracking-widest mb-4">Detection Latency</p>
+<p class="text-sm text-on-surface-variant">Instantaneous processing through edge-computing integration.</p>
+</div>
+<div class="bg-surface-container-low p-8">
+<span class="text-3xl font-headline font-black text-secondary mb-2 block">Zero</span>
+<p class="text-xs font-bold text-primary uppercase tracking-widest mb-4">False Positives</p>
+<p class="text-sm text-on-surface-variant">Advanced algorithmic filtering ensures you only act on genuine signals.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Insight CTA Section -->
+<section class="py-24 bg-primary text-on-primary">
+<div class="max-w-4xl mx-auto px-6 text-center">
+<h3 class="text-3xl md:text-5xl font-headline font-extrabold mb-8 tracking-tighter">Ready to <span class="text-gradient-gold">Ground</span> your Innovation?</h3>
+<p class="text-on-primary-container text-lg mb-10">We invite you to a celestial consultation to map out your technical future.</p>
+<div class="flex flex-col sm:flex-row gap-4 justify-center">
+<button class="bg-secondary text-on-secondary px-10 py-4 font-headline font-bold rounded-sm hover:opacity-90 transition-all text-sm uppercase tracking-widest">Get AI Insights</button>
+<button class="bg-transparent border border-outline-variant/30 text-on-primary px-10 py-4 font-headline font-bold rounded-sm hover:bg-white/5 transition-all text-sm uppercase tracking-widest">View Portfolio</button>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="bg-[#f8f9fa] dark:bg-[#051125] full-width py-16 mt-20 border-t border-[#775a19]/10">
+<div class="grid grid-cols-1 md:grid-cols-4 gap-12 max-w-7xl mx-auto px-8 w-full font-['Inter'] text-sm leading-relaxed">
+<div class="md:col-span-1">
+<span class="text-lg font-black text-[#051125] dark:text-white mb-6 block">PeakMind Tech</span>
+<p class="text-slate-500 dark:text-slate-400">Celestial Tech for Earthly Business. Bridging the gap between complexity and clarity.</p>
+</div>
+<div>
+<h4 class="font-bold text-primary mb-6">Quick Links</h4>
+<ul class="space-y-4">
+<li><a class="text-slate-500 dark:text-slate-400 hover:text-[#775a19] dark:hover:text-[#775a19] hover:underline decoration-[#775a19] underline-offset-4 transition-all duration-200" href="#">Services</a></li>
+<li><a class="text-slate-500 dark:text-slate-400 hover:text-[#775a19] dark:hover:text-[#775a19] hover:underline decoration-[#775a19] underline-offset-4 transition-all duration-200" href="#">Portfolio</a></li>
+<li><a class="text-slate-500 dark:text-slate-400 hover:text-[#775a19] dark:hover:text-[#775a19] hover:underline decoration-[#775a19] underline-offset-4 transition-all duration-200" href="#">About</a></li>
+</ul>
+</div>
+<div>
+<h4 class="font-bold text-primary mb-6">Legal</h4>
+<ul class="space-y-4">
+<li><a class="text-slate-500 dark:text-slate-400 hover:text-[#775a19] dark:hover:text-[#775a19] hover:underline decoration-[#775a19] underline-offset-4 transition-all duration-200" href="#">Privacy Policy</a></li>
+<li><a class="text-slate-500 dark:text-slate-400 hover:text-[#775a19] dark:hover:text-[#775a19] hover:underline decoration-[#775a19] underline-offset-4 transition-all duration-200" href="#">Terms of Service</a></li>
+</ul>
+</div>
+<div>
+<h4 class="font-bold text-primary mb-6">Contact</h4>
+<p class="text-slate-500 dark:text-slate-400">hello@peakmind.tech</p>
+<p class="text-slate-500 dark:text-slate-400 mt-2">Hong Kong | Shanghai</p>
+</div>
+</div>
+<div class="max-w-7xl mx-auto px-8 mt-16 pt-8 border-t border-outline-variant/10 text-center text-slate-400 text-xs">
+            © 2026 PeakMind Tech. Celestial Tech for Earthly Business.
+        </div>
+</footer>
+</body></html>

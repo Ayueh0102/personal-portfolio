@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>About &amp; Contact | PeakMind Tech (丘山科技)</title>
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;family=Manrope:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "surface-dim": "#d9dadb",
+              "on-secondary-container": "#785a1a",
+              "primary-container": "#1b263b",
+              "on-background": "#191c1d",
+              "on-error-container": "#93000a",
+              "error": "#ba1a1a",
+              "surface-bright": "#f8f9fa",
+              "on-tertiary-fixed-variant": "#574423",
+              "inverse-surface": "#2e3132",
+              "surface-container-high": "#e7e8e9",
+              "on-primary-fixed": "#101b30",
+              "on-surface-variant": "#45474d",
+              "secondary-container": "#fed488",
+              "on-secondary-fixed-variant": "#5d4201",
+              "on-tertiary-container": "#a28963",
+              "tertiary-container": "#332306",
+              "inverse-primary": "#bbc6e2",
+              "tertiary-fixed": "#fcdeb3",
+              "primary-fixed": "#d7e2ff",
+              "tertiary": "#1a0f00",
+              "on-primary-fixed-variant": "#3c475d",
+              "surface-container-low": "#f3f4f5",
+              "on-tertiary-fixed": "#271901",
+              "secondary-fixed": "#ffdea5",
+              "on-primary": "#ffffff",
+              "surface-container-highest": "#e1e3e4",
+              "on-primary-container": "#828da7",
+              "error-container": "#ffdad6",
+              "outline-variant": "#c5c6cd",
+              "surface-container-lowest": "#ffffff",
+              "outline": "#75777d",
+              "surface-tint": "#545e76",
+              "on-error": "#ffffff",
+              "surface-variant": "#e1e3e4",
+              "secondary-fixed-dim": "#e9c176",
+              "surface": "#f8f9fa",
+              "on-secondary-fixed": "#261900",
+              "background": "#f8f9fa",
+              "secondary": "#775a19",
+              "inverse-on-surface": "#f0f1f2",
+              "primary-fixed-dim": "#bbc6e2",
+              "on-tertiary": "#ffffff",
+              "on-surface": "#191c1d",
+              "primary": "#051125",
+              "tertiary-fixed-dim": "#dfc299",
+              "on-secondary": "#ffffff",
+              "surface-container": "#edeeef"
+            },
+            fontFamily: {
+              "headline": ["Manrope"],
+              "body": ["Inter"],
+              "label": ["Inter"]
+            },
+            borderRadius: {"DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem"},
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-nav {
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+        }
+    </style>
+</head>
+<body class="bg-surface text-on-surface font-body selection:bg-secondary-container selection:text-on-secondary-container">
+<!-- TopNavBar -->
+<nav class="bg-white/80 dark:bg-[#051125]/80 backdrop-blur-xl docked full-width top-0 sticky z-50 shadow-sm dark:shadow-none">
+<div class="flex justify-between items-center max-w-7xl mx-auto px-6 py-4 w-full">
+<a href="/" class="flex items-center gap-3">
+<img alt="PeakMind Tech Logo" class="h-8 w-8 object-contain" data-alt="A minimalist tech logo representing a mountain peak combined with digital circuitry in deep navy and gold" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCb-RY8OKm1bjQxKqezfJ-HjxB64ZAJcL_r3dNY72flbnDZs73Mnyq5oSEYZfqikF5EclPln6NFyw9DXBpQzGcydaTo3q97jVpY7KlCM3eY7EJ7aTzuKG0ZM3VF0HHgkG9JxD33hEut5Mzk7BIduHUdrMd9EojqePiof0YJgOC18mtXhkSH08MrPmxUnZpjrfiBmA0PpCKH1I5IeQ5aIZ57PKRKLKsgFJKY0MsXjajiAarOYmFpdCCRN3HYsdL2SF_rkN-18R5YDBv3"/>
+<span class="text-xl font-bold text-[#051125] dark:text-white tracking-tighter font-['Manrope']">PeakMind Tech</span>
+</a>
+<div class="hidden md:flex items-center gap-8">
+<a class="text-slate-600 dark:text-slate-300 hover:text-[#051125] dark:hover:text-white transition-colors font-['Manrope'] font-semibold tracking-tight" href="/services.html">Services</a>
+<a class="text-slate-600 dark:text-slate-300 hover:text-[#051125] dark:hover:text-white transition-colors font-['Manrope'] font-semibold tracking-tight" href="/portfolio.html">Portfolio</a>
+<a class="text-[#775a19] dark:text-[#775a19] border-b-2 border-[#775a19] pb-1 font-['Manrope'] font-semibold tracking-tight" href="/about.html">About</a>
+<a class="text-slate-600 dark:text-slate-300 hover:text-[#051125] dark:hover:text-white transition-colors font-['Manrope'] font-semibold tracking-tight" href="/about.html#contact">Contact</a>
+</div>
+<button class="bg-primary text-on-primary px-5 py-2.5 rounded hover:opacity-80 transition-all duration-300 scale-95 active:scale-90 font-['Manrope'] font-semibold">
+                Get a Consultation
+            </button>
+</div>
+<div class="bg-gradient-to-r from-transparent via-[#775a19]/10 to-transparent h-[1px] w-full absolute bottom-0"></div>
+</nav>
+<main>
+<!-- Hero / Mission Section -->
+<section class="relative pt-24 pb-32 overflow-hidden bg-surface">
+<div class="max-w-7xl mx-auto px-6 grid md:grid-cols-12 gap-12 items-center">
+<div class="md:col-span-7 z-10">
+<span class="inline-block py-1 px-3 mb-6 rounded-sm bg-secondary-container text-on-secondary-container font-label text-xs font-bold tracking-widest uppercase">Our Mission</span>
+<h1 class="font-headline text-5xl md:text-7xl font-extrabold text-primary leading-[1.1] mb-8 tracking-tighter">
+                        Bringing High-End <span class="text-secondary italic">Wisdom</span> to Local Businesses
+                    </h1>
+<p class="text-xl text-on-surface-variant leading-relaxed mb-10 max-w-2xl">
+                        At PeakMind Tech (丘山科技), we believe advanced AI shouldn't be the exclusive domain of Silicon Valley giants. Our philosophy is rooted in democratizing elite technology—taking the "Celestial" intelligence of modern tech and grounding it into practical, high-impact solutions for SMEs.
+                    </p>
+<div class="flex flex-wrap gap-4">
+<div class="flex items-center gap-2 text-primary font-semibold">
+<span class="material-symbols-outlined text-secondary">verified</span>
+<span>Editorial Quality</span>
+</div>
+<div class="flex items-center gap-2 text-primary font-semibold">
+<span class="material-symbols-outlined text-secondary">psychology</span>
+<span>SME-First Logic</span>
+</div>
+</div>
+</div>
+<div class="md:col-span-5 relative">
+<div class="aspect-[4/5] rounded bg-surface-container-low overflow-hidden shadow-2xl">
+<img alt="Modern Office" class="w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-700" data-alt="Interior of a minimalist high-end architectural office with clean lines, natural wood, and large windows overlooking a misty cityscape" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDX-3-Xo-R4L700Bqc78OyIk7BoXYpFcFwQ800yNW5Pl7QnPbDtcOegQdGlyUdrSfwYeTlngTiobnY_uXJWaBKQm-Hcwl6N9Rhw6nMAsT_vh-loOAol5TtQHzSUDhqE58LM8ImdhqDyRdl7oeIoN807z92buRb8QGPBgVIjvYHstDzOHHpojt6C0-zICBBq2wmcbDGibm62y6OqEMJk9P3BAOTS4Qu3vSodu-kIJQTvSeDREDBpMB9-fnu10S1dLvpGDtbHeS9gv9hx"/>
+</div>
+<!-- Decorative Element -->
+<div class="absolute -bottom-6 -left-6 w-32 h-32 bg-secondary/10 backdrop-blur-3xl rounded-full"></div>
+</div>
+</div>
+</section>
+<!-- Philosophy Detail - Asymmetrical Grid -->
+<section class="bg-surface-container-low py-24">
+<div class="max-w-7xl mx-auto px-6">
+<div class="grid md:grid-cols-2 gap-20 items-start">
+<div class="space-y-12">
+<div class="p-10 bg-surface-container-lowest rounded shadow-sm border-l-4 border-secondary">
+<h3 class="font-headline text-2xl font-bold text-primary mb-4">Grounded Intelligence</h3>
+<p class="text-on-surface-variant leading-relaxed">
+                                We strip away the buzzwords to deliver what actually moves the needle. Our systems are designed for the person running the shop, managing the warehouse, or leading the local service firm.
+                            </p>
+</div>
+<div class="p-10 bg-surface-container-lowest rounded shadow-sm">
+<h3 class="font-headline text-2xl font-bold text-primary mb-4">Tactile Innovation</h3>
+<p class="text-on-surface-variant leading-relaxed">
+                                Technology shouldn't feel like a black box. We build interfaces that feel premium, architectural, and—most importantly—controllable.
+                            </p>
+</div>
+</div>
+<div class="pt-12">
+<h2 class="font-headline text-4xl font-bold text-primary mb-6">Why "丘山"?</h2>
+<p class="text-lg text-on-surface-variant mb-6 italic">
+                            "Qiū Shān" translates to Mound and Mountain. It represents our core duality: the steady, reliable foundation (The Mound) and the ambitious, high-reaching vision (The Mountain).
+                        </p>
+<div class="h-[1px] w-24 bg-secondary mb-8"></div>
+<p class="text-on-surface-variant leading-relaxed">
+                            We aren't just developers; we are digital architects. We map the terrain of your business and build the technological infrastructure that allows you to scale without losing your artisanal soul.
+                        </p>
+</div>
+</div>
+</div>
+</section>
+<!-- The Team Section -->
+<section class="py-32 bg-surface">
+<div class="max-w-7xl mx-auto px-6">
+<div class="text-center mb-20">
+<h2 class="font-headline text-4xl font-extrabold text-primary mb-4">The Architects of PeakMind</h2>
+<p class="text-on-surface-variant">A curated collective of specialists dedicated to SME excellence.</p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+<!-- Team Member 1 -->
+<div class="group">
+<div class="aspect-square bg-surface-container-high rounded overflow-hidden mb-6">
+<img alt="Chief Architect" class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-500" data-alt="Professional portrait of a confident technology executive in a dark navy suit with sharp features and a sophisticated background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAV4Fam_kagaQZv257aX8imhWLM084hdcZP1Soe7_XZsTXnluk4P-Y3YBr3jUiKeVFRy5vm83StzjOCfspWj9h76jIMT1LzLswyggSt3rhDh9MpsIalEo18o4DQUy0VpLFRw6kwEBXJ8-etA3XpIWHjVVZ4VrU8bVv8z8VM2jtPWapbz_sTpn0Z7ottNtOvZ4EC-uvjFvb_cLiHjFnUKehOyKRz8zxaIaYM_nyQ-R4mM1nOhdjtv68_pyVtun8RGP1AFtNWtOy7VONK"/>
+</div>
+<h4 class="font-headline text-xl font-bold text-primary">Dr. Liang Chen</h4>
+<p class="text-secondary font-label font-medium text-sm tracking-wide mb-2">Chief AI Strategy</p>
+<p class="text-sm text-on-surface-variant">Bridging the gap between theory and regional business application.</p>
+</div>
+<!-- Team Member 2 -->
+<div class="group">
+<div class="aspect-square bg-surface-container-high rounded overflow-hidden mb-6">
+<img alt="Lead Designer" class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-500" data-alt="Modern professional woman with a creative style, glasses, and a confident look in a minimalist architectural setting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBvPzKxgzQwFcV5mJCumfUSg7qzaPw2orcaSkfoaaUBy9pjwE8sVqvXN4KZ2y_rOB5rQCrBU8lP7boAXCVYp5MqaBSGVMi03vtdeFQhymLp5LUza3K1VqUemSZIGH6KF8PRuzqitygjqCSQrlw5Y0uRCSsGe8HHESSpBxeLgWM00kgTAILBpTN_PSql0aw_bOjBqt4SJlJrzS0S2MNdMCa-QolunWNzdi2sIy9rG199YQaHTiY9ls_ok4Ez-HS3F_lv1Pk15dg4uELt"/>
+</div>
+<h4 class="font-headline text-xl font-bold text-primary">Sarah Zhang</h4>
+<p class="text-secondary font-label font-medium text-sm tracking-wide mb-2">Lead Systems Designer</p>
+<p class="text-sm text-on-surface-variant">Defining the "Celestial Grounding" aesthetic across every touchpoint.</p>
+</div>
+<!-- Team Member 3 -->
+<div class="group">
+<div class="aspect-square bg-surface-container-high rounded overflow-hidden mb-6">
+<img alt="Engineering Lead" class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-500" data-alt="Tech leader in a professional yet relaxed environment, symbolizing grounded technical expertise and approachability" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCRnZaOF9IBgdd0VPqYYEP4RFZSCGHNs1jzOugIkYygbjtBDQwYiekzVQOw68cncix8BoamTgaGeqidTo_vpBG26bMl4H0y9CMVUsyYTjKuQl52yj3JrCl-Cu0LFqyAPbh79NlfhWTLaYcgGNOgek8Y8qKfOQsFkFsw72-ulIDT4gLSXw8lIF5RuCY6Z2ssfjPHxJTM5T_Ff1hDo1uQVnnIiejFY0ff5r-jFGY7Vwa4zSQTdJ6JJv5f2VS6uns7KNqWAheILLkbaWSZ"/>
+</div>
+<h4 class="font-headline text-xl font-bold text-primary">Marcus Wong</h4>
+<p class="text-secondary font-label font-medium text-sm tracking-wide mb-2">Engineering Operations</p>
+<p class="text-sm text-on-surface-variant">Scaling complex infrastructures with surgical precision and reliability.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Contact Section -->
+<section id="contact" class="pb-24 pt-12">
+<div class="max-w-7xl mx-auto px-6 grid md:grid-cols-2 gap-12 items-start">
+<!-- Contact Info & Map -->
+<div class="order-2 md:order-1 space-y-12">
+<div class="bg-primary text-on-primary p-12 rounded shadow-2xl relative overflow-hidden">
+<div class="absolute top-0 right-0 w-64 h-64 bg-secondary/10 rounded-full -mr-32 -mt-32"></div>
+<h2 class="font-headline text-3xl font-bold mb-8">Reach the Peak</h2>
+<div class="space-y-6 relative z-10">
+<div class="flex gap-4 items-start">
+<span class="material-symbols-outlined text-secondary">location_on</span>
+<div>
+<p class="font-bold text-white mb-1">Office Location</p>
+<p class="text-on-primary-container text-sm">Tech Hub Plaza, Level 42<br/>Jing'an District, Shanghai</p>
+</div>
+</div>
+<div class="flex gap-4 items-start">
+<span class="material-symbols-outlined text-secondary">mail</span>
+<div>
+<p class="font-bold text-white mb-1">Email Us</p>
+<p class="text-on-primary-container text-sm">hello@peakmind.tech</p>
+</div>
+</div>
+<div class="flex gap-4 items-start">
+<span class="material-symbols-outlined text-secondary">call</span>
+<div>
+<p class="font-bold text-white mb-1">Consultation Line</p>
+<p class="text-on-primary-container text-sm">+86 (21) 555-0198</p>
+</div>
+</div>
+</div>
+</div>
+<div class="h-[400px] w-full bg-surface-container-high rounded overflow-hidden" data-location="Shanghai, China" style="">
+<img alt="Map of Shanghai" class="w-full h-full object-cover" data-alt="A stylized, high-contrast map view of downtown Shanghai with deep navy streets and golden landmarks" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD7Ij7ITzerFHnkHW-b8UoZmk_GIjKRziiFxgYX-u8Jt9ZnYqhBv8YS1sli_gAsrdoJue6JkXzhAuMVv1PdCzxSQSpTW_dLOIv3CK2tbrVHscnf55x4834R7Vq83Kwtz3n-ccfi483HQEy66PdKJm5tSQoUTtbExIH0MXELvTLxo-epy6LXrXC3p-bsXZvDLnm8QI9NflbOqBLTdY-HHbD3wNg6aXMiyAzRShBmdKuhrLovEa07fATYmfJy70j3TTZtyiTS3nCMoRoW"/>
+</div>
+</div>
+<!-- Contact Form -->
+<div class="order-1 md:order-2 bg-surface-container-lowest p-12 rounded shadow-sm">
+<h3 class="font-headline text-3xl font-bold text-primary mb-2">Build Your Future</h3>
+<p class="text-on-surface-variant mb-10">Share your vision, and we’ll show you how to ground it in reality.</p>
+<form class="space-y-8">
+<div class="grid md:grid-cols-2 gap-8">
+<div class="relative group">
+<label class="font-label text-xs font-bold uppercase tracking-wider text-on-surface-variant mb-2 block">Name</label>
+<input class="w-full bg-transparent border-0 border-b-2 border-outline-variant focus:ring-0 focus:border-secondary transition-all py-2 placeholder:text-surface-dim" placeholder="John Doe" type="text"/>
+</div>
+<div class="relative group">
+<label class="font-label text-xs font-bold uppercase tracking-wider text-on-surface-variant mb-2 block">Company</label>
+<input class="w-full bg-transparent border-0 border-b-2 border-outline-variant focus:ring-0 focus:border-secondary transition-all py-2 placeholder:text-surface-dim" placeholder="Global SME Ltd." type="text"/>
+</div>
+</div>
+<div class="relative group">
+<label class="font-label text-xs font-bold uppercase tracking-wider text-on-surface-variant mb-2 block">Email</label>
+<input class="w-full bg-transparent border-0 border-b-2 border-outline-variant focus:ring-0 focus:border-secondary transition-all py-2 placeholder:text-surface-dim" placeholder="john@company.com" type="email"/>
+</div>
+<div class="relative group">
+<label class="font-label text-xs font-bold uppercase tracking-wider text-on-surface-variant mb-2 block">What can we build for you?</label>
+<textarea class="w-full bg-transparent border-0 border-b-2 border-outline-variant focus:ring-0 focus:border-secondary transition-all py-2 placeholder:text-surface-dim resize-none" placeholder="Describe your challenge..." rows="4"></textarea>
+</div>
+<button class="w-full bg-primary text-on-primary py-4 px-8 rounded font-headline font-bold text-lg hover:bg-primary/90 transition-all flex items-center justify-center gap-2" type="submit">
+<span>Get AI Insights</span>
+<span class="material-symbols-outlined text-secondary">bolt</span>
+</button>
+</form>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="bg-[#f8f9fa] dark:bg-[#051125] full-width py-16 mt-20 border-t border-[#775a19]/10">
+<div class="grid grid-cols-1 md:grid-cols-4 gap-12 max-w-7xl mx-auto px-8 w-full">
+<div class="md:col-span-1">
+<span class="text-lg font-black text-[#051125] dark:text-white block mb-4">PeakMind Tech</span>
+<p class="font-['Inter'] text-sm leading-relaxed text-slate-500 dark:text-slate-400">
+                    Celestial Tech for Earthly Business. Bridging elite AI and SME reality.
+                </p>
+</div>
+<div>
+<h5 class="font-bold text-primary dark:text-white mb-6 font-['Manrope']">Navigation</h5>
+<ul class="space-y-4">
+<li><a class="font-['Inter'] text-sm text-slate-500 dark:text-slate-400 hover:text-[#775a19] hover:underline decoration-[#775a19] underline-offset-4" href="#">Services</a></li>
+<li><a class="font-['Inter'] text-sm text-slate-500 dark:text-slate-400 hover:text-[#775a19] hover:underline decoration-[#775a19] underline-offset-4" href="#">Portfolio</a></li>
+<li><a class="font-['Inter'] text-sm text-[#775a19] font-medium" href="#">About</a></li>
+</ul>
+</div>
+<div>
+<h5 class="font-bold text-primary dark:text-white mb-6 font-['Manrope']">Support</h5>
+<ul class="space-y-4">
+<li><a class="font-['Inter'] text-sm text-slate-500 dark:text-slate-400 hover:text-[#775a19] hover:underline decoration-[#775a19] underline-offset-4" href="#">Privacy Policy</a></li>
+<li><a class="font-['Inter'] text-sm text-slate-500 dark:text-slate-400 hover:text-[#775a19] hover:underline decoration-[#775a19] underline-offset-4" href="#">Terms of Service</a></li>
+</ul>
+</div>
+<div>
+<h5 class="font-bold text-primary dark:text-white mb-6 font-['Manrope']">Stay Connected</h5>
+<div class="flex gap-4">
+<a class="w-10 h-10 rounded bg-primary-container flex items-center justify-center text-white hover:opacity-80 transition-all" href="#">
+<span class="material-symbols-outlined text-sm">share</span>
+</a>
+<a class="w-10 h-10 rounded bg-primary-container flex items-center justify-center text-white hover:opacity-80 transition-all" href="#">
+<span class="material-symbols-outlined text-sm">alternate_email</span>
+</a>
+</div>
+</div>
+</div>
+<div class="max-w-7xl mx-auto px-8 mt-16 pt-8 border-t border-outline-variant/10 text-center">
+<p class="font-['Inter'] text-sm leading-relaxed text-slate-500 dark:text-slate-400">
+                © 2026 PeakMind Tech. Celestial Tech for Earthly Business.
+            </p>
+</div>
+</footer>
+</body></html>

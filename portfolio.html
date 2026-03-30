@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Portfolio | PeakMind Tech (丘山科技)</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "surface-dim": "#d9dadb",
+              "on-secondary-container": "#785a1a",
+              "primary-container": "#1b263b",
+              "on-background": "#191c1d",
+              "on-error-container": "#93000a",
+              "error": "#ba1a1a",
+              "surface-bright": "#f8f9fa",
+              "on-tertiary-fixed-variant": "#574423",
+              "inverse-surface": "#2e3132",
+              "surface-container-high": "#e7e8e9",
+              "on-primary-fixed": "#101b30",
+              "on-surface-variant": "#45474d",
+              "secondary-container": "#fed488",
+              "on-secondary-fixed-variant": "#5d4201",
+              "on-tertiary-container": "#a28963",
+              "tertiary-container": "#332306",
+              "inverse-primary": "#bbc6e2",
+              "tertiary-fixed": "#fcdeb3",
+              "primary-fixed": "#d7e2ff",
+              "tertiary": "#1a0f00",
+              "on-primary-fixed-variant": "#3c475d",
+              "surface-container-low": "#f3f4f5",
+              "on-tertiary-fixed": "#271901",
+              "secondary-fixed": "#ffdea5",
+              "on-primary": "#ffffff",
+              "surface-container-highest": "#e1e3e4",
+              "on-primary-container": "#828da7",
+              "error-container": "#ffdad6",
+              "outline-variant": "#c5c6cd",
+              "surface-container-lowest": "#ffffff",
+              "outline": "#75777d",
+              "surface-tint": "#545e76",
+              "on-error": "#ffffff",
+              "surface-variant": "#e1e3e4",
+              "secondary-fixed-dim": "#e9c176",
+              "surface": "#f8f9fa",
+              "on-secondary-fixed": "#261900",
+              "background": "#f8f9fa",
+              "secondary": "#775a19",
+              "inverse-on-surface": "#f0f1f2",
+              "primary-fixed-dim": "#bbc6e2",
+              "on-tertiary": "#ffffff",
+              "on-surface": "#191c1d",
+              "primary": "#051125",
+              "tertiary-fixed-dim": "#dfc299",
+              "on-secondary": "#ffffff",
+              "surface-container": "#edeeef"
+            },
+            fontFamily: {
+              "headline": ["Manrope"],
+              "body": ["Inter"],
+              "label": ["Inter"]
+            },
+            borderRadius: {"DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem"},
+          },
+        },
+      }
+    </script>
+<style>
+      .material-symbols-outlined {
+        font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+      }
+      .glass-nav {
+        backdrop-filter: blur(20px);
+        -webkit-backdrop-filter: blur(20px);
+      }
+      .asymmetric-grid {
+        display: grid;
+        grid-template-columns: repeat(12, 1fr);
+      }
+    </style>
+</head>
+<body class="bg-surface text-on-surface font-body selection:bg-secondary-container selection:text-on-secondary-container">
+<!-- TopNavBar -->
+<nav class="bg-white/80 dark:bg-[#051125]/80 backdrop-blur-xl docked full-width top-0 sticky z-50 shadow-sm dark:shadow-none">
+<div class="flex justify-between items-center max-w-7xl mx-auto px-6 py-4 w-full">
+<a href="/" class="flex items-center gap-2">
+<span class="text-xl font-bold text-[#051125] dark:text-white tracking-tighter font-headline">PeakMind Tech</span>
+</a>
+<!-- Desktop Links -->
+<div class="hidden md:flex items-center gap-8">
+<a class="text-slate-600 dark:text-slate-300 hover:text-[#051125] dark:hover:text-white transition-colors font-headline font-semibold tracking-tight" href="/services.html">Services</a>
+<a class="text-[#775a19] dark:text-[#775a19] border-b-2 border-[#775a19] pb-1 font-headline font-semibold tracking-tight" href="/portfolio.html">Portfolio</a>
+<a class="text-slate-600 dark:text-slate-300 hover:text-[#051125] dark:hover:text-white transition-colors font-headline font-semibold tracking-tight" href="/about.html">About</a>
+<a class="text-slate-600 dark:text-slate-300 hover:text-[#051125] dark:hover:text-white transition-colors font-headline font-semibold tracking-tight" href="/about.html#contact">Contact</a>
+</div>
+<button class="bg-primary text-on-primary px-5 py-2.5 rounded-DEFAULT font-headline font-semibold tracking-tight scale-95 active:scale-90 transition-transform hover:opacity-80">
+                Get a Consultation
+            </button>
+</div>
+<div class="bg-gradient-to-r from-transparent via-[#775a19]/10 to-transparent h-[1px] w-full absolute bottom-0"></div>
+</nav>
+<main class="max-w-7xl mx-auto px-6 pt-20">
+<!-- Hero Section: Editorial Header -->
+<header class="mb-24 flex flex-col md:flex-row items-end gap-8">
+<div class="md:w-2/3">
+<h1 class="font-headline text-5xl md:text-7xl font-extrabold text-primary tracking-tighter mb-6 leading-[1.1]">
+                    Celestial Tech. <br/>
+<span class="text-secondary italic font-medium">Grounded Results.</span>
+</h1>
+<p class="text-on-surface-variant text-lg max-w-xl leading-relaxed">
+                    We bridge the gap between ethereal AI complexity and the practical demands of modern business. Explore how we've empowered local leaders through intentional engineering.
+                </p>
+</div>
+<div class="md:w-1/3 flex justify-end">
+<div class="bg-surface-container-low p-6 rounded-DEFAULT border-b-2 border-secondary/20">
+<span class="text-secondary font-headline font-bold text-4xl block">12+</span>
+<span class="text-on-surface-variant text-sm font-label uppercase tracking-widest">SME Partners in 2024</span>
+</div>
+</div>
+</header>
+<!-- Portfolio Bento Grid -->
+<div class="grid grid-cols-1 md:grid-cols-12 gap-6 mb-32">
+<!-- Case Study 1: Retail AI (The Anchor) -->
+<div class="md:col-span-8 group cursor-pointer">
+<div class="bg-surface-container-low overflow-hidden transition-all duration-500 hover:shadow-xl">
+<div class="relative h-[500px] overflow-hidden">
+<img alt="Luxury boutique interior" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" data-alt="Interior of a high-end fashion boutique with minimalist wood displays and soft warm ambient lighting reflecting off metallic surfaces" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAb922mWizOWAcjHds6njPh0ye438JTQyJLGIi98uBsPPDjaA8uFxjuuGYKLPjc043z4916tT-hHdq3lvJdom9ORknn7JJs4CYedo_H3u5AGwdF-AV_sYr15e4tb3TlPIXHKVgLHa2BD9yXqK0__gfsJZH00JFOF2Q0fsdnmTa4zyDzYaQGMWcXVyrD3oUX2XEomqVsyxYCRBoE2e1yr0SqzfmeqTO1S7g4bI4Tbvdl0Rf2EbtVUT-x8HkXUF1OzJMJVozw5_Fhk9A9"/>
+<div class="absolute inset-0 bg-primary/20 mix-blend-multiply transition-opacity group-hover:opacity-10"></div>
+<div class="absolute bottom-8 left-8">
+<span class="bg-secondary-container text-on-secondary-container px-3 py-1 text-xs font-bold tracking-widest uppercase mb-4 inline-block">Retail Sector</span>
+<h3 class="font-headline text-3xl font-bold text-white tracking-tight">Retail AI Transformation</h3>
+</div>
+</div>
+<div class="p-10 flex flex-col md:flex-row gap-8 justify-between bg-surface-container-lowest">
+<div class="max-w-md">
+<p class="text-on-surface-variant font-label text-sm uppercase tracking-widest mb-2">Project Goal</p>
+<p class="text-on-surface text-lg leading-relaxed">Modernize a local boutique's inventory and customer engagement using predictive demand forecasting and personalized styling AI.</p>
+</div>
+<div class="flex flex-col justify-end text-right border-l-2 border-secondary/10 pl-8">
+<p class="text-on-surface-variant font-label text-sm uppercase tracking-widest mb-2">The Result</p>
+<span class="text-secondary font-headline text-4xl font-extrabold tracking-tighter">30% Increase</span>
+<p class="text-on-surface-variant text-sm">In Inventory Efficiency</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Side Insight Chip -->
+<div class="md:col-span-4 bg-primary text-on-primary p-10 flex flex-col justify-center items-start relative overflow-hidden">
+<div class="absolute -top-10 -right-10 w-40 h-40 bg-secondary/10 rounded-full blur-3xl"></div>
+<span class="material-symbols-outlined text-secondary text-5xl mb-6" data-icon="auto_awesome">auto_awesome</span>
+<h4 class="font-headline text-2xl font-bold mb-4 tracking-tight">Wisdom as a Service</h4>
+<p class="text-on-primary-container text-sm leading-relaxed mb-8">
+                    Our AI isn't just code; it's a digital consultant trained on your specific business DNA. We don't just deliver software; we deliver insight.
+                </p>
+<div class="bg-primary-container p-4 rounded-DEFAULT w-full">
+<p class="text-secondary font-bold text-xs uppercase tracking-widest mb-1">Status</p>
+<p class="text-white text-sm">Deploying Earth-Side Solutions</p>
+</div>
+</div>
+<!-- Case Study 2: Logistics Portal (Balanced Depth) -->
+<div class="md:col-span-6 group cursor-pointer">
+<div class="bg-surface-container-low overflow-hidden transition-all duration-500 hover:shadow-xl">
+<div class="relative h-[400px]">
+<img alt="Logistics warehouse management" class="w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-700" data-alt="Modern logistics warehouse with automated shelving systems and blue atmospheric lighting emphasizing precision and scale" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBFJl_aOW5zwq-htgdNNML5YKrBEGiaNbrHY3IzvHbjshIfsSywh3bY2_k_GNFAV2AlLNlixYVU47Py1yYjS4LZM-G9tlW4MOYHfgCR15iAaeZuFo_BwXPs8TtZAkRGPjCvNCLyfg9f8NHR-u0PT_sQnZk4d6KljYcruCnfXWRLYHMuEpWfefKKVZ8EKR8h4o786jdKBvSmErvMdeIHFWuLNCMZCt2RnjBn5EgjIRD1eMj9dk9Xu0Uch-37Eq_YZfO2f2Yt2xEwGOmH"/>
+<div class="absolute inset-0 bg-primary/40 mix-blend-overlay"></div>
+</div>
+<div class="p-10 bg-surface-container-lowest">
+<span class="text-secondary font-label text-xs font-bold tracking-widest uppercase mb-2 inline-block">SME Logistics</span>
+<h3 class="font-headline text-2xl font-bold text-primary tracking-tight mb-4">Custom Logistics Portal</h3>
+<p class="text-on-surface-variant text-sm mb-8 leading-relaxed">
+                            Engineered a seamless tracking and route optimization engine for a regional shipping SME, reducing fuel waste and idle times.
+                        </p>
+<div class="flex items-center gap-4">
+<span class="text-secondary font-headline text-2xl font-extrabold">22%</span>
+<span class="text-on-surface-variant text-xs uppercase tracking-widest font-bold">Reduction in Lead Times</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Case Study 3: Smart Monitoring (Industrial Precision) -->
+<div class="md:col-span-6 group cursor-pointer">
+<div class="bg-surface-container-low overflow-hidden transition-all duration-500 hover:shadow-xl">
+<div class="relative h-[400px]">
+<img alt="Factory monitoring tech" class="w-full h-full object-cover" data-alt="Close-up of industrial machinery sensors with glowing status indicators in a clean, high-tech factory environment" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCb2bXrOrHlAssgLPDSWipYCn23axffRpjecDjAO5WnotT-l1PnNp8mers26PUaNiBH1YPZnCF_7e6uiXwsjMxMvJQSk5zGk3pSES_PNVvz2DVsTkeBc3WsR0fsiArcswu3NcrK8kODSW2XPlCsVWlxgA5lxFzTgcyLkzVRbULRal9Qs8-pgqXtFkvwU_UIjun8RSWDk6h243vPU4-eRuxoxxhdeawuS3G7m-pznfKs1xXsuOSQj3d6I6mMBP7sKLJ-Wvd8XWsnw3_H"/>
+<div class="absolute inset-0 bg-primary/30 mix-blend-color"></div>
+</div>
+<div class="p-10 bg-surface-container-lowest">
+<span class="text-secondary font-label text-xs font-bold tracking-widest uppercase mb-2 inline-block">Small Factory Ops</span>
+<h3 class="font-headline text-2xl font-bold text-primary tracking-tight mb-4">Smart Monitoring System</h3>
+<p class="text-on-surface-variant text-sm mb-8 leading-relaxed">
+                            Implemented an IoT-driven predictive maintenance layer for a specialized manufacturing plant, preventing costly downtime.
+                        </p>
+<div class="flex items-center gap-4">
+<span class="text-secondary font-headline text-2xl font-extrabold">0.02%</span>
+<span class="text-on-surface-variant text-xs uppercase tracking-widest font-bold">Unexpected Downtime</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- CTA Section -->
+<section class="mb-32 bg-surface-container-low p-12 md:p-24 relative overflow-hidden flex flex-col items-center text-center">
+<div class="absolute top-0 right-0 w-96 h-96 bg-secondary/5 rounded-full -mr-48 -mt-48 blur-3xl"></div>
+<div class="max-w-2xl relative z-10">
+<h2 class="font-headline text-4xl font-extrabold text-primary mb-6 tracking-tighter">Ready to Ground Your Vision?</h2>
+<p class="text-on-surface-variant mb-10 text-lg">
+                    Whether you're a boutique or a factory, our celestial technology is ready to work for you. Let's build your next case study together.
+                </p>
+<div class="flex flex-col md:flex-row gap-4 justify-center">
+<button class="bg-secondary text-white px-8 py-4 font-headline font-bold text-sm uppercase tracking-widest hover:opacity-90 transition-all">
+                        Schedule Discovery
+                    </button>
+<button class="border-b-2 border-primary text-primary px-8 py-4 font-headline font-bold text-sm uppercase tracking-widest hover:bg-surface-container-high transition-all">
+                        View More Insights
+                    </button>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="bg-[#f8f9fa] dark:bg-[#051125] full-width py-16 mt-20 border-t border-[#775a19]/10">
+<div class="grid grid-cols-1 md:grid-cols-4 gap-12 max-w-7xl mx-auto px-8 w-full">
+<div class="md:col-span-1">
+<span class="text-lg font-black text-[#051125] dark:text-white block mb-4 font-headline">PeakMind Tech</span>
+<p class="font-['Inter'] text-sm leading-relaxed text-slate-500 dark:text-slate-400">
+                    Celestial Tech for Earthly Business. Bridging the gap between AI and SME reality.
+                </p>
+</div>
+<div>
+<h5 class="font-headline font-bold text-primary mb-4">Quick Links</h5>
+<ul class="space-y-3 font-['Inter'] text-sm leading-relaxed">
+<li><a class="text-slate-500 dark:text-slate-400 hover:text-[#775a19] dark:hover:text-[#775a19] hover:underline decoration-[#775a19] underline-offset-4 transition-all duration-200" href="#">Services</a></li>
+<li><a class="text-[#775a19] font-medium hover:underline decoration-[#775a19] underline-offset-4 transition-all duration-200" href="#">Portfolio</a></li>
+<li><a class="text-slate-500 dark:text-slate-400 hover:text-[#775a19] dark:hover:text-[#775a19] hover:underline decoration-[#775a19] underline-offset-4 transition-all duration-200" href="#">About</a></li>
+</ul>
+</div>
+<div>
+<h5 class="font-headline font-bold text-primary mb-4">Legal</h5>
+<ul class="space-y-3 font-['Inter'] text-sm leading-relaxed">
+<li><a class="text-slate-500 dark:text-slate-400 hover:text-[#775a19] dark:hover:text-[#775a19] hover:underline decoration-[#775a19] underline-offset-4 transition-all duration-200" href="#">Privacy Policy</a></li>
+<li><a class="text-slate-500 dark:text-slate-400 hover:text-[#775a19] dark:hover:text-[#775a19] hover:underline decoration-[#775a19] underline-offset-4 transition-all duration-200" href="#">Terms of Service</a></li>
+</ul>
+</div>
+<div>
+<h5 class="font-headline font-bold text-primary mb-4">Newsletter</h5>
+<div class="relative">
+<input class="w-full bg-transparent border-b-2 border-outline-variant py-2 text-sm focus:border-secondary transition-colors outline-none" placeholder="Email Address" type="email"/>
+<button class="absolute right-0 bottom-2 text-secondary">
+<span class="material-symbols-outlined" data-icon="arrow_forward">arrow_forward</span>
+</button>
+</div>
+</div>
+</div>
+<div class="max-w-7xl mx-auto px-8 mt-16 pt-8 border-t border-outline-variant/10 text-center">
+<p class="font-['Inter'] text-sm leading-relaxed text-slate-500 dark:text-slate-400">© 2026 PeakMind Tech. Celestial Tech for Earthly Business.</p>
+</div>
+</footer>
+</body></html>
