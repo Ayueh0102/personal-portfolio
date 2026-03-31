@@ -873,13 +873,14 @@ document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
 // Parallax + nav scroll state + scroll progress bar
 const navWrapper = document.getElementById('nav-wrapper');
 const progressBar = document.getElementById('scroll-progress');
+const parallaxEls = [...document.querySelectorAll('.parallax-slow')];
 let parallaxTicking = false;
 window.addEventListener('scroll', () => {
   if (!parallaxTicking) {
     requestAnimationFrame(() => {
       const scrolled = window.pageYOffset;
       // Parallax
-      document.querySelectorAll('.parallax-slow').forEach(el => {
+      parallaxEls.forEach(el => {
         el.style.transform = `translateY(${scrolled * 0.05}px)`;
       });
       // Nav scroll state
