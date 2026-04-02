@@ -9,7 +9,6 @@ export default defineConfig({
         services: resolve(__dirname, 'services.html'),
         portfolio: resolve(__dirname, 'portfolio.html'),
         about: resolve(__dirname, 'about.html'),
-        onboarding: resolve(__dirname, 'onboarding.html'),
       },
     },
   },
