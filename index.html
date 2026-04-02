@@ -229,7 +229,7 @@ a:focus-visible, button:focus-visible {
 }
 /* Bento card hover */
 .bento-card {
-  transition: transform 0.3s cubic-bezier(0.23,1,0.32,1), box-shadow 0.3s ease, border-color 0.3s ease;
+  transition: transform 0.3s cubic-bezier(0.23,1,0.32,1), border-color 0.3s ease;
   overflow: hidden;
 }
 .bento-card:hover {
@@ -971,6 +971,73 @@ if (twEl) {
     document.getElementById(prefix + '-core').setAttribute('cy', pts[0].y);
   }
 
+  // --- Glass light-through effect ---
+  var glassCards = Array.from(document.querySelectorAll('.bento-card'));
+  var svgRect = starsSvg.getBoundingClientRect();
+
+  function svgToScreen(sx, sy) {
+    // Convert SVG viewBox coords (1440x900) to screen coords
+    var r = starsSvg.getBoundingClientRect();
+    return {
+      x: r.left + (sx / 1440) * r.width,
+      y: r.top + (sy / 900) * r.height
+    };
+  }
+
+  function applyGlassGlow(cometX, cometY, color) {
+    glassCards.forEach(function (card) {
+      var rect = card.getBoundingClientRect();
+      // Card center
+      var cx = rect.left + rect.width / 2;
+      var cy = rect.top + rect.height / 2;
+      // Screen coords of comet
+      var sc = svgToScreen(cometX, cometY);
+      // Distance from comet to card center
+      var dx = sc.x - cx, dy = sc.y - cy;
+      var dist = Math.sqrt(dx * dx + dy * dy);
+      // Glow radius — affect cards within range
+      var maxDist = 450;
+      if (dist > maxDist) {
+        // Clear any existing glow
+        if (card._glowActive) {
+          card.style.boxShadow = '';
+          card._glowActive = false;
+        }
+        return;
+      }
+      var intensity = 1 - (dist / maxDist);
+      intensity = intensity * intensity; // ease-in for softer falloff
+      // Position of glow on the card edge (relative %)
+      var px = ((sc.x - rect.left) / rect.width) * 100;
+      var py = ((sc.y - rect.top) / rect.height) * 100;
+      // Clamp position
+      px = Math.max(-20, Math.min(120, px));
+      py = Math.max(-20, Math.min(120, py));
+      var alpha = (intensity * 0.4).toFixed(3);
+      var spread = Math.round(20 + intensity * 35);
+      // Store glow data per comet source, merge later
+      if (!card._glows) card._glows = {};
+      card._glows[color] = {
+        inset: 'inset ' + Math.round((px - 50) * 0.3) + 'px ' + Math.round((py - 50) * 0.3) + 'px ' + spread + 'px rgba(' + color + ',' + alpha + ')',
+        outer: '0 0 ' + Math.round(intensity * 40) + 'px rgba(' + color + ',' + (intensity * 0.15).toFixed(3) + ')'
+      };
+      card._glowActive = true;
+    });
+  }
+
+  // Store last comet head positions
+  var lastComet1 = { x: 0, y: 0 };
+  var lastComet2 = { x: 0, y: 0 };
+
+  var _origUpdateComet = updateComet;
+  updateComet = function (prefix, path, len, gradId, progress) {
+    _origUpdateComet(prefix, path, len, gradId, progress);
+    var headDist = len * Math.min(progress, 0.98);
+    var head = path.getPointAtLength(headDist);
+    if (prefix === 'comet1') lastComet1 = head;
+    else lastComet2 = head;
+  };
+
   var raf = null;
   function tick() {
     raf = null;
@@ -981,6 +1048,26 @@ if (twEl) {
     if (fade > 0) {
       updateComet('comet1', p1, len1, 'trail-grad-1', prog);
       updateComet('comet2', p2, len2, 'trail-grad-2', prog);
+      // Clear previous glow data
+      glassCards.forEach(function (c) { c._glows = {}; });
+      // Apply glass glow from both comets
+      applyGlassGlow(lastComet1.x, lastComet1.y, '233,193,118');
+      applyGlassGlow(lastComet2.x, lastComet2.y, '139,180,214');
+      // Merge and apply final box-shadow
+      glassCards.forEach(function (c) {
+        if (!c._glowActive) { c.style.boxShadow = ''; return; }
+        var parts = [];
+        for (var k in c._glows) {
+          parts.push(c._glows[k].inset);
+          parts.push(c._glows[k].outer);
+        }
+        c.style.boxShadow = parts.join(',');
+      });
+    } else {
+      // Clear all glows when comets not visible
+      glassCards.forEach(function (c) {
+        if (c._glowActive) { c.style.boxShadow = ''; c._glowActive = false; }
+      });
     }
   }
 
@@ -1021,7 +1108,7 @@ if (twEl) {
       'background-image:url(' + url + ');' +
       'background-repeat:repeat;background-size:128px;' +
       'background-position:' + grainOffset(el) + ';' +
-      (isDark ? 'mix-blend-mode:screen;opacity:0.6;' : 'mix-blend-mode:multiply;opacity:0.5;');
+      (isDark ? 'mix-blend-mode:overlay;opacity:0.4;' : 'mix-blend-mode:multiply;opacity:0.5;');
     el.style.position = 'relative';
     if (appendLast) {
       el.appendChild(div);
