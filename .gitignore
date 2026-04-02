@@ -1,6 +1,8 @@
 node_modules/
 .playwright-mcp/
 stitch-html/
+dist/
+.claude/
 
 # Screenshots / temp images
 *.png
@@ -9,3 +11,6 @@ stitch-html/
 
 # OS
 .DS_Store
+
+# Documents
+*.docx
