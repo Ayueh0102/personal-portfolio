@@ -167,12 +167,13 @@ function initMountain() {
   el.appendChild(renderer.domElement);
 
   const scene = new THREE.Scene();
-  // Subtle atmospheric fog
-  scene.fog = new THREE.FogExp2(0x060f1a, 0.018);
+  // Atmospheric fog blending peaks into sky
+  scene.fog = new THREE.FogExp2(0x060f1a, 0.012);
 
-  const camera = new THREE.PerspectiveCamera(52, W / H, 0.1, 300);
-  camera.position.set(0, 16, 32);
-  camera.lookAt(0, 3, 0);
+  // Camera: pull back and up so mountains fill lower half, sky fills upper half
+  const camera = new THREE.PerspectiveCamera(55, W / H, 0.1, 300);
+  camera.position.set(0, 22, 42);
+  camera.lookAt(0, 0, 0);
 
   // Lighting
   scene.add(new THREE.AmbientLight(0x0d1f33, 0.8));
