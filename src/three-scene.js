@@ -43,8 +43,8 @@ function initMountain() {
   scene.fog = new THREE.FogExp2(0x101d30, 0.015);
 
   const camera = new THREE.PerspectiveCamera(60, W / H, 0.1, 1000);
-  camera.position.set(0, 10, 45);
-  camera.lookAt(0, 8, -100);
+  camera.position.set(0, 28, 35);
+  camera.lookAt(0, 5, -100);
 
   // Raindrop setup for Shader
   const DROP_COUNT = 15;
@@ -54,10 +54,12 @@ function initMountain() {
   // Shader logic
   const vertexShader = `
     uniform float time;
+    uniform float uvOffset;
     varying float vElevation;
     varying vec2 vUv;
     varying float vDist;
     varying vec2 vModelPos;
+    varying float vUvOffset;
 
     float random (in vec2 st) {
         return fract(sin(dot(st.xy, vec2(12.9898,78.233))) * 43758.5453123);
@@ -91,20 +93,13 @@ function initMountain() {
 
     void main() {
         vUv = uv;
-        // Scale of terrain
-        vec2 pos = vec2(uv.x * 6.0, uv.y * 15.0); 
-        
-        // Endless fast flight forward
-        float t = time * 0.12;
-        vec2 flow = vec2(0.0, -t);
-        
-        // Towering height calculation
-        float elevation = ridgedFBM(pos + flow) * 45.0;
-        
-        // Valley canyon in the center
-        float distFromCenter = abs(uv.x - 0.5) * 2.0; 
-        float valley = pow(distFromCenter, 1.8);
-        elevation *= (0.1 + valley * 0.9);
+        vUvOffset = uvOffset;
+        // UV offset allows each tile to sample a DIFFERENT part of noise space
+        // so tiles can be seamlessly tiled end-to-end
+        vec2 pos = vec2(uv.x * 6.0, (uv.y + uvOffset) * 15.0);
+
+        // Mountain shape is FIXED — no time dependency on height
+        float elevation = ridgedFBM(pos) * 45.0;
 
         vElevation = elevation;
         
@@ -131,6 +126,7 @@ function initMountain() {
     varying vec2 vUv;
     varying float vDist;
     varying vec2 vModelPos;
+    varying float vUvOffset;
 
     void main() {
         vec3 color = baseColor;
@@ -143,9 +139,8 @@ function initMountain() {
         float glowLine = smoothstep(lineWeight + 0.05, lineWeight, contour) + 
                          smoothstep(1.0 - lineWeight - 0.05, 1.0 - lineWeight, contour);
         
-        // Additionally, we overlay spatial grid lines that mechanically move with the terrain.
-        // vUv.y is the physical layout, we move it backward to trace the flow
-        float terrainTrackY = vUv.y * 15.0 - time * 0.12; 
+        // Flow grid lines — synced to physical terrain movement, continuous across tiles
+        float terrainTrackY = (vUv.y + vUvOffset) * 15.0 - time * 0.45;
         float gridY = fract(terrainTrackY * 4.0);
         float flowGrid = smoothstep(0.04, 0.0, gridY) + smoothstep(0.96, 1.0, gridY);
 
@@ -157,27 +152,37 @@ function initMountain() {
         color = mix(color, peakColor, heightRatio * 0.9);
         
         // ------------------------------------------
-        // Raindrop Impacts (Ripples)
+        // Bethlehem Star — gentle divine glow on landing
+        // No expansion. Soft warm light, fades in then out.
         // ------------------------------------------
-        float rippleEffect = 0.0;
         for(int i=0; i<${DROP_COUNT}; i++) {
             float ix = impacts[i].x;
             float iz = impacts[i].y;
             float itime = impacts[i].z;
-            
+
             float dTime = time - itime;
-            // Ripple lives for 5 seconds
-            if (dTime > 0.0 && dTime < 5.0) {
+            // Glow lives for 4 seconds
+            if (dTime > 0.0 && dTime < 4.0) {
                 float dist = distance(vModelPos, vec2(ix, iz));
-                float radius = dTime * 14.0; // Expansion speed
-                float ring = smoothstep(1.5, 0.0, abs(dist - radius));
-                ring *= (1.0 - (dTime / 5.0)); // Fade out smoothly
-                rippleEffect += ring;
+
+                // Fade in gently (0→0.6s), then fade out slowly (0.6→4s)
+                float fadeIn  = smoothstep(0.0, 0.6, dTime);
+                float fadeOut = smoothstep(4.0, 0.6, dTime);
+                float fade    = fadeIn * fadeOut;
+
+                // Outer warm halo — wide, very soft
+                float outerGlow = smoothstep(14.0, 0.0, dist) * fade * 0.55;
+                // Inner warm core — smaller, brighter
+                float innerGlow = smoothstep(5.0, 0.0, dist) * fade * 0.85;
+                // Bright point at center
+                float corePoint = smoothstep(1.5, 0.0, dist) * fade;
+
+                // Warm golden tones — like starlight blessing the mountain
+                color = mix(color, vec3(1.0, 0.88, 0.42), min(1.0, outerGlow));
+                color = mix(color, vec3(1.0, 0.95, 0.65) * 1.6, min(1.0, innerGlow));
+                color = mix(color, vec3(1.0, 0.99, 0.90) * 2.5, min(1.0, corePoint * 0.8));
             }
         }
-        
-        // Golden ripple glow added
-        color = mix(color, vec3(1.0, 0.9, 0.4), rippleEffect * 0.9);
 
         // Blend edges 
         float edgeX = smoothstep(0.0, 0.1, vUv.x) * smoothstep(1.0, 0.9, vUv.x);
@@ -193,42 +198,55 @@ function initMountain() {
   const geometry = new THREE.PlaneGeometry(240, 400, 200, 300); 
   geometry.rotateX(-Math.PI / 2);
 
-  const material = new THREE.ShaderMaterial({
-    vertexShader,
-    fragmentShader,
-    uniforms: {
-      time: { value: 0 },
-      baseColor: { value: new THREE.Color(0x1a2b45) }, 
-      peakColor: { value: new THREE.Color(0xffe6b0) }, 
-      fogColor:  { value: new THREE.Color(0x101d30) },
-      impacts: { value: impactsArr }
-    },
-    transparent: true,
-    side: THREE.FrontSide
-  });
+  function makeMat(uvOff) {
+    return new THREE.ShaderMaterial({
+      vertexShader,
+      fragmentShader,
+      uniforms: {
+        time:      { value: 0 },
+        uvOffset:  { value: uvOff },
+        baseColor: { value: new THREE.Color(0x1a2b45) },
+        peakColor: { value: new THREE.Color(0xffe6b0) },
+        fogColor:  { value: new THREE.Color(0x101d30) },
+        impacts:   { value: impactsArr }
+      },
+      transparent: true,
+      side: THREE.FrontSide
+    });
+  }
 
-  const mountain = new THREE.Mesh(geometry, material);
-  // Z-offset is matched internally via shader vModelPos for the impacts
-  mountain.position.set(0, -18, -100); 
-  scene.add(mountain);
+  // Two tiles that relay seamlessly — tile B samples noise starting where tile A ends
+  // Camera is at z=35, tiles start with camera already inside tile A
+  const mat1 = makeMat(0);
+  const mat2 = makeMat(1);
+  const terrain1 = new THREE.Mesh(geometry, mat1);
+  const terrain2 = new THREE.Mesh(geometry.clone(), mat2);
+  terrain1.position.set(0, -18, -50);   // near — camera is INSIDE at z=35
+  terrain2.position.set(0, -18, -450);  // far — hidden in fog
+  scene.add(terrain1, terrain2);
+
+  // Track UV offsets for seamless infinite extension
+  let uvOff1 = 0, uvOff2 = 1;
 
   // -------------------------------------------------------------
-  // Falling Celestial Raindrops
+  // Bethlehem Stars — fixed in sky, gentle celestial glow
   // -------------------------------------------------------------
   const dGeo = new THREE.BufferGeometry();
   const dPos = new Float32Array(DROP_COUNT * 3);
-  const dVels = new Float32Array(DROP_COUNT);
-  
+  const dPhase = new Float32Array(DROP_COUNT); // per-star drift phase
+  const dBaseY = new Float32Array(DROP_COUNT); // base Y for floating
+
   for(let i=0; i<DROP_COUNT; i++) {
-    dPos[i*3]   = (Math.random() - 0.5) * 160;     // X width
-    dPos[i*3+1] = 20 + Math.random() * 60;         // Y Height 
-    dPos[i*3+2] = -20 - Math.random() * 140;       // Z Depth
-    dVels[i]    = 15 + Math.random() * 15;         // Y Fall velocity
+    dPos[i*3]   = (Math.random() - 0.5) * 160;     // X spread
+    dPos[i*3+1] = 30 + Math.random() * 50;          // Y — stay high in sky
+    dPos[i*3+2] = -25 - Math.random() * 120;        // Z depth
+    dPhase[i]   = Math.random() * Math.PI * 2;      // random float phase
+    dBaseY[i]   = dPos[i*3+1];
   }
   dGeo.setAttribute('position', new THREE.BufferAttribute(dPos, 3));
-  
+
   const dMat = new THREE.PointsMaterial({
-    color: 0xffe159, size: 0.8, transparent: true, opacity: 0.8, blending: THREE.AdditiveBlending
+    color: 0xffe159, size: 1.2, transparent: true, opacity: 0.9, blending: THREE.AdditiveBlending
   });
   const raindrops = new THREE.Points(dGeo, dMat);
   scene.add(raindrops);
@@ -299,50 +317,46 @@ function initMountain() {
     const dt = t - lastTime;
     lastTime = t;
     
-    material.uniforms.time.value = t;
+    mat1.uniforms.time.value = t;
+    mat2.uniforms.time.value = t;
 
-    // Mountain bounds logic
-    mountain.position.y = -18 - scrollY * 0.005;
+    // Both tiles fly toward camera at same speed
+    const SPEED = 12;
+    terrain1.position.z += SPEED * dt;
+    terrain2.position.z += SPEED * dt;
+    terrain1.position.y = -18 - scrollY * 0.005;
+    terrain2.position.y = -18 - scrollY * 0.005;
+
+    // Seamless relay: when a tile's near edge passes camera, send it to the back
+    // and give it the NEXT UV offset so noise continues without repetition
+    // Near edge = tile.position.z + 200, camera at z=35, trigger at z > -60
+    if (terrain1.position.z > -60) {
+      terrain1.position.z = terrain2.position.z - 400;
+      uvOff1 = uvOff2 + 1;
+      mat1.uniforms.uvOffset.value = uvOff1;
+    }
+    if (terrain2.position.z > -60) {
+      terrain2.position.z = terrain1.position.z - 400;
+      uvOff2 = uvOff1 + 1;
+      mat2.uniforms.uvOffset.value = uvOff2;
+    }
     
-    // Manage Raindrops
-    // Update Y position and check for hit
+    // Bethlehem Stars — gentle floating in sky, never fall
     const positions = dGeo.attributes.position.array;
     for(let i=0; i<DROP_COUNT; i++) {
-        // Fall down
-        positions[i*3 + 1] -= dVels[i] * dt;
-        
-        // Approximate terrain collision altitude (y roughly ranges from -15 to +10 near camera)
-        // We'll set a standard impact ground level taking scroll parallax into account
-        const interceptY = -5; 
-        
-        if (positions[i*3 + 1] < interceptY) {
-            // Register impact in shader uniform
-            // X and Z position in the Mountain's Local Object Space
-            // Because mountain is translated z:-100, dropping at Z needs offset
-            impactsArr[i].set(positions[i*3], positions[i*3+2] + 100, t);
-            
-            // Re-spawn droplet deeply in the sky
-            positions[i*3] = (Math.random() - 0.5) * 160;
-            positions[i*3+1] = 40 + Math.random() * 60;
-            positions[i*3+2] = -20 - Math.random() * 140;
-        }
+        // Soft sine drift — like stars breathing
+        positions[i*3+1] = dBaseY[i] + Math.sin(t * 0.4 + dPhase[i]) * 1.2;
     }
     dGeo.attributes.position.needsUpdate = true;
-    material.uniforms.impacts.value = impactsArr;
 
     // Fast Forward Dust
     particles.position.z = (t * 8.0) % 100;
     
-    // Moon parallax
+    // Moon gentle breathing
     moonGroup.position.y = 38 - scrollY * 0.01 + Math.sin(t * 0.4) * 1.5;
-    moonGroup.position.x = mouseX * 2; 
 
-    // Camera Flight
-    camera.position.x += (mouseX * 5 - camera.position.x) * 0.02;
-    // Flight bobbing simulation
-    const flightBob = Math.sin(t * 2.0) * 0.5;
-    camera.position.y += ((10 - mouseY * 4 + flightBob) - camera.position.y) * 0.05;
-    camera.lookAt(0, 8, -100);
+    // Camera locked — no mouse interaction, no jitter
+    camera.lookAt(0, 5, -100);
 
     renderer.render(scene, camera);
   })();
