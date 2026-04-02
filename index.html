@@ -215,14 +215,6 @@ a:focus-visible, button:focus-visible {
   box-shadow: 0 0 40px rgba(233,193,118,0.1), inset 0 1px 0 rgba(255,255,255,0.05);
 }
 #ai-typewriter { transition: opacity 0.4s ease; }
-/* Service card hover */
-.service-card {
-  transition: transform 0.3s cubic-bezier(0.23,1,0.32,1), box-shadow 0.3s ease;
-}
-.service-card:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 14px 36px rgba(44,62,84,0.08);
-}
 /* Depth shadow for images */
 .depth-shadow {
   box-shadow: 0 25px 50px -12px rgba(0,0,0,0.15), 0 0 0 1px rgba(255,255,255,0.1);
@@ -926,11 +918,19 @@ const phrases = [
 let twIdx = 0;
 const twEl = document.getElementById('ai-typewriter');
 if (twEl) {
-  setInterval(() => {
+  let twTimer = setInterval(() => {
     twIdx = (twIdx + 1) % phrases.length;
     twEl.style.opacity = 0;
     setTimeout(() => { twEl.textContent = phrases[twIdx]; twEl.style.opacity = 1; }, 400);
   }, 3000);
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) { clearInterval(twTimer); }
+    else { twTimer = setInterval(() => {
+      twIdx = (twIdx + 1) % phrases.length;
+      twEl.style.opacity = 0;
+      setTimeout(() => { twEl.textContent = phrases[twIdx]; twEl.style.opacity = 1; }, 400);
+    }, 3000); }
+  });
 }
 </script>
 
@@ -940,7 +940,7 @@ if (twEl) {
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   if (window.innerWidth < 768) return;
 
-  var TRAIL = 14, STEP = 0.018;
+  var TRAIL = 14, STEP = 0.018, GLOW_RANGE = 450;
 
   var starsSvg = document.getElementById('phi-stars');
   var p1 = document.getElementById('phi-path-1');
@@ -950,6 +950,23 @@ if (twEl) {
   var len1 = p1.getTotalLength();
   var len2 = p2.getTotalLength();
 
+  // Cache all SVG element refs once — avoid getElementById in hot path
+  var cometEls = {};
+  ['comet1', 'comet2'].forEach(function (p) {
+    cometEls[p] = {
+      trail: document.getElementById(p + '-trail'),
+      glow: document.getElementById(p + '-glow'),
+      core: document.getElementById(p + '-core')
+    };
+  });
+  var gradEls = {
+    'trail-grad-1': document.getElementById('trail-grad-1'),
+    'trail-grad-2': document.getElementById('trail-grad-2')
+  };
+
+  // Head positions written by updateComet, read by glass glow
+  var lastHead = { comet1: { x: 0, y: 0 }, comet2: { x: 0, y: 0 } };
+
   function updateComet(prefix, path, len, gradId, progress) {
     var headDist = len * Math.min(progress, 0.98);
     var pts = [];
@@ -957,86 +974,52 @@ if (twEl) {
       var d = Math.max(0, headDist - i * STEP * len);
       pts.push(path.getPointAtLength(d));
     }
-    document.getElementById(prefix + '-trail').setAttribute('points',
-      pts.map(function (p) { return p.x + ',' + p.y; }).join(' '));
-    var grad = document.getElementById(gradId);
+    var el = cometEls[prefix];
+    el.trail.setAttribute('points', pts.map(function (p) { return p.x + ',' + p.y; }).join(' '));
+    var grad = gradEls[gradId];
     if (grad) {
       var tail = pts[pts.length - 1], head = pts[0];
       grad.setAttribute('x1', tail.x); grad.setAttribute('y1', tail.y);
       grad.setAttribute('x2', head.x); grad.setAttribute('y2', head.y);
     }
-    document.getElementById(prefix + '-glow').setAttribute('cx', pts[0].x);
-    document.getElementById(prefix + '-glow').setAttribute('cy', pts[0].y);
-    document.getElementById(prefix + '-core').setAttribute('cx', pts[0].x);
-    document.getElementById(prefix + '-core').setAttribute('cy', pts[0].y);
+    el.glow.setAttribute('cx', pts[0].x);
+    el.glow.setAttribute('cy', pts[0].y);
+    el.core.setAttribute('cx', pts[0].x);
+    el.core.setAttribute('cy', pts[0].y);
+    lastHead[prefix] = pts[0];
   }
 
   // --- Glass light-through effect ---
   var glassCards = Array.from(document.querySelectorAll('.bento-card'));
+  // Cache rects — update on resize only (cards don't move on scroll)
   var svgRect = starsSvg.getBoundingClientRect();
+  var cardRects = glassCards.map(function (c) { return c.getBoundingClientRect(); });
+  window.addEventListener('resize', function () {
+    svgRect = starsSvg.getBoundingClientRect();
+    cardRects = glassCards.map(function (c) { return c.getBoundingClientRect(); });
+  }, { passive: true });
 
-  function svgToScreen(sx, sy) {
-    // Convert SVG viewBox coords (1440x900) to screen coords
-    var r = starsSvg.getBoundingClientRect();
+  function computeGlow(cometX, cometY, color, cardIdx, rect, scrollY) {
+    // Convert SVG coords to screen coords using cached svgRect
+    var sx = svgRect.left + (cometX / 1440) * svgRect.width;
+    var sy = svgRect.top + (cometY / 900) * svgRect.height;
+    // Adjust cached rect for current scroll offset
+    var cardCx = rect.left + rect.width / 2;
+    var cardCy = rect.top + rect.height / 2 - scrollY;
+    var dx = sx - cardCx, dy = sy - cardCy;
+    var dist = Math.sqrt(dx * dx + dy * dy);
+    if (dist > GLOW_RANGE) return null;
+    var intensity = 1 - (dist / GLOW_RANGE);
+    intensity = intensity * intensity;
+    var px = Math.max(-20, Math.min(120, ((sx - rect.left) / rect.width) * 100));
+    var py = Math.max(-20, Math.min(120, ((sy - (rect.top - scrollY)) / rect.height) * 100));
+    var alpha = (intensity * 0.4).toFixed(3);
+    var spread = Math.round(20 + intensity * 35);
     return {
-      x: r.left + (sx / 1440) * r.width,
-      y: r.top + (sy / 900) * r.height
+      inset: 'inset ' + Math.round((px - 50) * 0.3) + 'px ' + Math.round((py - 50) * 0.3) + 'px ' + spread + 'px rgba(' + color + ',' + alpha + ')',
+      outer: '0 0 ' + Math.round(intensity * 40) + 'px rgba(' + color + ',' + (intensity * 0.15).toFixed(3) + ')'
     };
   }
-
-  function applyGlassGlow(cometX, cometY, color) {
-    glassCards.forEach(function (card) {
-      var rect = card.getBoundingClientRect();
-      // Card center
-      var cx = rect.left + rect.width / 2;
-      var cy = rect.top + rect.height / 2;
-      // Screen coords of comet
-      var sc = svgToScreen(cometX, cometY);
-      // Distance from comet to card center
-      var dx = sc.x - cx, dy = sc.y - cy;
-      var dist = Math.sqrt(dx * dx + dy * dy);
-      // Glow radius — affect cards within range
-      var maxDist = 450;
-      if (dist > maxDist) {
-        // Clear any existing glow
-        if (card._glowActive) {
-          card.style.boxShadow = '';
-          card._glowActive = false;
-        }
-        return;
-      }
-      var intensity = 1 - (dist / maxDist);
-      intensity = intensity * intensity; // ease-in for softer falloff
-      // Position of glow on the card edge (relative %)
-      var px = ((sc.x - rect.left) / rect.width) * 100;
-      var py = ((sc.y - rect.top) / rect.height) * 100;
-      // Clamp position
-      px = Math.max(-20, Math.min(120, px));
-      py = Math.max(-20, Math.min(120, py));
-      var alpha = (intensity * 0.4).toFixed(3);
-      var spread = Math.round(20 + intensity * 35);
-      // Store glow data per comet source, merge later
-      if (!card._glows) card._glows = {};
-      card._glows[color] = {
-        inset: 'inset ' + Math.round((px - 50) * 0.3) + 'px ' + Math.round((py - 50) * 0.3) + 'px ' + spread + 'px rgba(' + color + ',' + alpha + ')',
-        outer: '0 0 ' + Math.round(intensity * 40) + 'px rgba(' + color + ',' + (intensity * 0.15).toFixed(3) + ')'
-      };
-      card._glowActive = true;
-    });
-  }
-
-  // Store last comet head positions
-  var lastComet1 = { x: 0, y: 0 };
-  var lastComet2 = { x: 0, y: 0 };
-
-  var _origUpdateComet = updateComet;
-  updateComet = function (prefix, path, len, gradId, progress) {
-    _origUpdateComet(prefix, path, len, gradId, progress);
-    var headDist = len * Math.min(progress, 0.98);
-    var head = path.getPointAtLength(headDist);
-    if (prefix === 'comet1') lastComet1 = head;
-    else lastComet2 = head;
-  };
 
   var raf = null;
   function tick() {
@@ -1044,34 +1027,30 @@ if (twEl) {
     var docH = document.documentElement.scrollHeight - window.innerHeight;
     var prog = docH > 0 ? window.scrollY / docH : 0;
     var fade = Math.min(prog / 0.015, 1);
-    starsSvg.style.opacity = fade * 0.5;
     if (fade > 0) {
       updateComet('comet1', p1, len1, 'trail-grad-1', prog);
       updateComet('comet2', p2, len2, 'trail-grad-2', prog);
-      // Clear previous glow data
-      glassCards.forEach(function (c) { c._glows = {}; });
-      // Apply glass glow from both comets
-      applyGlassGlow(lastComet1.x, lastComet1.y, '233,193,118');
-      applyGlassGlow(lastComet2.x, lastComet2.y, '139,180,214');
-      // Merge and apply final box-shadow
-      glassCards.forEach(function (c) {
-        if (!c._glowActive) { c.style.boxShadow = ''; return; }
+      // Single pass: compute glow from both comets and apply
+      var scrollY = window.scrollY;
+      for (var i = 0; i < glassCards.length; i++) {
+        var g1 = computeGlow(lastHead.comet1.x, lastHead.comet1.y, '233,193,118', i, cardRects[i], scrollY);
+        var g2 = computeGlow(lastHead.comet2.x, lastHead.comet2.y, '139,180,214', i, cardRects[i], scrollY);
         var parts = [];
-        for (var k in c._glows) {
-          parts.push(c._glows[k].inset);
-          parts.push(c._glows[k].outer);
-        }
-        c.style.boxShadow = parts.join(',');
-      });
+        if (g1) { parts.push(g1.inset, g1.outer); }
+        if (g2) { parts.push(g2.inset, g2.outer); }
+        glassCards[i].style.boxShadow = parts.length ? parts.join(',') : '';
+      }
     } else {
-      // Clear all glows when comets not visible
-      glassCards.forEach(function (c) {
-        if (c._glowActive) { c.style.boxShadow = ''; c._glowActive = false; }
-      });
+      for (var j = 0; j < glassCards.length; j++) {
+        if (glassCards[j].style.boxShadow) glassCards[j].style.boxShadow = '';
+      }
     }
+    // Write style after all reads to avoid layout thrashing
+    starsSvg.style.opacity = fade * 0.5;
   }
 
   window.addEventListener('scroll', function () {
+    if (document.hidden) return;
     if (!raf) raf = requestAnimationFrame(tick);
   }, { passive: true });
 })();
