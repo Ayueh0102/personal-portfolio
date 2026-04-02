@@ -304,45 +304,46 @@ a:focus-visible, button:focus-visible {
 <!-- 3D comet overlay injected by src/three-scene.js (replaces SVG phi-stars) -->
 
 <!-- ═══════════════════════════════════════════════════ -->
-<!-- Hero — 淺色底 + 磨砂 + 山脈意象                      -->
+<!-- Hero — 左文字 + 右半滿版 3D 山脈                      -->
 <!-- ═══════════════════════════════════════════════════ -->
-<section class="relative min-h-screen flex flex-col justify-center items-center px-6 md:px-10 pt-32 pb-24 bg-gradient-to-b from-[#f5f2ee] to-[#faf8f5] overflow-hidden grain">
-<!-- Frosted blur orbs (subtle cosmic effect) -->
-<div class="absolute inset-0 z-0 overflow-hidden">
-<div class="absolute top-[-10%] right-[-5%] w-[50%] h-[60%] rounded-full bg-[#e9c176]/[0.04] blur-[120px]"></div>
-<div class="absolute bottom-[10%] left-[-5%] w-[40%] h-[50%] rounded-full bg-[#2c3e54]/[0.03] blur-[100px]"></div>
-<div class="absolute top-[30%] left-[40%] w-[30%] h-[30%] rounded-full bg-[#8bb4d6]/[0.03] blur-[80px]"></div>
+<section class="relative min-h-screen flex flex-col md:flex-row overflow-hidden">
+
+<!-- LEFT — 淺色文字區 -->
+<div class="relative w-full md:w-1/2 flex flex-col justify-center px-8 md:px-12 lg:px-16 pt-32 pb-16 bg-gradient-to-br from-[#f5f2ee] to-[#faf8f5] z-10 overflow-hidden grain">
+<!-- Frosted blur orbs -->
+<div class="absolute inset-0 z-0 overflow-hidden pointer-events-none">
+<div class="absolute top-[-10%] right-[-10%] w-[70%] h-[60%] rounded-full bg-[#e9c176]/[0.05] blur-[100px]"></div>
+<div class="absolute bottom-[5%] left-[-10%] w-[55%] h-[50%] rounded-full bg-[#2c3e54]/[0.04] blur-[90px]"></div>
 </div>
+<div class="relative z-10 max-w-lg">
 
-<div class="max-w-5xl w-full text-center flex flex-col items-center relative z-10">
-
-<h1 class="font-headline font-extrabold tracking-tight text-primary leading-[1.05] mb-10 text-balance">
-<span class="block text-[3.5rem] sm:text-[5rem] md:text-[8rem]">製造的智慧</span>
-<span class="block text-[3.5rem] sm:text-[5rem] md:text-[8rem] bg-clip-text text-transparent bg-gradient-to-r from-[#c8922c] via-[#e9c176] to-[#f0d499] drop-shadow-[0_2px_8px_rgba(233,193,118,0.4)]">始於此刻</span>
+<h1 class="font-headline font-extrabold tracking-tight text-primary leading-[1.05] mb-8">
+<span class="block text-[3rem] sm:text-[4rem] md:text-[5.5rem] lg:text-[6.5rem]">製造的智慧</span>
+<span class="block text-[3rem] sm:text-[4rem] md:text-[5.5rem] lg:text-[6.5rem] bg-clip-text text-transparent bg-gradient-to-r from-[#c8922c] via-[#e9c176] to-[#f0d499] drop-shadow-[0_2px_8px_rgba(233,193,118,0.4)]">始於此刻</span>
 </h1>
 
-<p class="text-lg md:text-xl text-on-surface-variant max-w-2xl mb-14 leading-relaxed font-light reveal">
+<p class="text-base md:text-lg text-on-surface-variant mb-10 leading-relaxed font-light reveal">
 為台灣製造業量身打造的 AI 解決方案。從產線優化到智慧決策，讓技術為你的企業安靜地創造價值。
 </p>
 
-<div class="flex flex-col sm:flex-row gap-4 w-full sm:w-auto reveal">
-<a href="/services.html" class="cta-btn px-10 py-4 bg-primary text-white font-bold rounded-full text-base text-center hover:scale-105 active:scale-95 transition-all duration-300 ease-out-quint shadow-lg">
+<div class="flex flex-col sm:flex-row gap-4 reveal">
+<a href="/services.html" class="cta-btn px-8 py-4 bg-primary text-white font-bold rounded-full text-base text-center hover:scale-105 active:scale-95 transition-all duration-300 ease-out-quint shadow-lg">
 了解更多
 </a>
-<a href="/about.html#contact" class="px-10 py-4 border border-primary/20 text-primary font-bold rounded-full text-base text-center hover:bg-primary/5 hover:scale-105 active:scale-95 transition-all duration-300 ease-out-quint">
+<a href="/about.html#contact" class="px-8 py-4 border border-primary/20 text-primary font-bold rounded-full text-base text-center hover:bg-primary/5 hover:scale-105 active:scale-95 transition-all duration-300 ease-out-quint">
 預約諮詢
 </a>
 </div>
 
-<!-- Terminal / Typewriter (light theme) -->
-<div class="w-full max-w-2xl mt-10 rounded-2xl bg-primary/[0.06] backdrop-blur-sm border border-primary/10 p-4 sm:p-6 terminal-glow reveal">
+<!-- Terminal / Typewriter -->
+<div class="mt-10 rounded-2xl bg-primary/[0.06] backdrop-blur-sm border border-primary/10 p-4 sm:p-5 terminal-glow reveal">
 <div class="flex items-center gap-2 mb-3">
 <div class="w-3 h-3 rounded-full bg-primary/20"></div>
 <div class="w-3 h-3 rounded-full bg-primary/15"></div>
 <div class="w-3 h-3 rounded-full bg-primary/10"></div>
 <span class="ml-2 text-xs text-on-surface-variant/60 font-mono">peakmind-ai</span>
 </div>
-<div class="font-mono text-sm sm:text-base">
+<div class="font-mono text-sm">
 <span class="text-tertiary-fixed-dim">$</span> <span class="text-on-surface-variant/70">peakmind deploy --target</span> <span class="text-primary font-bold">你的工廠</span>
 <div class="mt-2 text-on-surface-variant/70">
 <span class="text-green-600">&#10003;</span> 分析生產流程...
@@ -354,9 +355,11 @@ a:focus-visible, button:focus-visible {
 </div>
 
 </div>
+</div>
 
-<!-- 3D Mountain canvas (Three.js, injected by src/three-scene.js) -->
-<div id="hero-3d" class="absolute bottom-0 left-0 right-0 z-[1]" style="height:300px"></div>
+<!-- RIGHT — 3D Mountain Canvas (dark, full height) -->
+<div id="hero-3d" class="w-full md:w-1/2 min-h-[60vh] md:min-h-screen flex-shrink-0" style="background:#060f1a"></div>
+
 </section>
 
 <!-- ═══════════════════════════════════════════════════ -->
