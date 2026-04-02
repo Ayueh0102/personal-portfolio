@@ -151,7 +151,8 @@ function initMountain() {
 
   // Use 3 identical chunks that cycle front-to-back to simulate perfectly stable infinite terrain
   const chunkLength = 200;
-  const geometry = new THREE.PlaneGeometry(300, chunkLength, 250, 250); 
+  // Reduced geometry density to eliminate GPU spike heavily (120x80 is ~90% less vertices than 250x250)
+  const geometry = new THREE.PlaneGeometry(300, chunkLength, 120, 80); 
   geometry.rotateX(-Math.PI / 2);
 
   const chunks = [];
@@ -312,28 +313,48 @@ function initOverlay() {
     return new THREE.Vector3((nx - 0.5) * W, (0.5 - ny) * H, z);
   }
 
-  // ── 3D Comet class ───────────────────────────────────────
+  // ── 3D Comet class (Restored & Optimized) ────────────────
   class Comet3D {
-    constructor(pts3D, color, trailLen = 30) {
+    constructor(pts3D, hexColor, trailLen = 40) {
       this.curve    = new THREE.CatmullRomCurve3(pts3D, false, 'catmullrom', 0.5);
       this.trailLen = trailLen;
       const tPos = new Float32Array(trailLen * 3);
+      const tCol = new Float32Array(trailLen * 3);
+      
+      const c = new THREE.Color(hexColor);
+      for (let i = 0; i < trailLen; i++) {
+        // Taper color to black for additive blending to completely prevent hanging thread-like residues
+        const alpha = Math.pow(1.0 - (i / trailLen), 1.5);
+        tCol[i*3]   = c.r * alpha;
+        tCol[i*3+1] = c.g * alpha;
+        tCol[i*3+2] = c.b * alpha;
+      }
+
       const tGeo = new THREE.BufferGeometry();
       tGeo.setAttribute('position', new THREE.BufferAttribute(tPos, 3));
+      tGeo.setAttribute('color', new THREE.BufferAttribute(tCol, 3));
       this.tPos = tPos; this.tGeo = tGeo;
-      this.trailMat = new THREE.LineBasicMaterial({ color, transparent: true, opacity: 0 });
+
+      this.trailMat = new THREE.LineBasicMaterial({ vertexColors: true, transparent: true, opacity: 0, blending: THREE.AdditiveBlending });
       this.trail    = new THREE.Line(tGeo, this.trailMat);
-      this.glowMat  = new THREE.MeshBasicMaterial({ color, transparent: true, opacity: 0 });
+      
+      this.glowMat  = new THREE.MeshBasicMaterial({ color: hexColor, transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false });
       this.glow     = new THREE.Mesh(new THREE.SphereGeometry(18, 10, 10), this.glowMat);
-      this.coreMat  = new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0 });
+      
+      this.coreMat  = new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0, blending: THREE.AdditiveBlending });
       this.core     = new THREE.Mesh(new THREE.SphereGeometry(3.5, 8, 8), this.coreMat);
+      
       scene.add(this.trail, this.glow, this.core);
     }
     
     update(prog) {
-      const p = Math.max(0, Math.min(prog, 0.98));
+      // Allow slight overshoots for complete exit from screen
+      const p = Math.max(0, Math.min(prog, 1.0));
       for (let i = 0; i < this.trailLen; i++) {
-        const pt = this.curve.getPoint(Math.max(0, p - i * 0.012));
+        let pp = p - i * 0.015;
+        if (pp < 0) pp = 0;
+        if (pp > 1) pp = 1;
+        const pt = this.curve.getPoint(pp);
         this.tPos[i*3] = pt.x; this.tPos[i*3+1] = pt.y; this.tPos[i*3+2] = pt.z;
       }
       this.tGeo.attributes.position.needsUpdate = true;
@@ -341,25 +362,28 @@ function initOverlay() {
       this.glow.position.copy(h);
       this.core.position.copy(h);
 
-      const fade = Math.sin(p * Math.PI);
+      // Power fade to ensure absolute zero opacity near edges
+      const fade = Math.pow(Math.sin(p * Math.PI), 2.5);
       
-      this.trailMat.opacity = 0.52 * fade;
-      this.glowMat.opacity  = 0.3 * fade;
+      // Steady, luminous, non-blinking opacities
+      this.trailMat.opacity = 0.9 * fade;
+      this.glowMat.opacity  = 0.45 * fade;
       this.coreMat.opacity  = 1.0 * fade;
     }
   }
 
+  // Restored the original dynamic "freestyle" curves loved by the user!
   const c1 = new Comet3D([
     ndc(0.382,-0.05,-90), ndc(0.375,0.14,-60), ndc(0.390,0.30,-30),
     ndc(0.378,0.48,0),    ndc(0.385,0.66,18),  ndc(0.372,0.82,-10),
     ndc(0.380,1.05,-50),
-  ], 0xe9c176); 
+  ], 0xe9c176, 30); 
 
   const c2 = new Comet3D([
     ndc(0.618,-0.05,-100), ndc(0.625,0.18,-70), ndc(0.610,0.33,-40),
     ndc(0.622,0.50,-10),   ndc(0.615,0.67,15),  ndc(0.628,0.84,-20),
     ndc(0.618,1.05,-60),
-  ], 0x8bb4d6);
+  ], 0x8bb4d6, 30);
 
   const N = 400;
   const pGeo = new THREE.BufferGeometry();
@@ -397,6 +421,7 @@ function initOverlay() {
 
     scrollY += (tScrollY - scrollY) * 0.07;
     
+    // Evaluate full page scroll progress
     const docH = Math.max(1, document.documentElement.scrollHeight - innerHeight);
     const prog = Math.min(1.0, Math.max(0.0, scrollY / docH));
 
