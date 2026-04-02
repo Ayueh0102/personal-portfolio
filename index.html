@@ -73,7 +73,7 @@ tailwind.config = {
 }
 </script>
 <style>
-html, body { max-width: 100%; overflow-x: hidden; word-break: keep-all; }
+html, body { max-width: 100%; overflow-x: hidden; word-break: normal; overflow-wrap: break-word; }
 body { line-height: 1.8; }
 .material-symbols-outlined {
   font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
@@ -112,11 +112,9 @@ a:focus-visible, button:focus-visible {
   background-image: radial-gradient(circle at 2px 2px, rgba(255,255,255,0.04) 1px, transparent 0);
   background-size: 40px 40px;
 }
-/* Card 3D hover */
+/* Card 3D hover — preserve-3d removed: Chrome bug with backdrop-filter+preserve-3d */
 .card-3d {
   transition: transform 0.5s cubic-bezier(0.23, 1, 0.32, 1), box-shadow 0.5s ease;
-  transform-style: preserve-3d;
-  perspective: 1000px;
 }
 .card-3d:hover {
   transform: perspective(1000px) rotateY(-3deg) rotateX(3deg) translateZ(20px);
@@ -146,9 +144,11 @@ a:focus-visible, button:focus-visible {
 .counter { font-variant-numeric: tabular-nums; }
 /* Scroll progress indicator */
 #scroll-progress {
-  position: fixed; top: 0; left: 0; height: 3px; width: 0%;
+  position: fixed; top: 0; left: 0; height: 3px; width: 100%;
   background: linear-gradient(90deg, #e9c176, #d4af37);
   z-index: 200; pointer-events: none;
+  transform: scaleX(0); transform-origin: left;
+  will-change: transform;
 }
 /* Nav scroll state */
 #nav-wrapper.scrolled .glass-nav {
@@ -219,15 +219,14 @@ a:focus-visible, button:focus-visible {
 .depth-shadow {
   box-shadow: 0 25px 50px -12px rgba(0,0,0,0.15), 0 0 0 1px rgba(255,255,255,0.1);
 }
-/* Bento card hover */
+/* Bento card hover — will-change pre-promotes layer; overflow:hidden removed (Chrome backdrop-filter clip bug) */
 .bento-card {
-  transition: transform 0.3s cubic-bezier(0.23,1,0.32,1), border-color 0.3s ease;
-  overflow: hidden;
+  transition: transform 0.3s cubic-bezier(0.23,1,0.32,1), border-color 0.15s ease;
+  will-change: transform;
 }
 .bento-card:hover {
   transform: translateY(-3px);
-  box-shadow: 0 14px 36px rgba(44,62,84,0.1);
-  border-color: rgba(233,193,118,0.4);
+  border-color: rgba(233,193,118,0.4) !important;
 }
 .bento-card:hover .material-symbols-outlined {
   transform: translateY(-2px) scale(1.06);
@@ -303,7 +302,7 @@ a:focus-visible, button:focus-visible {
 </svg>
 
 <!-- Comet/shooting star overlay (scroll-linked) -->
-<svg id="phi-stars" class="fixed inset-0 w-full h-full pointer-events-none z-[6]" preserveAspectRatio="none" viewBox="0 0 1440 900" xmlns="http://www.w3.org/2000/svg" style="opacity:0">
+<svg id="phi-stars" class="fixed inset-0 w-full h-full pointer-events-none z-[11]" preserveAspectRatio="none" viewBox="0 0 1440 900" xmlns="http://www.w3.org/2000/svg" style="opacity:0">
   <defs>
     <linearGradient id="trail-grad-1" gradientUnits="userSpaceOnUse" x1="550" y1="0" x2="550" y2="0">
       <stop offset="0%" stop-color="#e9c176" stop-opacity="0"/>
@@ -313,23 +312,26 @@ a:focus-visible, button:focus-visible {
       <stop offset="0%" stop-color="#8bb4d6" stop-opacity="0"/>
       <stop offset="100%" stop-color="#8bb4d6" stop-opacity="0.5"/>
     </linearGradient>
-    <filter id="comet-glow-1" x="-300%" y="-300%" width="700%" height="700%">
-      <feGaussianBlur stdDeviation="5" result="blur"/>
-      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
-    </filter>
-    <filter id="comet-glow-2" x="-300%" y="-300%" width="700%" height="700%">
-      <feGaussianBlur stdDeviation="4" result="blur"/>
-      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
-    </filter>
+    <!-- Radial gradients replace feGaussianBlur filters — eliminates Chrome CPU repaint on comet move -->
+    <radialGradient id="glow-grad-1" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#e9c176" stop-opacity="0.42"/>
+      <stop offset="55%" stop-color="#e9c176" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#e9c176" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glow-grad-2" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#8bb4d6" stop-opacity="0.34"/>
+      <stop offset="55%" stop-color="#8bb4d6" stop-opacity="0.10"/>
+      <stop offset="100%" stop-color="#8bb4d6" stop-opacity="0"/>
+    </radialGradient>
   </defs>
   <!-- phi1 comet (gold, subtle) -->
   <polyline id="comet1-trail" fill="none" stroke="url(#trail-grad-1)" stroke-width="2" stroke-linecap="round"/>
-  <circle id="comet1-glow" r="10" fill="#e9c176" opacity="0.25" filter="url(#comet-glow-1)"/>
-  <circle id="comet1-core" r="2" fill="#ffffff" opacity="0.7"/>
+  <circle id="comet1-glow" r="22" fill="url(#glow-grad-1)"/>
+  <circle id="comet1-core" r="2.5" fill="#ffffff" opacity="0.85"/>
   <!-- phi2 comet (blue-silver, subtle) -->
   <polyline id="comet2-trail" fill="none" stroke="url(#trail-grad-2)" stroke-width="1.5" stroke-linecap="round"/>
-  <circle id="comet2-glow" r="8" fill="#8bb4d6" opacity="0.2" filter="url(#comet-glow-2)"/>
-  <circle id="comet2-core" r="1.5" fill="#ffffff" opacity="0.7"/>
+  <circle id="comet2-glow" r="17" fill="url(#glow-grad-2)"/>
+  <circle id="comet2-core" r="2" fill="#ffffff" opacity="0.78"/>
 </svg>
 
 <!-- ═══════════════════════════════════════════════════ -->
@@ -418,12 +420,12 @@ a:focus-visible, button:focus-visible {
 </p>
 
 <div class="grid grid-cols-2 gap-8 py-6">
-<div class="glass-card p-8 rounded-2xl bg-white/50 card-3d reveal">
+<div class="glass-card p-8 rounded-2xl bg-white/50 reveal hover:-translate-y-1 transition-transform duration-300">
 <h4 class="text-4xl font-black text-primary mb-2">01</h4>
 <p class="text-sm font-bold uppercase tracking-widest text-on-surface-variant">精準</p>
 <p class="text-sm mt-2 text-on-surface-variant">為複雜問題精密調校的邏輯。</p>
 </div>
-<div class="glass-card p-8 rounded-2xl bg-white/50 card-3d reveal">
+<div class="glass-card p-8 rounded-2xl bg-white/50 reveal hover:-translate-y-1 transition-transform duration-300">
 <h4 class="text-4xl font-black text-primary mb-2">02</h4>
 <p class="text-sm font-bold uppercase tracking-widest text-on-surface-variant">靈動</p>
 <p class="text-sm mt-2 text-on-surface-variant">隨需求而流動的系統。</p>
@@ -862,7 +864,7 @@ window.addEventListener('scroll', () => {
       if (navWrapper) navWrapper.classList.toggle('scrolled', scrolled > 40);
       if (progressBar) {
         const docH = document.documentElement.scrollHeight - window.innerHeight;
-        progressBar.style.width = (docH > 0 ? (scrolled / docH * 100) : 0) + '%';
+        progressBar.style.transform = 'scaleX(' + (docH > 0 ? scrolled / docH : 0) + ')';
       }
       ticking = false;
     });
@@ -940,7 +942,7 @@ if (twEl) {
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   if (window.innerWidth < 768) return;
 
-  var TRAIL = 14, STEP = 0.018, GLOW_RANGE = 450;
+  var TRAIL = 14, STEP = 0.018;
 
   var starsSvg = document.getElementById('phi-stars');
   var p1 = document.getElementById('phi-path-1');
@@ -964,9 +966,6 @@ if (twEl) {
     'trail-grad-2': document.getElementById('trail-grad-2')
   };
 
-  // Head positions written by updateComet, read by glass glow
-  var lastHead = { comet1: { x: 0, y: 0 }, comet2: { x: 0, y: 0 } };
-
   function updateComet(prefix, path, len, gradId, progress) {
     var headDist = len * Math.min(progress, 0.98);
     var pts = [];
@@ -986,39 +985,6 @@ if (twEl) {
     el.glow.setAttribute('cy', pts[0].y);
     el.core.setAttribute('cx', pts[0].x);
     el.core.setAttribute('cy', pts[0].y);
-    lastHead[prefix] = pts[0];
-  }
-
-  // --- Glass light-through effect ---
-  var glassCards = Array.from(document.querySelectorAll('.bento-card'));
-  // Cache rects — update on resize only (cards don't move on scroll)
-  var svgRect = starsSvg.getBoundingClientRect();
-  var cardRects = glassCards.map(function (c) { return c.getBoundingClientRect(); });
-  window.addEventListener('resize', function () {
-    svgRect = starsSvg.getBoundingClientRect();
-    cardRects = glassCards.map(function (c) { return c.getBoundingClientRect(); });
-  }, { passive: true });
-
-  function computeGlow(cometX, cometY, color, cardIdx, rect, scrollY) {
-    // Convert SVG coords to screen coords using cached svgRect
-    var sx = svgRect.left + (cometX / 1440) * svgRect.width;
-    var sy = svgRect.top + (cometY / 900) * svgRect.height;
-    // Adjust cached rect for current scroll offset
-    var cardCx = rect.left + rect.width / 2;
-    var cardCy = rect.top + rect.height / 2 - scrollY;
-    var dx = sx - cardCx, dy = sy - cardCy;
-    var dist = Math.sqrt(dx * dx + dy * dy);
-    if (dist > GLOW_RANGE) return null;
-    var intensity = 1 - (dist / GLOW_RANGE);
-    intensity = intensity * intensity;
-    var px = Math.max(-20, Math.min(120, ((sx - rect.left) / rect.width) * 100));
-    var py = Math.max(-20, Math.min(120, ((sy - (rect.top - scrollY)) / rect.height) * 100));
-    var alpha = (intensity * 0.4).toFixed(3);
-    var spread = Math.round(20 + intensity * 35);
-    return {
-      inset: 'inset ' + Math.round((px - 50) * 0.3) + 'px ' + Math.round((py - 50) * 0.3) + 'px ' + spread + 'px rgba(' + color + ',' + alpha + ')',
-      outer: '0 0 ' + Math.round(intensity * 40) + 'px rgba(' + color + ',' + (intensity * 0.15).toFixed(3) + ')'
-    };
   }
 
   var raf = null;
@@ -1030,22 +996,7 @@ if (twEl) {
     if (fade > 0) {
       updateComet('comet1', p1, len1, 'trail-grad-1', prog);
       updateComet('comet2', p2, len2, 'trail-grad-2', prog);
-      // Single pass: compute glow from both comets and apply
-      var scrollY = window.scrollY;
-      for (var i = 0; i < glassCards.length; i++) {
-        var g1 = computeGlow(lastHead.comet1.x, lastHead.comet1.y, '233,193,118', i, cardRects[i], scrollY);
-        var g2 = computeGlow(lastHead.comet2.x, lastHead.comet2.y, '139,180,214', i, cardRects[i], scrollY);
-        var parts = [];
-        if (g1) { parts.push(g1.inset, g1.outer); }
-        if (g2) { parts.push(g2.inset, g2.outer); }
-        glassCards[i].style.boxShadow = parts.length ? parts.join(',') : '';
-      }
-    } else {
-      for (var j = 0; j < glassCards.length; j++) {
-        if (glassCards[j].style.boxShadow) glassCards[j].style.boxShadow = '';
-      }
     }
-    // Write style after all reads to avoid layout thrashing
     starsSvg.style.opacity = fade * 0.5;
   }
 
