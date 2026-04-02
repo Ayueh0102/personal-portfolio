@@ -301,38 +301,7 @@ a:focus-visible, button:focus-visible {
 <circle cx="890" cy="556" r="3" fill="#2c3e54" opacity="0.3"/>
 </svg>
 
-<!-- Comet/shooting star overlay (scroll-linked) -->
-<svg id="phi-stars" class="fixed inset-0 w-full h-full pointer-events-none z-[11]" preserveAspectRatio="none" viewBox="0 0 1440 900" xmlns="http://www.w3.org/2000/svg" style="opacity:0">
-  <defs>
-    <linearGradient id="trail-grad-1" gradientUnits="userSpaceOnUse" x1="550" y1="0" x2="550" y2="0">
-      <stop offset="0%" stop-color="#e9c176" stop-opacity="0"/>
-      <stop offset="100%" stop-color="#e9c176" stop-opacity="0.6"/>
-    </linearGradient>
-    <linearGradient id="trail-grad-2" gradientUnits="userSpaceOnUse" x1="890" y1="0" x2="890" y2="0">
-      <stop offset="0%" stop-color="#8bb4d6" stop-opacity="0"/>
-      <stop offset="100%" stop-color="#8bb4d6" stop-opacity="0.5"/>
-    </linearGradient>
-    <!-- Radial gradients replace feGaussianBlur filters — eliminates Chrome CPU repaint on comet move -->
-    <radialGradient id="glow-grad-1" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" stop-color="#e9c176" stop-opacity="0.42"/>
-      <stop offset="55%" stop-color="#e9c176" stop-opacity="0.14"/>
-      <stop offset="100%" stop-color="#e9c176" stop-opacity="0"/>
-    </radialGradient>
-    <radialGradient id="glow-grad-2" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" stop-color="#8bb4d6" stop-opacity="0.34"/>
-      <stop offset="55%" stop-color="#8bb4d6" stop-opacity="0.10"/>
-      <stop offset="100%" stop-color="#8bb4d6" stop-opacity="0"/>
-    </radialGradient>
-  </defs>
-  <!-- phi1 comet (gold, subtle) -->
-  <polyline id="comet1-trail" fill="none" stroke="url(#trail-grad-1)" stroke-width="2" stroke-linecap="round"/>
-  <circle id="comet1-glow" r="22" fill="url(#glow-grad-1)"/>
-  <circle id="comet1-core" r="2.5" fill="#ffffff" opacity="0.85"/>
-  <!-- phi2 comet (blue-silver, subtle) -->
-  <polyline id="comet2-trail" fill="none" stroke="url(#trail-grad-2)" stroke-width="1.5" stroke-linecap="round"/>
-  <circle id="comet2-glow" r="17" fill="url(#glow-grad-2)"/>
-  <circle id="comet2-core" r="2" fill="#ffffff" opacity="0.78"/>
-</svg>
+<!-- 3D comet overlay injected by src/three-scene.js (replaces SVG phi-stars) -->
 
 <!-- ═══════════════════════════════════════════════════ -->
 <!-- Hero — 淺色底 + 磨砂 + 山脈意象                      -->
@@ -386,15 +355,8 @@ a:focus-visible, button:focus-visible {
 
 </div>
 
-<!-- Abstract Mountain SVG silhouette at bottom -->
-<div class="absolute bottom-0 left-0 right-0 z-[1] text-primary/[0.06]">
-<svg viewBox="0 0 1440 200" preserveAspectRatio="none" class="w-full block" style="height:180px">
-  <!-- 丘（小丘陵，圓潤） -->
-  <path d="M0,180 C120,140 200,120 300,150 C400,170 500,160 600,140" fill="currentColor"/>
-  <!-- 山（大山峰，尖銳） -->
-  <path d="M600,140 C700,80 750,40 800,30 C850,40 900,80 1000,140 C1100,170 1200,160 1300,150 C1380,145 1420,155 1440,160 L1440,200 L0,200 Z" fill="currentColor"/>
-</svg>
-</div>
+<!-- 3D Mountain canvas (Three.js, injected by src/three-scene.js) -->
+<div id="hero-3d" class="absolute bottom-0 left-0 right-0 z-[1]" style="height:300px"></div>
 </section>
 
 <!-- ═══════════════════════════════════════════════════ -->
@@ -936,76 +898,7 @@ if (twEl) {
 }
 </script>
 
-<!-- Scroll-linked comet animation along phi golden-ratio lines -->
-<script>
-(function () {
-  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  if (window.innerWidth < 768) return;
-
-  var TRAIL = 14, STEP = 0.018;
-
-  var starsSvg = document.getElementById('phi-stars');
-  var p1 = document.getElementById('phi-path-1');
-  var p2 = document.getElementById('phi-path-2');
-  if (!starsSvg || !p1 || !p2) return;
-
-  var len1 = p1.getTotalLength();
-  var len2 = p2.getTotalLength();
-
-  // Cache all SVG element refs once — avoid getElementById in hot path
-  var cometEls = {};
-  ['comet1', 'comet2'].forEach(function (p) {
-    cometEls[p] = {
-      trail: document.getElementById(p + '-trail'),
-      glow: document.getElementById(p + '-glow'),
-      core: document.getElementById(p + '-core')
-    };
-  });
-  var gradEls = {
-    'trail-grad-1': document.getElementById('trail-grad-1'),
-    'trail-grad-2': document.getElementById('trail-grad-2')
-  };
-
-  function updateComet(prefix, path, len, gradId, progress) {
-    var headDist = len * Math.min(progress, 0.98);
-    var pts = [];
-    for (var i = 0; i < TRAIL; i++) {
-      var d = Math.max(0, headDist - i * STEP * len);
-      pts.push(path.getPointAtLength(d));
-    }
-    var el = cometEls[prefix];
-    el.trail.setAttribute('points', pts.map(function (p) { return p.x + ',' + p.y; }).join(' '));
-    var grad = gradEls[gradId];
-    if (grad) {
-      var tail = pts[pts.length - 1], head = pts[0];
-      grad.setAttribute('x1', tail.x); grad.setAttribute('y1', tail.y);
-      grad.setAttribute('x2', head.x); grad.setAttribute('y2', head.y);
-    }
-    el.glow.setAttribute('cx', pts[0].x);
-    el.glow.setAttribute('cy', pts[0].y);
-    el.core.setAttribute('cx', pts[0].x);
-    el.core.setAttribute('cy', pts[0].y);
-  }
-
-  var raf = null;
-  function tick() {
-    raf = null;
-    var docH = document.documentElement.scrollHeight - window.innerHeight;
-    var prog = docH > 0 ? window.scrollY / docH : 0;
-    var fade = Math.min(prog / 0.015, 1);
-    if (fade > 0) {
-      updateComet('comet1', p1, len1, 'trail-grad-1', prog);
-      updateComet('comet2', p2, len2, 'trail-grad-2', prog);
-    }
-    starsSvg.style.opacity = fade * 0.5;
-  }
-
-  window.addEventListener('scroll', function () {
-    if (document.hidden) return;
-    if (!raf) raf = requestAnimationFrame(tick);
-  }, { passive: true });
-})();
-</script>
+<!-- Comet animation handled by src/three-scene.js (Three.js 3D) -->
 
 <!-- Canvas Grain/Noise Texture -->
 <script>
@@ -1053,5 +946,7 @@ if (twEl) {
 })();
 </script>
 
+<!-- Three.js 3D scene (mountains + comets + particles) -->
+<script type="module" src="/src/three-scene.js"></script>
 </body>
 </html>

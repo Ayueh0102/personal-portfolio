@@ -1,0 +1,952 @@
+<!DOCTYPE html>
+<html class="light overflow-x-hidden" lang="zh-Hant-TW"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>丘山科技 PeakMind Tech | AI 智慧製造解決方案</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%23020817'/><text x='16' y='22' font-size='16' text-anchor='middle' fill='%23e9c176' font-family='sans-serif' font-weight='bold'>丘</text></svg>"/>
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200;300;400;500;600;700;800&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"/>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+tailwind.config = {
+  darkMode: "class",
+  theme: {
+    extend: {
+      colors: {
+        "primary": "#2c3e54",
+        "primary-deep": "#1e2d40",
+        "surface": "#f5f2ee",
+        "on-tertiary": "#ffffff",
+        "error-container": "#ffdad6",
+        "tertiary-fixed": "#e9c176",
+        "on-error-container": "#93000a",
+        "tertiary-fixed-dim": "#d4af37",
+        "surface-container-highest": "#e8e4df",
+        "on-tertiary-container": "#9a7d3f",
+        "on-primary-fixed-variant": "#4a5a6e",
+        "outline-variant": "#d1cdc8",
+        "surface-bright": "#f8f5f1",
+        "primary-container": "#354d66",
+        "secondary-container": "#ddd8d2",
+        "on-secondary-container": "#5c6a7a",
+        "secondary-fixed-dim": "#c2bdb7",
+        "on-error": "#ffffff",
+        "inverse-surface": "#3a3a3a",
+        "background": "#f5f2ee",
+        "surface-container-high": "#ece8e3",
+        "on-secondary": "#ffffff",
+        "on-secondary-fixed": "#1a2533",
+        "error": "#ba1a1a",
+        "surface-tint": "#6b7a8e",
+        "on-surface": "#2c2c2c",
+        "on-surface-variant": "#5a5a5a",
+        "on-background": "#2c2c2c",
+        "outline": "#8a8a8a",
+        "surface-dim": "#e0dcd7",
+        "primary-fixed": "#d7e2ff",
+        "surface-container-low": "#f0ede9",
+        "inverse-on-surface": "#f0f1f2",
+        "on-secondary-fixed-variant": "#4a5668",
+        "primary-fixed-dim": "#bbc6e2",
+        "surface-variant": "#ebe7e2",
+        "inverse-primary": "#bbc6e2",
+        "surface-container": "#eae6e1",
+        "surface-container-lowest": "#faf8f5",
+        "on-tertiary-fixed": "#3d2f12",
+        "on-primary-fixed": "#1a2535",
+        "on-tertiary-fixed-variant": "#7a6530",
+        "tertiary-container": "#4a3a1e",
+        "tertiary": "#2a1f0a"
+      },
+      fontFamily: {
+        "headline": ["Manrope", "Noto Sans TC", "sans-serif"],
+        "body": ["Noto Sans TC", "Manrope", "sans-serif"],
+        "label": ["Noto Sans TC", "Manrope", "sans-serif"]
+      },
+      borderRadius: {"DEFAULT": "1rem", "lg": "2rem", "xl": "3rem", "full": "9999px"},
+    },
+  },
+}
+</script>
+<style>
+html, body { max-width: 100%; overflow-x: hidden; word-break: normal; overflow-wrap: break-word; }
+body { line-height: 1.8; }
+.material-symbols-outlined {
+  font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+}
+.ease-out-quint {
+  transition-timing-function: cubic-bezier(0.23, 1, 0.32, 1);
+}
+.glass-card {
+  background: rgba(255, 255, 255, 0.65);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+}
+.glass-card-dark {
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+a:focus-visible, button:focus-visible {
+  outline: 2px solid #e9c176;
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+.glass-nav {
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.4);
+}
+.text-balance { text-wrap: balance; }
+.glow-on-hover:hover {
+  box-shadow: 0 0 30px rgba(233, 193, 118, 0.4);
+}
+.neural-mesh {
+  background-image: radial-gradient(circle at 2px 2px, rgba(255,255,255,0.04) 1px, transparent 0);
+  background-size: 40px 40px;
+}
+/* Card 3D hover — preserve-3d removed: Chrome bug with backdrop-filter+preserve-3d */
+.card-3d {
+  transition: transform 0.5s cubic-bezier(0.23, 1, 0.32, 1), box-shadow 0.5s ease;
+}
+.card-3d:hover {
+  transform: perspective(1000px) rotateY(-3deg) rotateX(3deg) translateZ(20px);
+  box-shadow: 20px 20px 60px rgba(0,0,0,0.12), -5px -5px 20px rgba(255,255,255,0.6);
+}
+/* Scroll reveal */
+.reveal {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 0.8s cubic-bezier(0.23, 1, 0.32, 1), transform 0.8s cubic-bezier(0.23, 1, 0.32, 1);
+}
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+/* Stat cards */
+.stat-card {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.6s cubic-bezier(0.23,1,0.32,1), transform 0.6s cubic-bezier(0.23,1,0.32,1);
+}
+.stat-card.visible { opacity: 1; transform: translateY(0); }
+.stat-card:nth-child(1) { transition-delay: 0s; }
+.stat-card:nth-child(2) { transition-delay: 0.1s; }
+.stat-card:nth-child(3) { transition-delay: 0.2s; }
+.stat-card:nth-child(4) { transition-delay: 0.3s; }
+.counter { font-variant-numeric: tabular-nums; }
+/* Scroll progress indicator */
+#scroll-progress {
+  position: fixed; top: 0; left: 0; height: 3px; width: 100%;
+  background: linear-gradient(90deg, #e9c176, #d4af37);
+  z-index: 200; pointer-events: none;
+  transform: scaleX(0); transform-origin: left;
+  will-change: transform;
+}
+/* Nav scroll state */
+#nav-wrapper.scrolled .glass-nav {
+  background: rgba(255, 255, 255, 0.96);
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.14);
+  transition: background 0.4s ease, box-shadow 0.4s ease;
+}
+/* CTA button shimmer sweep */
+.cta-btn { position: relative; overflow: hidden; }
+.cta-btn::after {
+  content: ''; position: absolute; top: 0; left: -100%;
+  width: 55%; height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+  transform: skewX(-20deg); pointer-events: none;
+}
+.cta-btn:hover::after { animation: cta-sweep 0.65s ease forwards; }
+@keyframes cta-sweep { to { left: 160%; } }
+/* FAB pulse */
+.pulse-ring { animation: pulse-ring 2s cubic-bezier(0.4, 0, 0.6, 1) infinite; }
+@keyframes pulse-ring { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.5; transform: scale(1.05); } }
+/* Mobile menu */
+#mobile-menu {
+  display: flex;
+  flex-direction: column;
+  visibility: hidden;
+  opacity: 0;
+  transform: translateY(-8px);
+  transition:
+    opacity 0.25s cubic-bezier(0.23, 1, 0.32, 1),
+    transform 0.25s cubic-bezier(0.23, 1, 0.32, 1),
+    visibility 0s linear 0.25s;
+  pointer-events: none;
+}
+#mobile-menu.open {
+  visibility: visible;
+  opacity: 1;
+  transform: translateY(0);
+  transition:
+    opacity 0.25s cubic-bezier(0.23, 1, 0.32, 1),
+    transform 0.25s cubic-bezier(0.23, 1, 0.32, 1),
+    visibility 0s linear 0s;
+  pointer-events: auto;
+}
+#mobile-menu a,
+#mobile-menu .px-4 {
+  opacity: 0;
+  transform: translateY(-4px);
+  transition: opacity 0.2s cubic-bezier(0.23,1,0.32,1), transform 0.2s cubic-bezier(0.23,1,0.32,1);
+}
+#mobile-menu.open a:nth-child(1) { opacity:1; transform:translateY(0); transition-delay:0.05s; }
+#mobile-menu.open a:nth-child(2) { opacity:1; transform:translateY(0); transition-delay:0.09s; }
+#mobile-menu.open a:nth-child(3) { opacity:1; transform:translateY(0); transition-delay:0.13s; }
+#mobile-menu.open a:nth-child(4) { opacity:1; transform:translateY(0); transition-delay:0.17s; }
+#mobile-menu.open .px-4          { opacity:1; transform:translateY(0); transition-delay:0.21s; }
+/* Typewriter */
+.typewriter {
+  border-right: 2px solid #e9c176;
+  white-space: nowrap;
+  overflow: hidden;
+  animation: blink 0.7s step-end infinite;
+}
+@keyframes blink { 50% { border-color: transparent; } }
+.terminal-glow {
+  box-shadow: 0 0 40px rgba(233,193,118,0.1), inset 0 1px 0 rgba(255,255,255,0.05);
+}
+#ai-typewriter { transition: opacity 0.4s ease; }
+/* Depth shadow for images */
+.depth-shadow {
+  box-shadow: 0 25px 50px -12px rgba(0,0,0,0.15), 0 0 0 1px rgba(255,255,255,0.1);
+}
+/* Bento card hover — will-change pre-promotes layer; overflow:hidden removed (Chrome backdrop-filter clip bug) */
+.bento-card {
+  transition: transform 0.3s cubic-bezier(0.23,1,0.32,1), border-color 0.15s ease;
+  will-change: transform;
+}
+.bento-card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(233,193,118,0.4) !important;
+}
+.bento-card:hover .material-symbols-outlined {
+  transform: translateY(-2px) scale(1.06);
+  color: #e9c176;
+}
+.bento-card .material-symbols-outlined {
+  transition: transform 0.3s cubic-bezier(0.23,1,0.32,1), color 0.3s ease;
+}
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .reveal, .stat-card { opacity: 1 !important; transform: none !important; }
+  * { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+}
+</style>
+  <script type="module" crossorigin src="/assets/main-BH_iedIu.js"></script>
+</head>
+<body class="bg-surface font-body text-on-surface selection:bg-tertiary-fixed-dim selection:text-on-tertiary-fixed overflow-x-hidden">
+<!-- Scroll progress indicator -->
+<div id="scroll-progress" aria-hidden="true"></div>
+<!-- Skip to main content (a11y) -->
+<a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[100] focus:bg-primary focus:text-white focus:px-4 focus:py-2 focus:rounded-lg">跳至主要內容</a>
+
+<!-- Top Navigation Shell -->
+<div id="nav-wrapper" class="fixed top-0 left-0 right-0 z-50 mt-4 md:mt-6 px-4 md:px-8">
+<nav class="w-full flex justify-between items-center px-4 md:px-8 py-3 glass-nav rounded-full shadow-[0px_20px_40px_rgba(0,0,0,0.08)] font-medium text-sm">
+<a href="/" class="flex items-center gap-2 group cursor-pointer">
+<div class="w-8 h-8 rounded-lg overflow-hidden flex items-center justify-center bg-primary">
+<img alt="丘山科技 Logo" class="w-6 h-6 object-contain filter invert" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD2eXm3cnwqSSIamNz0Xov7HzIhuDRqBPJqdn_qVC4B6YXlzqbzhv7STz-udEYGuQKTW8XGTFENv-XwYjS5dUTwVc_xf4SMIZabL5eedFBTjQbtMGeORVBn-Auyn-eEcqvLwIun_gH6Oju7G6T0yB_VV_1HmIMBy1pVfIS8ZZ45Xj9h9zRrHVc97x9R2_E-jwckBL7IzLDQcDTuwARobnsJjFbSJRduwBRMJr9v9sILfrbp6_Nyl1ijaanQIlpAermtE7vRXf_c0zPI"/>
+</div>
+<span class="text-xl font-bold tracking-tight text-primary">丘山科技</span>
+</a>
+<div class="hidden md:flex items-center gap-8">
+<a class="text-primary font-bold border-b-2 border-primary pb-1 hover:scale-105 transition-transform duration-300 ease-out-quint" href="/">首頁</a>
+<a class="text-slate-500 hover:text-primary transition-colors hover:scale-105 transition-transform duration-300 ease-out-quint" href="/services.html">服務</a>
+<a class="text-slate-500 hover:text-primary transition-colors hover:scale-105 transition-transform duration-300 ease-out-quint" href="/portfolio.html">案例</a>
+<a class="text-slate-500 hover:text-primary transition-colors hover:scale-105 transition-transform duration-300 ease-out-quint" href="/about.html">關於</a>
+</div>
+<div class="flex items-center gap-4">
+<a href="/about.html#contact" class="hidden md:inline-block bg-primary text-white px-6 py-2 rounded-full font-bold hover:scale-105 active:scale-95 transition-all duration-300 ease-out-quint shadow-lg cursor-pointer">
+預約諮詢
+</a>
+<button id="menu-toggle" class="md:hidden p-2 text-primary cursor-pointer" aria-label="開啟選單" aria-expanded="false" aria-controls="mobile-menu" onclick="toggleMobileMenu()">
+<span id="menu-icon" class="material-symbols-outlined text-2xl">menu</span>
+</button>
+</div>
+</nav>
+</div>
+
+<!-- Mobile Menu -->
+<div id="mobile-menu" class="fixed top-[4.5rem] left-4 right-4 z-40 gap-1 py-3 glass-nav rounded-2xl shadow-[0px_20px_40px_rgba(0,0,0,0.12)] font-medium text-sm md:hidden" aria-hidden="true">
+<a class="block text-center text-primary font-bold py-3 hover:bg-surface-container-low rounded-xl mx-2" href="/">首頁</a>
+<a class="block text-center text-slate-500 py-3 hover:bg-surface-container-low rounded-xl mx-2" href="/services.html">服務</a>
+<a class="block text-center text-slate-500 py-3 hover:bg-surface-container-low rounded-xl mx-2" href="/portfolio.html">案例</a>
+<a class="block text-center text-slate-500 py-3 hover:bg-surface-container-low rounded-xl mx-2" href="/about.html">關於</a>
+<div class="px-4 pt-1 pb-2">
+  <a class="block text-center bg-primary text-white py-3 rounded-full font-bold" href="/about.html#contact">預約諮詢</a>
+</div>
+</div>
+
+<!-- Main Content -->
+<main id="main-content" class="relative w-full z-[3]">
+
+<!-- Golden Ratio Vertical Curves (phi lines) -->
+<svg class="fixed inset-0 w-full h-full pointer-events-none z-[5] opacity-[0.04]" preserveAspectRatio="none" viewBox="0 0 1440 900" xmlns="http://www.w3.org/2000/svg">
+<!-- phi line at 38.2% -->
+<path id="phi-path-1" d="M550,0 C545,120 560,200 548,320 S540,480 555,600 S545,780 550,900" fill="none" stroke="#e9c176" stroke-width="1.5"/>
+<path d="M552,0 C558,150 542,280 555,400 S548,550 540,700 S560,820 553,900" fill="none" stroke="#e9c176" stroke-width="0.5" stroke-dasharray="4,8"/>
+<!-- phi line at 61.8% -->
+<path id="phi-path-2" d="M890,0 C895,100 880,240 892,360 S900,500 885,640 S895,800 890,900" fill="none" stroke="#2c3e54" stroke-width="1.5"/>
+<path d="M888,0 C882,130 898,260 885,400 S892,520 900,680 S880,800 888,900" fill="none" stroke="#2c3e54" stroke-width="0.5" stroke-dasharray="4,8"/>
+<!-- Intersection accent dots -->
+<circle cx="550" cy="345" r="3" fill="#e9c176" opacity="0.3"/>
+<circle cx="890" cy="556" r="3" fill="#2c3e54" opacity="0.3"/>
+</svg>
+
+<!-- 3D comet overlay injected by src/three-scene.js (replaces SVG phi-stars) -->
+
+<!-- ═══════════════════════════════════════════════════ -->
+<!-- Hero — 淺色底 + 磨砂 + 山脈意象                      -->
+<!-- ═══════════════════════════════════════════════════ -->
+<section class="relative min-h-screen flex flex-col justify-center items-center px-6 md:px-10 pt-32 pb-24 bg-gradient-to-b from-[#f5f2ee] to-[#faf8f5] overflow-hidden grain">
+<!-- Frosted blur orbs (subtle cosmic effect) -->
+<div class="absolute inset-0 z-0 overflow-hidden">
+<div class="absolute top-[-10%] right-[-5%] w-[50%] h-[60%] rounded-full bg-[#e9c176]/[0.04] blur-[120px]"></div>
+<div class="absolute bottom-[10%] left-[-5%] w-[40%] h-[50%] rounded-full bg-[#2c3e54]/[0.03] blur-[100px]"></div>
+<div class="absolute top-[30%] left-[40%] w-[30%] h-[30%] rounded-full bg-[#8bb4d6]/[0.03] blur-[80px]"></div>
+</div>
+
+<div class="max-w-5xl w-full text-center flex flex-col items-center relative z-10">
+
+<h1 class="font-headline font-extrabold tracking-tight text-primary leading-[1.05] mb-10 text-balance">
+<span class="block text-[3.5rem] sm:text-[5rem] md:text-[8rem]">製造的智慧</span>
+<span class="block text-[3.5rem] sm:text-[5rem] md:text-[8rem] bg-clip-text text-transparent bg-gradient-to-r from-[#c8922c] via-[#e9c176] to-[#f0d499] drop-shadow-[0_2px_8px_rgba(233,193,118,0.4)]">始於此刻</span>
+</h1>
+
+<p class="text-lg md:text-xl text-on-surface-variant max-w-2xl mb-14 leading-relaxed font-light reveal">
+為台灣製造業量身打造的 AI 解決方案。從產線優化到智慧決策，讓技術為你的企業安靜地創造價值。
+</p>
+
+<div class="flex flex-col sm:flex-row gap-4 w-full sm:w-auto reveal">
+<a href="/services.html" class="cta-btn px-10 py-4 bg-primary text-white font-bold rounded-full text-base text-center hover:scale-105 active:scale-95 transition-all duration-300 ease-out-quint shadow-lg">
+了解更多
+</a>
+<a href="/about.html#contact" class="px-10 py-4 border border-primary/20 text-primary font-bold rounded-full text-base text-center hover:bg-primary/5 hover:scale-105 active:scale-95 transition-all duration-300 ease-out-quint">
+預約諮詢
+</a>
+</div>
+
+<!-- Terminal / Typewriter (light theme) -->
+<div class="w-full max-w-2xl mt-10 rounded-2xl bg-primary/[0.06] backdrop-blur-sm border border-primary/10 p-4 sm:p-6 terminal-glow reveal">
+<div class="flex items-center gap-2 mb-3">
+<div class="w-3 h-3 rounded-full bg-primary/20"></div>
+<div class="w-3 h-3 rounded-full bg-primary/15"></div>
+<div class="w-3 h-3 rounded-full bg-primary/10"></div>
+<span class="ml-2 text-xs text-on-surface-variant/60 font-mono">peakmind-ai</span>
+</div>
+<div class="font-mono text-sm sm:text-base">
+<span class="text-tertiary-fixed-dim">$</span> <span class="text-on-surface-variant/70">peakmind deploy --target</span> <span class="text-primary font-bold">你的工廠</span>
+<div class="mt-2 text-on-surface-variant/70">
+<span class="text-green-600">&#10003;</span> 分析生產流程...
+<br/><span class="text-green-600">&#10003;</span> 自訂 AI 模型訓練完成
+<br/><span class="text-green-600">&#10003;</span> 智慧代理已部署
+<br/><span class="text-tertiary-fixed-dim">&gt;</span> <span class="text-primary typewriter" id="ai-typewriter">產線效率提升 340%</span>
+</div>
+</div>
+</div>
+
+</div>
+
+<!-- 3D Mountain canvas (Three.js, injected by src/three-scene.js) -->
+<div id="hero-3d" class="absolute bottom-0 left-0 right-0 z-[1]" style="height:300px"></div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════ -->
+<!-- 理念 — 丘與山                                       -->
+<!-- ═══════════════════════════════════════════════════ -->
+<section class="py-20 md:py-36 px-6 md:px-10 bg-[#f5f2ee] relative grain">
+<div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center gap-16 md:gap-24 relative z-10">
+
+<!-- 左側文字 -->
+<div class="w-full md:w-1/2 space-y-10">
+<div class="reveal">
+<div class="inline-flex items-center gap-3 text-on-surface-variant font-bold tracking-widest uppercase text-xs mb-4">
+<span class="w-12 h-[1px] bg-primary"></span>
+理念
+</div>
+<h2 class="text-4xl sm:text-5xl md:text-6xl font-headline font-extrabold tracking-tight text-primary leading-tight">
+丘與山
+</h2>
+</div>
+
+<p class="text-lg text-on-surface-variant leading-relaxed font-light reveal">
+在丘山，我們相信巨大的改變始於穩健的基礎。「丘」代表當下的精準專業，「山」代表未來的宏大願景。我們以靈動的技術，連接這兩座高度。
+</p>
+
+<div class="grid grid-cols-2 gap-8 py-6">
+<div class="glass-card p-8 rounded-2xl bg-white/50 reveal hover:-translate-y-1 transition-transform duration-300">
+<h4 class="text-4xl font-black text-primary mb-2">01</h4>
+<p class="text-sm font-bold uppercase tracking-widest text-on-surface-variant">精準</p>
+<p class="text-sm mt-2 text-on-surface-variant">為複雜問題精密調校的邏輯。</p>
+</div>
+<div class="glass-card p-8 rounded-2xl bg-white/50 reveal hover:-translate-y-1 transition-transform duration-300">
+<h4 class="text-4xl font-black text-primary mb-2">02</h4>
+<p class="text-sm font-bold uppercase tracking-widest text-on-surface-variant">靈動</p>
+<p class="text-sm mt-2 text-on-surface-variant">隨需求而流動的系統。</p>
+</div>
+</div>
+</div>
+
+<!-- 右側圖片 -->
+<div class="w-full md:w-1/2 relative">
+<div class="aspect-square bg-surface-container-high rounded-full overflow-hidden shadow-[0px_40px_80px_rgba(0,0,0,0.08)] ring-8 ring-white">
+<img class="w-full h-full object-cover scale-110" alt="山峰象徵丘山科技的遠大目標" style="filter: grayscale(1);" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCPu_WSkOXXOAkT_3TblwJ3Yo928xvrjGDJd-pXY8mDFk5TG9GDjtyYBldcHu8u5IR7s_uGUu25gkb4MRIM7isifZPDJiHNlyRQlVeL2EMLq40cAgzBv_VK_qykgfYs_4tvjo_WGTXgPqfaj6TFmYEJ5IJsRZ49kK0ZDSI9DsQGZEgmsl3hqqYpwIiev2HHodSgtXwH2--rCDLhLwtFcV6A2Y1krmAxygNWgtAfb8Z-I62-yjqi_z_9ELmmzCBGDaw0WZPA4u_go-t7"/>
+</div>
+<!-- 引言 -->
+<div class="relative md:absolute md:-bottom-10 md:-left-10 glass-card p-6 md:p-10 rounded-2xl shadow-xl max-w-xs mt-6 md:mt-0 reveal">
+<p class="text-primary italic font-medium leading-relaxed">「真正的智慧，在於找到進步洪流中的那份沉靜。」</p>
+<p class="mt-4 text-xs font-bold uppercase tracking-widest opacity-60">— 創辦人信念</p>
+</div>
+</div>
+
+</div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════ -->
+<!-- Wave Transition: Light → Dark (數據)                -->
+<!-- ═══════════════════════════════════════════════════ -->
+<div aria-hidden="true" class="relative w-full z-[4]" style="margin-top:-12px;margin-bottom:-12px;height:100px">
+<svg class="w-full block" style="height:100px" viewBox="0 0 1440 100" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+<rect width="1440" height="100" fill="#f5f2ee"/>
+<path d="M0,18 C160,82 340,12 500,72 C660,98 820,8 980,68 C1110,92 1290,22 1440,50 L1440,100 L0,100 Z" fill="#0e1a2a"/>
+</svg>
+</div>
+
+<!-- ═══════════════════════════════════════════════════ -->
+<!-- 數據 — 深色背景 + neural mesh                        -->
+<!-- ═══════════════════════════════════════════════════ -->
+<section class="py-16 md:py-24 px-6 md:px-10 bg-gradient-to-b from-[#0e1a2a] to-[#1c3048] text-white relative overflow-hidden grain-dark">
+<div class="absolute inset-0 neural-mesh"></div>
+<div class="max-w-7xl mx-auto relative z-10">
+<div class="text-center mb-16 reveal">
+<span class="inline-block px-4 py-1.5 mb-6 rounded-full bg-white/5 border border-white/10 text-tertiary-fixed text-xs font-black tracking-[0.2em] uppercase">AI 實績指標</span>
+<h2 class="text-3xl sm:text-5xl font-headline font-extrabold tracking-tight">用數字說話</h2>
+</div>
+<div class="grid grid-cols-2 md:grid-cols-4 gap-6 md:gap-8">
+<div class="text-center p-6 md:p-8 rounded-2xl bg-white/5 border border-white/10 stat-card">
+<div class="text-4xl md:text-5xl font-black text-tertiary-fixed mb-3 counter" data-count="340" data-suffix="%">340%</div>
+<p class="text-sm text-slate-400 font-bold">效能提升</p>
+<p class="text-xs text-slate-500 mt-1">工作流程自動化</p>
+</div>
+<div class="text-center p-6 md:p-8 rounded-2xl bg-white/5 border border-white/10 stat-card">
+<div class="text-4xl md:text-5xl font-black text-tertiary-fixed mb-3 counter" data-count="50" data-suffix="+">50+</div>
+<p class="text-sm text-slate-400 font-bold">企業導入</p>
+<p class="text-xs text-slate-500 mt-1">跨產業實績</p>
+</div>
+<div class="text-center p-6 md:p-8 rounded-2xl bg-white/5 border border-white/10 stat-card">
+<div class="text-4xl md:text-5xl font-black text-tertiary-fixed mb-3 counter">&lt;2週</div>
+<p class="text-sm text-slate-400 font-bold">快速部署</p>
+<p class="text-xs text-slate-500 mt-1">從啟動到上線</p>
+</div>
+<div class="text-center p-6 md:p-8 rounded-2xl bg-white/5 border border-white/10 stat-card">
+<div class="text-4xl md:text-5xl font-black text-tertiary-fixed mb-3 counter">24/7</div>
+<p class="text-sm text-slate-400 font-bold">全天候 AI</p>
+<p class="text-xs text-slate-500 mt-1">自主智慧運行</p>
+</div>
+</div>
+</div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════ -->
+<!-- Wave Transition: Dark (數據) → Light (流程)         -->
+<!-- ═══════════════════════════════════════════════════ -->
+<div aria-hidden="true" class="relative w-full z-[4]" style="margin-top:-12px;margin-bottom:-12px;height:90px">
+<svg class="w-full block" style="height:90px" viewBox="0 0 1440 90" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+<rect width="1440" height="90" fill="#1c3048"/>
+<path d="M0,68 C480,5 960,78 1440,28 L1440,90 L0,90 Z" fill="#f5f2ee"/>
+</svg>
+</div>
+
+<!-- ═══════════════════════════════════════════════════ -->
+<!-- 流程 — 四步驟，啟動智造                               -->
+<!-- ═══════════════════════════════════════════════════ -->
+<section class="py-20 md:py-28 px-6 md:px-10 bg-[#f5f2ee] relative grain">
+<div class="max-w-7xl mx-auto relative z-10">
+<div class="text-center mb-16 reveal">
+<div class="inline-flex items-center gap-3 text-on-surface-variant font-bold tracking-widest uppercase text-xs mb-4 justify-center">
+<span class="w-12 h-[1px] bg-primary"></span>
+流程
+<span class="w-12 h-[1px] bg-primary"></span>
+</div>
+<h2 class="text-3xl sm:text-5xl font-headline font-extrabold tracking-tight text-primary mb-4">四步驟，啟動智造</h2>
+</div>
+
+<div class="grid grid-cols-1 md:grid-cols-4 gap-6">
+<!-- Step 1 -->
+<div class="relative group">
+<div class="bg-[#faf8f5] rounded-2xl p-8 shadow-sm hover:shadow-xl transition-all duration-300 border border-[#e8e4df] h-full card-3d reveal">
+<div class="w-12 h-12 rounded-xl bg-primary flex items-center justify-center text-tertiary-fixed mb-6">
+<span class="material-symbols-outlined">hearing</span>
+</div>
+<div class="text-xs font-black text-tertiary-fixed-dim tracking-widest uppercase mb-3">Step 01</div>
+<h3 class="text-xl font-bold text-primary mb-3">深度診斷</h3>
+<p class="text-sm text-on-surface-variant leading-relaxed">盤點痛點、工作流程與資料資產，找出 AI 最高投報率的切入點。</p>
+</div>
+<div class="hidden md:block absolute top-1/2 -right-3 w-6 text-slate-300">
+<span class="material-symbols-outlined">chevron_right</span>
+</div>
+</div>
+<!-- Step 2 -->
+<div class="relative group">
+<div class="bg-[#faf8f5] rounded-2xl p-8 shadow-sm hover:shadow-xl transition-all duration-300 border border-[#e8e4df] h-full card-3d reveal">
+<div class="w-12 h-12 rounded-xl bg-primary flex items-center justify-center text-tertiary-fixed mb-6">
+<span class="material-symbols-outlined">psychology</span>
+</div>
+<div class="text-xs font-black text-tertiary-fixed-dim tracking-widest uppercase mb-3">Step 02</div>
+<h3 class="text-xl font-bold text-primary mb-3">模型訓練</h3>
+<p class="text-sm text-on-surface-variant leading-relaxed">以你的專屬數據訓練大型語言模型，部署為企業量身打造的 AI 代理。</p>
+</div>
+<div class="hidden md:block absolute top-1/2 -right-3 w-6 text-slate-300">
+<span class="material-symbols-outlined">chevron_right</span>
+</div>
+</div>
+<!-- Step 3 -->
+<div class="relative group">
+<div class="bg-[#faf8f5] rounded-2xl p-8 shadow-sm hover:shadow-xl transition-all duration-300 border border-[#e8e4df] h-full card-3d reveal">
+<div class="w-12 h-12 rounded-xl bg-primary flex items-center justify-center text-tertiary-fixed mb-6">
+<span class="material-symbols-outlined">integration_instructions</span>
+</div>
+<div class="text-xs font-black text-tertiary-fixed-dim tracking-widest uppercase mb-3">Step 03</div>
+<h3 class="text-xl font-bold text-primary mb-3">無縫整合</h3>
+<p class="text-sm text-on-surface-variant leading-relaxed">AI 直接嵌入既有系統，無需重建，兩週內即可上線。</p>
+</div>
+<div class="hidden md:block absolute top-1/2 -right-3 w-6 text-slate-300">
+<span class="material-symbols-outlined">chevron_right</span>
+</div>
+</div>
+<!-- Step 4 -->
+<div class="relative group">
+<div class="bg-[#faf8f5] rounded-2xl p-8 shadow-sm hover:shadow-xl transition-all duration-300 border border-[#e8e4df] h-full card-3d reveal">
+<div class="w-12 h-12 rounded-xl bg-tertiary-fixed flex items-center justify-center text-primary mb-6">
+<span class="material-symbols-outlined">trending_up</span>
+</div>
+<div class="text-xs font-black text-tertiary-fixed-dim tracking-widest uppercase mb-3">Step 04</div>
+<h3 class="text-xl font-bold text-primary mb-3">持續進化</h3>
+<p class="text-sm text-on-surface-variant leading-relaxed">AI 持續學習與進化，定期績效報告確保你的競爭優勢持續累積。</p>
+</div>
+</div>
+</div>
+
+</div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════ -->
+<!-- Wave Transition: Light (流程) → Dark (AI 能力)      -->
+<!-- ═══════════════════════════════════════════════════ -->
+<div aria-hidden="true" class="relative w-full z-[4]" style="margin-top:-12px;margin-bottom:-12px;height:100px">
+<svg class="w-full block" style="height:100px" viewBox="0 0 1440 100" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+<rect width="1440" height="100" fill="#f5f2ee"/>
+<path d="M0,30 C240,90 480,10 720,70 C960,100 1200,20 1440,55 L1440,100 L0,100 Z" fill="#0e1a2a"/>
+</svg>
+</div>
+
+<!-- ═══════════════════════════════════════════════════ -->
+<!-- AI 能力地圖 — Bento Grid (深色背景)                   -->
+<!-- ═══════════════════════════════════════════════════ -->
+<section class="py-16 md:py-24 px-6 md:px-10 bg-gradient-to-b from-[#0e1a2a] to-[#1c3048] text-white relative overflow-hidden grain-dark">
+<div class="absolute inset-0 neural-mesh"></div>
+<div class="max-w-7xl mx-auto relative z-10">
+<div class="text-center mb-16 reveal">
+<span class="inline-block px-4 py-1.5 mb-6 rounded-full bg-white/5 border border-white/10 text-tertiary-fixed text-xs font-black tracking-[0.2em] uppercase">AI 能力矩陣</span>
+<h2 class="text-3xl sm:text-5xl font-headline font-extrabold tracking-tight">我們的 AI 能力</h2>
+</div>
+
+<!-- Bento Grid -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-6">
+<!-- Row 1: LLM (2col) + AI Agent (1col) -->
+<div class="md:col-span-2 glass-card-dark rounded-2xl p-8 md:p-10 bento-card reveal">
+<span class="material-symbols-outlined text-4xl text-tertiary-fixed mb-5 block">psychology</span>
+<h4 class="text-xl md:text-2xl font-bold text-white mb-3">客製化大型語言模型</h4>
+<p class="text-sm text-slate-400 leading-relaxed">為你的產業知識量身訓練的 AI 大腦。以企業專屬數據微調 GPT / Claude / Llama，打造只懂你業務的智慧核心。</p>
+</div>
+<div class="glass-card-dark rounded-2xl p-8 bento-card reveal">
+<span class="material-symbols-outlined text-4xl text-tertiary-fixed mb-5 block">smart_toy</span>
+<h4 class="text-xl font-bold text-white mb-3">AI 智慧代理</h4>
+<p class="text-sm text-slate-400 leading-relaxed">自主決策的智慧助手，24/7 不間斷為你的業務運作。</p>
+</div>
+
+<!-- Row 2: Predict (1col) + CV (2col) -->
+<div class="glass-card-dark rounded-2xl p-8 bento-card reveal">
+<span class="material-symbols-outlined text-4xl text-tertiary-fixed mb-5 block">analytics</span>
+<h4 class="text-xl font-bold text-white mb-3">預測分析</h4>
+<p class="text-sm text-slate-400 leading-relaxed">從歷史數據預見未來趨勢，精準掌握需求與風險。</p>
+</div>
+<div class="md:col-span-2 glass-card-dark rounded-2xl p-8 md:p-10 bento-card reveal">
+<span class="material-symbols-outlined text-4xl text-tertiary-fixed mb-5 block">visibility</span>
+<h4 class="text-xl md:text-2xl font-bold text-white mb-3">電腦視覺</h4>
+<p class="text-sm text-slate-400 leading-relaxed">用 AI 的眼睛進行產線品質檢測。瑕疵辨識、影像分析與自動化品管，讓不良品無所遁形。</p>
+</div>
+
+<!-- Row 3: RAG (1col) + Automation (1col) + Decorative (1col) -->
+<div class="glass-card-dark rounded-2xl p-8 bento-card reveal">
+<span class="material-symbols-outlined text-4xl text-tertiary-fixed mb-5 block">library_books</span>
+<h4 class="text-xl font-bold text-white mb-3">RAG 知識庫</h4>
+<p class="text-sm text-slate-400 leading-relaxed">將企業知識轉化為可查詢的智慧資產。</p>
+</div>
+<div class="glass-card-dark rounded-2xl p-8 bento-card reveal">
+<span class="material-symbols-outlined text-4xl text-tertiary-fixed mb-5 block">settings_suggest</span>
+<h4 class="text-xl font-bold text-white mb-3">流程自動化</h4>
+<p class="text-sm text-slate-400 leading-relaxed">讓重複工作交給 AI 處理，釋放人才潛能。</p>
+</div>
+<div class="glass-card-dark rounded-2xl p-8 flex items-center justify-center bento-card reveal">
+<div class="text-center">
+<span class="material-symbols-outlined text-5xl text-tertiary-fixed/30 mb-3 block">auto_awesome</span>
+<p class="text-xs text-slate-500 tracking-widest uppercase font-bold">更多能力<br/>持續擴展中</p>
+</div>
+</div>
+</div>
+
+</div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════ -->
+<!-- Wave Transition: Dark (AI 能力) → Light (服務)      -->
+<!-- ═══════════════════════════════════════════════════ -->
+<div aria-hidden="true" class="relative w-full z-[4]" style="margin-top:-12px;margin-bottom:-12px;height:90px">
+<svg class="w-full block" style="height:90px" viewBox="0 0 1440 90" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+<rect width="1440" height="90" fill="#1c3048"/>
+<path d="M0,55 C360,10 720,75 1080,25 C1260,10 1380,45 1440,38 L1440,90 L0,90 Z" fill="#faf8f5"/>
+</svg>
+</div>
+
+<!-- ═══════════════════════════════════════════════════ -->
+<!-- 服務三柱 — 極簡                                      -->
+<!-- ═══════════════════════════════════════════════════ -->
+<section class="py-20 md:py-28 px-6 md:px-10 bg-[#faf8f5] relative grain">
+<div class="max-w-5xl mx-auto relative z-10">
+<div class="text-center mb-16 reveal">
+<h2 class="text-3xl sm:text-5xl font-headline font-extrabold tracking-tight text-primary">我們的服務</h2>
+</div>
+
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8">
+<!-- Service 1 -->
+<a href="/services.html" class="glass-card bg-white/60 rounded-2xl p-8 md:p-10 shadow-[0_8px_32px_rgba(0,0,0,0.06)] hover:shadow-[0_16px_48px_rgba(0,0,0,0.1)] hover:-translate-y-2 transition-all duration-500 ease-out-quint group reveal block">
+<div class="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center mb-6 group-hover:bg-primary/15 transition-colors">
+<span class="material-symbols-outlined text-2xl text-primary">psychology</span>
+</div>
+<h3 class="text-xl md:text-2xl font-bold text-primary mb-3 tracking-tight">AI 智慧整合</h3>
+<p class="text-on-surface-variant font-light text-sm leading-relaxed mb-6">將企業級人工智慧注入你的核心業務流程，讓每個決策都有數據支撐。</p>
+<span class="inline-flex items-center gap-1 text-sm font-bold text-tertiary-fixed-dim group-hover:gap-2 transition-all duration-300">
+了解更多 <span class="material-symbols-outlined text-lg">arrow_forward</span>
+</span>
+</a>
+<!-- Service 2 -->
+<a href="/services.html" class="glass-card bg-white/60 rounded-2xl p-8 md:p-10 shadow-[0_8px_32px_rgba(0,0,0,0.06)] hover:shadow-[0_16px_48px_rgba(0,0,0,0.1)] hover:-translate-y-2 transition-all duration-500 ease-out-quint group reveal block">
+<div class="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center mb-6 group-hover:bg-primary/15 transition-colors">
+<span class="material-symbols-outlined text-2xl text-primary">web</span>
+</div>
+<h3 class="text-xl md:text-2xl font-bold text-primary mb-3 tracking-tight">數位體驗建構</h3>
+<p class="text-on-surface-variant font-light text-sm leading-relaxed mb-6">沉浸式的數位體驗，以光速建構，以山泉般的清晰度呈現。</p>
+<span class="inline-flex items-center gap-1 text-sm font-bold text-tertiary-fixed-dim group-hover:gap-2 transition-all duration-300">
+了解更多 <span class="material-symbols-outlined text-lg">arrow_forward</span>
+</span>
+</a>
+<!-- Service 3 -->
+<a href="/services.html" class="glass-card bg-white/60 rounded-2xl p-8 md:p-10 shadow-[0_8px_32px_rgba(0,0,0,0.06)] hover:shadow-[0_16px_48px_rgba(0,0,0,0.1)] hover:-translate-y-2 transition-all duration-500 ease-out-quint group reveal block">
+<div class="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center mb-6 group-hover:bg-primary/15 transition-colors">
+<span class="material-symbols-outlined text-2xl text-primary">shield</span>
+</div>
+<h3 class="text-xl md:text-2xl font-bold text-primary mb-3 tracking-tight">安全監測系統</h3>
+<p class="text-on-surface-variant font-light text-sm leading-relaxed mb-6">邊緣感測技術連接實體與數位世界，監控每一個關鍵指標。</p>
+<span class="inline-flex items-center gap-1 text-sm font-bold text-tertiary-fixed-dim group-hover:gap-2 transition-all duration-300">
+了解更多 <span class="material-symbols-outlined text-lg">arrow_forward</span>
+</span>
+</a>
+</div>
+
+</div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════ -->
+<!-- CTA — 深色，安靜有力                                  -->
+<!-- ═══════════════════════════════════════════════════ -->
+<section class="py-24 md:py-36 px-6 md:px-10 bg-gradient-to-b from-[#0a1520] to-[#0e1a2a] relative overflow-hidden grain-dark">
+<div class="absolute inset-0 neural-mesh opacity-20"></div>
+<div class="max-w-4xl mx-auto text-center relative z-10 reveal">
+
+<h2 class="text-3xl sm:text-5xl md:text-7xl font-headline font-extrabold tracking-tight text-white mb-8 leading-tight">
+準備好了嗎？
+</h2>
+<p class="text-xl md:text-2xl text-white/60 mb-14 max-w-xl mx-auto font-light leading-relaxed">
+讓我們一起，安靜地改變一切。
+</p>
+
+<div class="relative inline-block group">
+<div class="absolute -inset-8 bg-tertiary-fixed/20 blur-3xl rounded-full group-hover:bg-tertiary-fixed/40 transition-all duration-500"></div>
+<a href="/about.html#contact" class="cta-btn relative inline-block px-10 py-5 sm:px-14 sm:py-6 bg-tertiary-fixed text-primary text-lg sm:text-xl font-bold rounded-full shadow-[0_20px_60px_rgba(233,193,118,0.3)] hover:scale-110 active:scale-95 transition-all duration-500 ease-out-quint glow-on-hover">
+預約免費諮詢
+</a>
+</div>
+
+</div>
+</section>
+
+</main>
+
+<!-- Footer -->
+<footer class="bg-[#faf8f5] w-full px-6 md:px-16 py-8 md:py-10 text-xs tracking-widest uppercase text-slate-400 relative z-[2]">
+<!-- Mobile: stacked layout -->
+<div class="flex flex-col items-center gap-3 md:hidden pr-16 pb-4">
+  <div class="flex gap-6">
+    <a class="text-slate-400 hover:text-primary transition-colors" href="/about.html">關於</a>
+    <a class="text-slate-400 hover:text-primary transition-colors" href="/services.html">服務</a>
+    <a class="text-slate-400 hover:text-primary transition-colors" href="/portfolio.html">案例</a>
+    <a class="text-slate-400 hover:text-primary transition-colors" href="/about.html#contact">聯繫</a>
+  </div>
+  <div class="text-slate-400 opacity-60">&copy; 2025 丘山科技 PeakMind Tech</div>
+</div>
+<!-- Desktop: horizontal layout -->
+<div class="hidden md:flex justify-between items-center gap-4 pr-24">
+  <div class="whitespace-nowrap">&copy; 2025 丘山科技 PeakMind Tech</div>
+  <div class="flex gap-8">
+    <a class="text-slate-400 hover:text-primary transition-colors" href="/about.html">關於</a>
+    <a class="text-slate-400 hover:text-primary transition-colors" href="/services.html">服務</a>
+    <a class="text-slate-400 hover:text-primary transition-colors" href="/portfolio.html">案例</a>
+    <a class="text-slate-400 hover:text-primary transition-colors" href="/about.html#contact">聯繫</a>
+  </div>
+</div>
+</footer>
+
+<!-- Floating AI Assistant (FAB) -->
+<div class="fixed bottom-6 right-6 z-50 group">
+<div class="absolute bottom-16 right-0 bg-white rounded-2xl p-4 shadow-2xl border border-slate-100 w-64 opacity-0 group-hover:opacity-100 transition-all duration-300 pointer-events-none">
+<p class="text-sm text-primary font-bold mb-1">丘山 AI</p>
+<p class="text-xs text-on-surface-variant">對 AI 導入有疑問？讓我們的顧問協助你開始。</p>
+</div>
+<a href="/about.html#contact" aria-label="預約諮詢" class="w-14 h-14 bg-gradient-to-br from-tertiary-fixed to-tertiary-fixed-dim rounded-full flex items-center justify-center shadow-[0_8px_30px_rgba(233,193,118,0.4)] hover:scale-110 active:scale-95 transition-all duration-300 pulse-ring cursor-pointer">
+<span class="material-symbols-outlined text-primary text-2xl">auto_awesome</span>
+</a>
+</div>
+
+<!-- Mobile Menu Script -->
+<script>
+(function () {
+  var toggle = document.getElementById('menu-toggle');
+  var menu   = document.getElementById('mobile-menu');
+  var icon   = document.getElementById('menu-icon');
+  if (!toggle || !menu || !icon) return;
+
+  var _scrollY = 0;
+
+  function lockScroll() {
+    _scrollY = window.scrollY;
+    document.body.style.overflow = 'hidden';
+    document.body.style.position = 'fixed';
+    document.body.style.top = '-' + _scrollY + 'px';
+    document.body.style.width = '100%';
+  }
+
+  function unlockScroll() {
+    document.body.style.overflow = '';
+    document.body.style.position = '';
+    document.body.style.top = '';
+    document.body.style.width = '';
+    window.scrollTo(0, _scrollY);
+  }
+
+  function openMenu() {
+    menu.classList.add('open');
+    menu.setAttribute('aria-hidden', 'false');
+    toggle.setAttribute('aria-expanded', 'true');
+    toggle.setAttribute('aria-label', '關閉選單');
+    icon.textContent = 'close';
+    lockScroll();
+  }
+
+  function closeMenu() {
+    menu.classList.remove('open');
+    menu.setAttribute('aria-hidden', 'true');
+    toggle.setAttribute('aria-expanded', 'false');
+    toggle.setAttribute('aria-label', '開啟選單');
+    icon.textContent = 'menu';
+    unlockScroll();
+  }
+
+  window.toggleMobileMenu = function () {
+    menu.classList.contains('open') ? closeMenu() : openMenu();
+  };
+
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && menu.classList.contains('open')) {
+      closeMenu(); toggle.focus(); return;
+    }
+    if (e.key === 'Tab' && menu.classList.contains('open')) {
+      var focusable = menu.querySelectorAll('a, button');
+      var first = focusable[0], last = focusable[focusable.length - 1];
+      if (e.shiftKey) {
+        if (document.activeElement === first) { e.preventDefault(); last.focus(); }
+      } else {
+        if (document.activeElement === last) { e.preventDefault(); first.focus(); }
+      }
+    }
+  });
+
+  menu.querySelectorAll('a').forEach(function (link) {
+    link.addEventListener('click', function () { setTimeout(closeMenu, 120); });
+  });
+
+  document.addEventListener('click', function (e) {
+    if (menu.classList.contains('open') &&
+        !menu.contains(e.target) &&
+        !toggle.contains(e.target)) {
+      closeMenu();
+    }
+  });
+})();
+</script>
+
+<!-- Scroll Reveal + Nav + Progress Bar -->
+<script>
+// Scroll reveal
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+    }
+  });
+}, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+// Nav scroll state + scroll progress bar
+const navWrapper = document.getElementById('nav-wrapper');
+const progressBar = document.getElementById('scroll-progress');
+let ticking = false;
+window.addEventListener('scroll', () => {
+  if (!ticking) {
+    requestAnimationFrame(() => {
+      const scrolled = window.pageYOffset;
+      if (navWrapper) navWrapper.classList.toggle('scrolled', scrolled > 40);
+      if (progressBar) {
+        const docH = document.documentElement.scrollHeight - window.innerHeight;
+        progressBar.style.transform = 'scaleX(' + (docH > 0 ? scrolled / docH : 0) + ')';
+      }
+      ticking = false;
+    });
+    ticking = true;
+  }
+}, { passive: true });
+</script>
+
+<!-- Stat counter animation -->
+<script>
+(function() {
+  function animateCount(el) {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var target = parseInt(el.dataset.count);
+    var suffix = el.dataset.suffix || '';
+    if (!target) return;
+    var start = null, duration = 1400;
+    requestAnimationFrame(function step(ts) {
+      if (!start) start = ts;
+      var p = Math.min((ts - start) / duration, 1);
+      var ease = 1 - Math.pow(1 - p, 4);
+      el.textContent = Math.round(ease * target) + suffix;
+      if (p < 1) requestAnimationFrame(step);
+    });
+  }
+  var cards = Array.from(document.querySelectorAll('.stat-card'));
+  var delays = [0, 120, 240, 360];
+  var statObs = new IntersectionObserver(function(entries) {
+    entries.forEach(function(entry) {
+      if (!entry.isIntersecting) return;
+      var idx = cards.indexOf(entry.target);
+      entry.target.classList.add('visible');
+      var counterEl = entry.target.querySelector('.counter[data-count]');
+      if (counterEl) {
+        setTimeout(function() { animateCount(counterEl); }, (delays[idx] || 0) + 150);
+      }
+      statObs.unobserve(entry.target);
+    });
+  }, { threshold: 0.3 });
+  cards.forEach(function(el) { statObs.observe(el); });
+})();
+</script>
+
+<!-- Typewriter (Chinese messages) -->
+<script>
+const phrases = [
+  '產線效率提升 340%',
+  '不良品率降低 87%',
+  '設備稼動率達 91%',
+  '部署時間 < 2 週',
+  'AI 代理全天候運作中...'
+];
+let twIdx = 0;
+const twEl = document.getElementById('ai-typewriter');
+if (twEl) {
+  let twTimer = setInterval(() => {
+    twIdx = (twIdx + 1) % phrases.length;
+    twEl.style.opacity = 0;
+    setTimeout(() => { twEl.textContent = phrases[twIdx]; twEl.style.opacity = 1; }, 400);
+  }, 3000);
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) { clearInterval(twTimer); }
+    else { twTimer = setInterval(() => {
+      twIdx = (twIdx + 1) % phrases.length;
+      twEl.style.opacity = 0;
+      setTimeout(() => { twEl.textContent = phrases[twIdx]; twEl.style.opacity = 1; }, 400);
+    }, 3000); }
+  });
+}
+</script>
+
+<!-- Comet animation handled by src/three-scene.js (Three.js 3D) -->
+
+<!-- Canvas Grain/Noise Texture -->
+<script>
+(function() {
+  function makeTile(alpha) {
+    const c = document.createElement('canvas');
+    const ctx = c.getContext('2d');
+    c.width = 128; c.height = 128;
+    const img = ctx.createImageData(128, 128);
+    const d = img.data;
+    for (let i = 0; i < d.length; i += 4) {
+      const v = Math.random() * 255;
+      d[i] = v; d[i+1] = v; d[i+2] = v; d[i+3] = alpha;
+    }
+    ctx.putImageData(img, 0, 0);
+    return c.toDataURL('image/png');
+  }
+  const lightUrl = makeTile(18);
+  const darkUrl = makeTile(14);
+
+  function grainOffset(el) {
+    const top = el.getBoundingClientRect().top + window.scrollY;
+    return '0 ' + (-(top % 128)) + 'px';
+  }
+
+  function injectGrain(el, isDark, url, appendLast) {
+    const div = document.createElement('div');
+    div.setAttribute('aria-hidden', 'true');
+    div.style.cssText = 'position:absolute;inset:0;pointer-events:none;z-index:1;' +
+      'background-image:url(' + url + ');' +
+      'background-repeat:repeat;background-size:128px;' +
+      'background-position:' + grainOffset(el) + ';' +
+      (isDark ? 'mix-blend-mode:overlay;opacity:0.4;' : 'mix-blend-mode:multiply;opacity:0.5;');
+    el.style.position = 'relative';
+    if (appendLast) {
+      el.appendChild(div);
+    } else {
+      el.insertBefore(div, el.firstChild);
+    }
+  }
+
+  document.querySelectorAll('.grain, .grain-dark').forEach(el => {
+    injectGrain(el, el.classList.contains('grain-dark'), el.classList.contains('grain-dark') ? darkUrl : lightUrl);
+  });
+})();
+</script>
+
+<!-- Three.js 3D scene (mountains + comets + particles) -->
+</body>
+</html>
