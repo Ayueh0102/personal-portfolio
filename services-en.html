@@ -72,7 +72,8 @@
   #mobile-menu.open a:nth-child(2) { opacity:1; transform:translateY(0); transition-delay:0.09s; }
   #mobile-menu.open a:nth-child(3) { opacity:1; transform:translateY(0); transition-delay:0.13s; }
   #mobile-menu.open a:nth-child(4) { opacity:1; transform:translateY(0); transition-delay:0.17s; }
-  #mobile-menu.open .px-4 { opacity:1; transform:translateY(0); transition-delay:0.21s; }
+  #mobile-menu.open a:nth-child(5) { opacity:1; transform:translateY(0); transition-delay:0.21s; }
+  #mobile-menu.open .px-4 { opacity:1; transform:translateY(0); transition-delay:0.25s; }
   .pulse-ring { animation: pulse-ring 2s cubic-bezier(0.4,0,0.6,1) infinite; }
   @keyframes pulse-ring { 0%,100% { opacity:1; transform:scale(1); } 50% { opacity:0.5; transform:scale(1.05); } }
   #scroll-progress { position:fixed; top:0; left:0; height:3px; width:0%; background:linear-gradient(90deg,#e9c176,#d4af37); z-index:200; pointer-events:none; }
@@ -90,6 +91,10 @@
   @keyframes cta-sweep { to { transform:skewX(-20deg) translateX(500%); } }
   .is-safari .cta-btn { overflow:visible; }
   .is-safari .cta-btn::after { display:none; }
+  .is-safari .cta-btn:hover { transform: translateY(-4px); }
+  .is-safari .cta-btn:active { transform: translateY(0px) scale(0.97); }
+  .is-safari .reveal { transform: none; }
+  .is-safari .reveal.visible { transform: none; }
   /* Terminal card */
   .terminal { background: #0d1b2a; border: 1px solid rgba(233,193,118,0.2); font-family: 'Courier New', monospace; }
   .terminal-dot { width: 12px; height: 12px; border-radius: 50%; display: inline-block; }
@@ -107,7 +112,7 @@
 <div id="nav-wrapper" class="fixed top-0 left-0 right-0 z-50 mt-4 md:mt-6 px-4 md:px-8">
   <nav class="w-full flex justify-between items-center px-4 md:px-8 py-3 glass-nav rounded-full shadow-[0px_20px_40px_rgba(0,0,0,0.08)] font-manrope font-medium tracking-tight text-sm">
     <a class="flex items-center gap-4 hover:opacity-80 transition-opacity" href="/index-en.html">
-<svg alt="PeakMind Tech Logo" class="h-10 w-auto self-center" viewBox="46 0 186 166" xmlns="http://www.w3.org/2000/svg">
+<svg role="img" aria-label="PeakMind Tech Logo" class="h-10 w-auto self-center" viewBox="46 0 186 166" xmlns="http://www.w3.org/2000/svg">
   <defs>
     <linearGradient id="navyGrad" x1="100%" y1="0%" x2="20%" y2="100%">
       <stop offset="0%"   stop-color="#1a2535"/>

@@ -61,7 +61,7 @@
   .reveal.visible { opacity: 1; transform: translateY(0); }
   .depth-shadow { box-shadow: 0 25px 50px -12px rgba(0,0,0,0.25), 0 0 0 1px rgba(255,255,255,0.1); }
   @media (prefers-reduced-motion: reduce) {
-    .reveal, .stat-card { opacity: 1 !important; transform: none !important; }
+    .reveal { opacity: 1 !important; transform: none !important; }
     * { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
   }
   #mobile-menu { display: flex; flex-direction: column; visibility: hidden; opacity: 0; transform: translateY(-8px); transition: opacity 0.25s cubic-bezier(0.23,1,0.32,1), transform 0.25s cubic-bezier(0.23,1,0.32,1), visibility 0s linear 0.25s; pointer-events: none; }
@@ -71,22 +71,22 @@
   #mobile-menu.open a:nth-child(2) { opacity:1; transform:translateY(0); transition-delay:0.09s; }
   #mobile-menu.open a:nth-child(3) { opacity:1; transform:translateY(0); transition-delay:0.13s; }
   #mobile-menu.open a:nth-child(4) { opacity:1; transform:translateY(0); transition-delay:0.17s; }
-  #mobile-menu.open .px-4 { opacity:1; transform:translateY(0); transition-delay:0.21s; }
+  #mobile-menu.open a:nth-child(5) { opacity:1; transform:translateY(0); transition-delay:0.21s; }
+  #mobile-menu.open .px-4 { opacity:1; transform:translateY(0); transition-delay:0.25s; }
   .pulse-ring { animation: pulse-ring 2s cubic-bezier(0.4,0,0.6,1) infinite; }
   @keyframes pulse-ring { 0%,100% { opacity:1; transform:scale(1); } 50% { opacity:0.5; transform:scale(1.05); } }
   #scroll-progress { position:fixed; top:0; left:0; height:3px; width:0%; background:linear-gradient(90deg,#e9c176,#d4af37); z-index:200; pointer-events:none; }
   #nav-wrapper.scrolled .glass-nav { background:rgba(255,255,255,0.96); box-shadow:0 24px 64px rgba(0,0,0,0.14); transition:background 0.4s ease,box-shadow 0.4s ease; }
-  .stat-card { opacity:0; transform:translateY(24px); transition:opacity 0.6s cubic-bezier(0.23,1,0.32,1),transform 0.6s cubic-bezier(0.23,1,0.32,1); }
-  .stat-card.visible { opacity:1; transform:translateY(0); }
-  .stat-card:nth-child(1) { transition-delay:0s; }
-  .stat-card:nth-child(2) { transition-delay:0.1s; }
-  .stat-card:nth-child(3) { transition-delay:0.2s; }
   .cta-btn { position:relative; overflow:hidden; will-change:transform; -webkit-backface-visibility:hidden; backface-visibility:hidden; }
   .cta-btn::after { content:''; position:absolute; top:0; left:0; width:55%; height:100%; background:linear-gradient(90deg,transparent,rgba(255,255,255,0.3),transparent); transform:skewX(-20deg) translateX(-200%); pointer-events:none; }
   .cta-btn:hover::after { animation:cta-sweep 0.65s ease forwards; }
   @keyframes cta-sweep { to { transform:skewX(-20deg) translateX(500%); } }
   .is-safari .cta-btn { overflow:visible; }
   .is-safari .cta-btn::after { display:none; }
+  .is-safari .cta-btn:hover { transform: translateY(-4px); }
+  .is-safari .cta-btn:active { transform: translateY(0px) scale(0.97); }
+  .is-safari .reveal { transform: none; }
+  .is-safari .reveal.visible { transform: none; }
   /* dark glass card variant */
   .glass-card-dark { background:rgba(255,255,255,0.08); backdrop-filter:blur(24px); -webkit-backdrop-filter:blur(24px); border:1px solid rgba(255,255,255,0.12); }
   /* Input underline focus gold */
@@ -104,8 +104,8 @@
 <!-- Nav -->
 <div id="nav-wrapper" class="fixed top-0 left-0 right-0 z-50 mt-4 md:mt-6 px-4 md:px-8">
   <nav class="w-full flex justify-between items-center px-4 md:px-8 py-3 glass-nav rounded-full shadow-[0px_20px_40px_rgba(0,0,0,0.08)] font-manrope font-medium tracking-tight text-sm">
-    <a class="flex items-center gap-4 hover:opacity-80 transition-opacity" href="/">
-<svg alt="PeakMind Tech Logo" class="h-10 w-auto self-center" viewBox="46 0 186 166" xmlns="http://www.w3.org/2000/svg">
+    <a class="flex items-center gap-4 hover:opacity-80 transition-opacity" href="/index-en.html">
+<svg role="img" aria-label="PeakMind Tech Logo" class="h-10 w-auto self-center" viewBox="46 0 186 166" xmlns="http://www.w3.org/2000/svg">
   <defs>
     <linearGradient id="navyGrad" x1="100%" y1="0%" x2="20%" y2="100%">
       <stop offset="0%"   stop-color="#1a2535"/>
@@ -398,7 +398,7 @@
       <div class="glass-card p-8 md:p-10 rounded-2xl reveal" style="transition-delay:0.1s">
         <h3 class="text-2xl font-bold text-primary font-headline mb-2">Build the Future Together</h3>
         <p class="text-on-surface-variant text-sm mb-8">Briefly describe your challenge and we'll get back to you within 24 hours.</p>
-        <form id="contact-form" class="space-y-7" novalidate>
+        <form id="contact-form" class="space-y-7">
           <input type="hidden" name="_subject" value="PeakMind New Inquiry — Website Contact Form"/>
           <input type="hidden" name="_template" value="table"/>
           <div class="grid md:grid-cols-2 gap-6">
@@ -525,21 +525,6 @@ window.addEventListener('scroll', () => {
     parallaxTicking = true;
   }
 }, { passive: true });
-</script>
-<script>
-(function() {
-  var cards = Array.from(document.querySelectorAll('.stat-card'));
-  var delays = [0, 120, 240, 360];
-  var statObs = new IntersectionObserver(function(entries) {
-    entries.forEach(function(entry) {
-      if (!entry.isIntersecting) return;
-      var idx = cards.indexOf(entry.target);
-      entry.target.classList.add('visible');
-      statObs.unobserve(entry.target);
-    });
-  }, { threshold: 0.3 });
-  cards.forEach(function(el) { statObs.observe(el); });
-})();
 </script>
 <script>
 (function () {
