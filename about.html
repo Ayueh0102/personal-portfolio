@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>About | PeakMind Tech – The Minds Behind the Mission</title>
+<title>關於 | PeakMind 丘山科技 – 使命背後的推手</title>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%23020817'/><text x='16' y='22' font-size='18' text-anchor='middle' fill='%23e9c176' font-family='sans-serif' font-weight='bold'>P</text></svg>"/>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200;300;400;500;600;700;800&display=swap" rel="stylesheet"/>
 <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
@@ -95,23 +95,55 @@
 <!-- Nav -->
 <div id="nav-wrapper" class="fixed top-0 left-0 right-0 z-50 mt-4 md:mt-6 px-4 md:px-8">
   <nav class="w-full flex justify-between items-center px-4 md:px-8 py-3 glass-nav rounded-full shadow-[0px_20px_40px_rgba(0,0,0,0.08)] font-manrope font-medium tracking-tight text-sm">
-    <a href="/" class="flex items-center gap-2 group cursor-pointer">
-      <div class="w-8 h-8 rounded-lg overflow-hidden flex items-center justify-center bg-primary">
-        <img alt="PeakMind Logo" class="w-6 h-6 object-contain filter invert" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD2eXm3cnwqSSIamNz0Xov7HzIhuDRqBPJqdn_qVC4B6YXlzqbzhv7STz-udEYGuQKTW8XGTFENv-XwYjS5dUTwVc_xf4SMIZabL5eedFBTjQbtMGeORVBn-Auyn-eEcqvLwIun_gH6Oju7G6T0yB_VV_1HmIMBy1pVfIS8ZZ45Xj9h9zRrHVc97x9R2_E-jwckBL7IzLDQcDTuwARobnsJjFbSJRduwBRMJr9v9sILfrbp6_Nyl1ijaanQIlpAermtE7vRXf_c0zPI"/>
-      </div>
-      <span class="text-xl font-bold tracking-tighter text-primary">PeakMind Tech</span>
-    </a>
+    <a class="flex items-center gap-4 hover:opacity-80 transition-opacity" href="/">
+<svg alt="丘山科技 Logo" class="h-10 w-auto drop-shadow-lg" viewBox="46 0 186 166" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <!-- 極致真實質感的 45度金屬反射漸層 -->
+    <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffe6a0"/>
+      <stop offset="30%" stop-color="#d39239"/>
+      <stop offset="35%" stop-color="#ffffff"/>
+      <stop offset="42%" stop-color="#ab6b1d"/>
+      <stop offset="70%" stop-color="#eebb6a"/>
+      <stop offset="100%" stop-color="#5a330a"/>
+    </linearGradient>
+    <!-- 原生 SVG 3D 金屬立體浮雕濾鏡 (Bevel and Emboss) -->
+    <filter id="metalBevel" filterUnits="objectBoundingBox" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="1.5" result="blurLight"/>
+      <feOffset dx="-1.5" dy="-1.5" result="offsetLight"/>
+      <feComposite in="SourceAlpha" in2="offsetLight" operator="out" result="bevelLightCore"/>
+      <feColorMatrix in="bevelLightCore" type="matrix" values="0 0 0 0 1  0 0 0 0 0.95  0 0 0 0 0.8  0 0 0 0.9 0" result="bevelLight"/>
+      <feGaussianBlur in="SourceAlpha" stdDeviation="1.5" result="blurDark"/>
+      <feOffset dx="2" dy="2" result="offsetDark"/>
+      <feComposite in="SourceAlpha" in2="offsetDark" operator="out" result="bevelDarkCore"/>
+      <feColorMatrix in="bevelDarkCore" type="matrix" values="0 0 0 0 0.2  0 0 0 0 0.1  0 0 0 0 0  0 0 0 0.85 0" result="bevelDark"/>
+      <feMerge>
+        <feMergeNode in="SourceGraphic"/>
+        <feMergeNode in="bevelLight"/>
+        <feMergeNode in="bevelDark"/>
+      </feMerge>
+    </filter>
+  </defs>
+  <g fill="url(#goldGrad)" filter="url(#metalBevel)">
+    <path d="M133.21,27.7l25.67,43.24-51.93,83.52s-4.44,10.56-21.82,10.56-38.8-.1-38.8-.1L133.21,27.7Z"/>
+    <path d="M115.15,163.44s48.96-78.88,50.35-82.82l48.67,82.23s9.3-.4,13.23-7.7c3.93-7.3,1.18-13.13,0-15.01-1.19-1.88-69.6-115.5-69.6-115.5,0,0-.91-1.51.44-2.22,1.36-.72,1.98.37,2.39,1.06.42.69,68.95,116.49,68.95,116.49,0,0,6.61,14.22-5.92,22.11-12.54,7.9-25.96-1.78-25.96-1.78,0,0-14.31-7.21-22.51-14.61-8.19-7.4-14.31-13.33-23-12.24-8.69,1.09-25.96,20.04-37.04,29.98Z"/>
+    <path d="M205.98,68.8c4.31,0,7.8,3.49,7.8,7.8s-3.49,7.8-7.8,7.8-7.8-3.49-7.8-7.8,3.49-7.8,7.8-7.8Z"/>
+    <path d="M148.43,0c3.6,0,6.52,2.92,6.52,6.52s-2.92,6.52-6.52,6.52-6.52-2.92-6.52-6.52,2.92-6.52,6.52-6.52Z"/>
+  </g>
+</svg>
+<span class="font-headline font-bold text-2xl tracking-wide text-primary drop-shadow-sm" style="letter-spacing: 0.1em;">PeakMind</span>
+</a>
     <div class="hidden md:flex items-center gap-8">
-      <a class="text-slate-500 hover:text-primary transition-colors hover:scale-105 transition-transform duration-300 ease-out-quint" href="/">Home</a>
-      <a class="text-slate-500 hover:text-primary transition-colors hover:scale-105 transition-transform duration-300 ease-out-quint" href="/services.html">Services</a>
-      <a class="text-slate-500 hover:text-primary transition-colors hover:scale-105 transition-transform duration-300 ease-out-quint" href="/portfolio.html">Portfolio</a>
-      <a class="text-primary font-bold border-b-2 border-primary pb-1 hover:scale-105 transition-transform duration-300 ease-out-quint" href="/about.html">About</a>
+      <a class="text-slate-500 hover:text-primary transition-colors hover:scale-105 transition-transform duration-300 ease-out-quint" href="/">首頁</a>
+      <a class="text-slate-500 hover:text-primary transition-colors hover:scale-105 transition-transform duration-300 ease-out-quint" href="/services.html">服務</a>
+      <a class="text-slate-500 hover:text-primary transition-colors hover:scale-105 transition-transform duration-300 ease-out-quint" href="/portfolio.html">案例</a>
+      <a class="text-primary font-bold border-b-2 border-primary pb-1 hover:scale-105 transition-transform duration-300 ease-out-quint" href="/about.html">關於</a>
     </div>
     <div class="flex items-center gap-4">
       <button class="p-2 text-slate-500 hover:text-primary transition-colors cursor-pointer" aria-label="Search">
         <span class="material-symbols-outlined">search</span>
       </button>
-      <a href="/about.html#contact" class="hidden md:inline-block bg-primary text-white px-6 py-2 rounded-full font-bold hover:scale-105 active:scale-95 transition-all duration-300 ease-out-quint shadow-lg cursor-pointer">Connect</a>
+      <a href="/about.html#contact" class="hidden md:inline-block bg-primary text-white px-6 py-2 rounded-full font-bold hover:scale-105 active:scale-95 transition-all duration-300 ease-out-quint shadow-lg cursor-pointer">聯繫我們</a>
       <button id="menu-toggle" class="md:hidden p-2 text-primary cursor-pointer" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu" onclick="toggleMobileMenu()">
         <span id="menu-icon" class="material-symbols-outlined text-2xl">menu</span>
       </button>
@@ -121,12 +153,12 @@
 
 <!-- Mobile Menu -->
 <div id="mobile-menu" class="fixed top-[4.5rem] left-4 right-4 z-40 gap-1 py-3 glass-nav rounded-2xl shadow-[0px_20px_40px_rgba(0,0,0,0.12)] font-manrope font-medium tracking-tight text-sm md:hidden" aria-hidden="true">
-  <a class="block text-center text-slate-500 py-3 hover:bg-surface-container-low rounded-xl mx-2" href="/">Home</a>
-  <a class="block text-center text-slate-500 py-3 hover:bg-surface-container-low rounded-xl mx-2" href="/services.html">Services</a>
-  <a class="block text-center text-slate-500 py-3 hover:bg-surface-container-low rounded-xl mx-2" href="/portfolio.html">Portfolio</a>
-  <a class="block text-center text-primary font-bold py-3 hover:bg-surface-container-low rounded-xl mx-2" href="/about.html">About</a>
+  <a class="block text-center text-slate-500 py-3 hover:bg-surface-container-low rounded-xl mx-2" href="/">首頁</a>
+  <a class="block text-center text-slate-500 py-3 hover:bg-surface-container-low rounded-xl mx-2" href="/services.html">服務</a>
+  <a class="block text-center text-slate-500 py-3 hover:bg-surface-container-low rounded-xl mx-2" href="/portfolio.html">案例</a>
+  <a class="block text-center text-primary font-bold py-3 hover:bg-surface-container-low rounded-xl mx-2" href="/about.html">關於</a>
   <div class="px-4 pt-1 pb-2">
-    <a class="block text-center bg-primary text-white py-3 rounded-full font-bold" href="/about.html#contact">Connect</a>
+    <a class="block text-center bg-primary text-white py-3 rounded-full font-bold" href="/about.html#contact">聯繫我們</a>
   </div>
 </div>
 
@@ -177,13 +209,13 @@
     <div class="absolute bottom-0 left-[-5%] w-[50%] h-[70%] rounded-full bg-tertiary-fixed/6 blur-[150px]"></div>
   </div>
   <div class="relative z-10 max-w-4xl w-full text-center flex flex-col items-center">
-    <span class="inline-block px-4 py-1.5 mb-8 rounded-full bg-tertiary-fixed/15 border border-tertiary-fixed/50 backdrop-blur-sm text-tertiary-fixed text-xs font-black tracking-[0.3em] uppercase">Our Story</span>
+    <span class="inline-block px-4 py-1.5 mb-8 rounded-full bg-tertiary-fixed/15 border border-tertiary-fixed/50 backdrop-blur-sm text-tertiary-fixed text-xs font-black tracking-[0.3em] uppercase">品牌故事</span>
     <h1 class="text-4xl sm:text-6xl md:text-7xl font-headline font-extrabold tracking-tighter mb-6 leading-[0.95] text-balance">
-      The Minds Behind<br/>
-      <span class="bg-clip-text text-transparent bg-gradient-to-r from-white via-tertiary-fixed to-tertiary-fixed-dim drop-shadow-[0_0_15px_rgba(233,193,118,0.3)]">the Mission</span>
+      看見使命背後的<br/>
+      <span class="bg-clip-text text-transparent bg-gradient-to-r from-white via-tertiary-fixed to-tertiary-fixed-dim drop-shadow-[0_0_15px_rgba(233,193,118,0.3)]">不凡推手</span>
     </h1>
     <p class="text-lg md:text-xl text-white/70 font-light max-w-2xl leading-relaxed text-balance">
-      We are a team of architects, strategists, and engineers who believe that transformative intelligence should be within reach of every business.
+      我們是一群由架構師、策略專家與工程師組成的專業團隊，我們始終相信：顛覆性的智慧科技，理應是每家企業觸手可及的利器。
     </p>
   </div>
 </section>
@@ -202,11 +234,11 @@
     <div class="text-center mb-16 reveal">
       <div class="inline-flex items-center gap-3 text-on-surface-variant font-bold tracking-widest uppercase text-xs mb-6">
         <span class="w-10 h-[1px] bg-primary"></span>
-        What We Stand For
+        我們的核心信仰
         <span class="w-10 h-[1px] bg-primary"></span>
       </div>
       <h2 class="text-4xl sm:text-5xl md:text-6xl font-headline font-extrabold tracking-tighter text-primary leading-tight">
-        Principles That<br/>Shape Everything
+        形塑一切的<br/>根本法則
       </h2>
     </div>
     <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
@@ -214,29 +246,29 @@
         <div class="w-12 h-12 rounded-2xl bg-primary/10 flex items-center justify-center mb-6">
           <span class="material-symbols-outlined text-primary text-2xl">psychology</span>
         </div>
-        <h3 class="text-xl font-bold text-primary mb-3 font-headline">Celestial Vision</h3>
-        <p class="text-on-surface-variant text-sm leading-relaxed">We think at scale — mapping the cosmos of possibility before committing to a single star. Every engagement begins with panoramic clarity.</p>
+        <h3 class="text-xl font-bold text-primary mb-3 font-headline">極致的天際視野</h3>
+        <p class="text-on-surface-variant text-sm leading-relaxed">我們具備規模化思考能力 — 在鎖定單一目標前，必先探索浩瀚的可能性。每一次的合作，都從全景式的清晰洞察開始。</p>
       </div>
       <div class="glass-card p-8 rounded-2xl card-3d reveal" style="transition-delay:0.12s">
         <div class="w-12 h-12 rounded-2xl bg-tertiary-fixed/20 flex items-center justify-center mb-6">
           <span class="material-symbols-outlined text-tertiary-fixed-dim text-2xl">hub</span>
         </div>
-        <h3 class="text-xl font-bold text-primary mb-3 font-headline">Grounded Expertise</h3>
-        <p class="text-on-surface-variant text-sm leading-relaxed">Abstract intelligence is only valuable when it meets the ground. We root every AI solution in the tangible realities of your operations.</p>
+        <h3 class="text-xl font-bold text-primary mb-3 font-headline">厚實的落地專業</h3>
+        <p class="text-on-surface-variant text-sm leading-relaxed">抽象的智慧唯有真正落地才有價值。我們能確保每一套 AI 解決方案，均深植於貴公司日常營運的現實。</p>
       </div>
       <div class="glass-card p-8 rounded-2xl card-3d reveal" style="transition-delay:0.19s">
         <div class="w-12 h-12 rounded-2xl bg-blue-400/10 flex items-center justify-center mb-6">
           <span class="material-symbols-outlined text-blue-400 text-2xl">diversity_3</span>
         </div>
-        <h3 class="text-xl font-bold text-primary mb-3 font-headline">Human-Centred AI</h3>
-        <p class="text-on-surface-variant text-sm leading-relaxed">Technology should elevate people, not replace them. We design systems that amplify human judgment and free people for higher-order thinking.</p>
+        <h3 class="text-xl font-bold text-primary mb-3 font-headline">以人為本的 AI</h3>
+        <p class="text-on-surface-variant text-sm leading-relaxed">科技的存在是為了提升人類的價值，而非將其取代。我們設計的系統旨在強化人類決策，並將您的思維釋放出來專注於高階決策。</p>
       </div>
     </div>
     <!-- Philosophy quote -->
     <div class="mt-16 reveal">
       <div class="glass-card p-10 md:p-14 rounded-3xl text-center max-w-3xl mx-auto">
-        <p class="text-2xl md:text-3xl font-headline font-bold text-primary leading-snug italic">"True wisdom lies in the ability to find the stillness within the motion of progress."</p>
-        <p class="mt-6 text-xs font-bold uppercase tracking-widest text-on-surface-variant">— Founder's Creed · PeakMind Tech (丘山科技)</p>
+        <p class="text-2xl md:text-3xl font-headline font-bold text-primary leading-snug italic">「真正的智慧，在於能夠在進步的洪流中尋得那一份寧靜與本心」</p>
+        <p class="mt-6 text-xs font-bold uppercase tracking-widest text-on-surface-variant">— 創辦人理念 · PeakMind 丘山科技</p>
       </div>
     </div>
   </div>
@@ -256,41 +288,41 @@
     <div class="text-center mb-16 reveal">
       <div class="inline-flex items-center gap-3 text-tertiary-fixed/70 font-bold tracking-widest uppercase text-xs mb-6">
         <span class="w-10 h-[1px] bg-tertiary-fixed/40"></span>
-        The Team
+        專業團隊
         <span class="w-10 h-[1px] bg-tertiary-fixed/40"></span>
       </div>
       <h2 class="text-4xl sm:text-5xl md:text-6xl font-headline font-extrabold tracking-tighter text-white leading-tight">
-        Built by People Who<br/>
-        <span class="bg-clip-text text-transparent bg-gradient-to-r from-tertiary-fixed to-tertiary-fixed-dim">Think in Peaks</span>
+        由一群具備頂峰思維的人<br/>
+        <span class="bg-clip-text text-transparent bg-gradient-to-r from-tertiary-fixed to-tertiary-fixed-dim">為您量身打造</span>
       </h2>
     </div>
     <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
       <!-- Member 1 -->
       <div class="glass-card-dark p-6 rounded-2xl card-3d reveal group" style="transition-delay:0.05s">
         <div class="aspect-square rounded-xl overflow-hidden mb-6 bg-primary-container">
-          <img alt="Dr. Liang Chen – Chief AI Strategy" class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-500 scale-105 group-hover:scale-100" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAV4Fam_kagaQZv257aX8imhWLM084hdcZP1Soe7_XZsTXnluk4P-Y3YBr3jUiKeVFRy5vm83StzjOCfspWj9h76jIMT1LzLswyggSt3rhDh9MpsIalEo18o4DQUy0VpLFRw6kwEBXJ8-etA3XpIWHjVVZ4VrU8bVv8z8VM2jtPWapbz_sTpn0Z7ottNtOvZ4EC-uvjFvb_cLiHjFnUKehOyKRz8zxaIaYM_nyQ-R4mM1nOhdjtv68_pyVtun8RGP1AFtNWtOy7VONK"/>
+          <img alt="Dr. Liang Chen – AI 策略長" class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-500 scale-105 group-hover:scale-100" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAV4Fam_kagaQZv257aX8imhWLM084hdcZP1Soe7_XZsTXnluk4P-Y3YBr3jUiKeVFRy5vm83StzjOCfspWj9h76jIMT1LzLswyggSt3rhDh9MpsIalEo18o4DQUy0VpLFRw6kwEBXJ8-etA3XpIWHjVVZ4VrU8bVv8z8VM2jtPWapbz_sTpn0Z7ottNtOvZ4EC-uvjFvb_cLiHjFnUKehOyKRz8zxaIaYM_nyQ-R4mM1nOhdjtv68_pyVtun8RGP1AFtNWtOy7VONK"/>
         </div>
         <h4 class="text-lg font-bold text-white font-headline">Dr. Liang Chen</h4>
-        <p class="text-tertiary-fixed text-xs font-bold uppercase tracking-widest mt-1 mb-3">Chief AI Strategy</p>
-        <p class="text-white/60 text-sm leading-relaxed">Bridging the gap between cutting-edge theory and regional business application — one precision deployment at a time.</p>
+        <p class="text-tertiary-fixed text-xs font-bold uppercase tracking-widest mt-1 mb-3">AI 策略長</p>
+        <p class="text-white/60 text-sm leading-relaxed">完美彌合尖端理論與在地商業應用之間的落差 — 以每一次精準的部署為證。</p>
       </div>
       <!-- Member 2 -->
       <div class="glass-card-dark p-6 rounded-2xl card-3d reveal group" style="transition-delay:0.13s">
         <div class="aspect-square rounded-xl overflow-hidden mb-6 bg-primary-container">
-          <img alt="Sarah Zhang – Lead Systems Designer" class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-500 scale-105 group-hover:scale-100" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBvPzKxgzQwFcV5mJCumfUSg7qzaPw2orcaSkfoaaUBy9pjwE8sVqvXN4KZ2y_rOB5rQCrBU8lP7boAXCVYp5MqaBSGVMi03vtdeFQhymLp5LUza3K1VqUemSZIGH6KF8PRuzqitygjqCSQrlw5Y0uRCSsGe8HHESSpBxeLgWM00kgTAILBpTN_PSql0aw_bOjBqt4SJlJrzS0S2MNdMCa-QolunWNzdi2sIy9rG199YQaHTiY9ls_ok4Ez-HS3F_lv1Pk15dg4uELt"/>
+          <img alt="Sarah Zhang – 系統架構設計主管" class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-500 scale-105 group-hover:scale-100" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBvPzKxgzQwFcV5mJCumfUSg7qzaPw2orcaSkfoaaUBy9pjwE8sVqvXN4KZ2y_rOB5rQCrBU8lP7boAXCVYp5MqaBSGVMi03vtdeFQhymLp5LUza3K1VqUemSZIGH6KF8PRuzqitygjqCSQrlw5Y0uRCSsGe8HHESSpBxeLgWM00kgTAILBpTN_PSql0aw_bOjBqt4SJlJrzS0S2MNdMCa-QolunWNzdi2sIy9rG199YQaHTiY9ls_ok4Ez-HS3F_lv1Pk15dg4uELt"/>
         </div>
         <h4 class="text-lg font-bold text-white font-headline">Sarah Zhang</h4>
-        <p class="text-tertiary-fixed text-xs font-bold uppercase tracking-widest mt-1 mb-3">Lead Systems Designer</p>
-        <p class="text-white/60 text-sm leading-relaxed">Defining the "Celestial Grounding" aesthetic across every touchpoint — where visual clarity meets technical depth.</p>
+        <p class="text-tertiary-fixed text-xs font-bold uppercase tracking-widest mt-1 mb-3">系統架構設計主管</p>
+        <p class="text-white/60 text-sm leading-relaxed">在每一個接觸點定義何謂「天際視野，落地實踐」— 當視覺上的清晰度與技術的深度完美交融。</p>
       </div>
       <!-- Member 3 -->
       <div class="glass-card-dark p-6 rounded-2xl card-3d reveal group" style="transition-delay:0.21s">
         <div class="aspect-square rounded-xl overflow-hidden mb-6 bg-primary-container">
-          <img alt="Marcus Wong – Engineering Operations" class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-500 scale-105 group-hover:scale-100" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCRnZaOF9IBgdd0VPqYYEP4RFZSCGHNs1jzOugIkYygbjtBDQwYiekzVQOw68cncix8BoamTgaGeqidTo_vpBG26bMl4H0y9CMVUsyYTjKuQl52yj3JrCl-Cu0LFqyAPbh79NlfhWTLaYcgGNOgek8Y8qKfOQsFkFsw72-ulIDT4gLSXw8lIF5RuCY6Z2ssfjPHxJTM5T_Ff1hDo1uQVnnIiejFY0ff5r-jFGY7Vwa4zSQTdJ6JJv5f2VS6uns7KNqWAheILLkbaWSZ"/>
+          <img alt="Marcus Wong – 營運工程主管" class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-500 scale-105 group-hover:scale-100" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCRnZaOF9IBgdd0VPqYYEP4RFZSCGHNs1jzOugIkYygbjtBDQwYiekzVQOw68cncix8BoamTgaGeqidTo_vpBG26bMl4H0y9CMVUsyYTjKuQl52yj3JrCl-Cu0LFqyAPbh79NlfhWTLaYcgGNOgek8Y8qKfOQsFkFsw72-ulIDT4gLSXw8lIF5RuCY6Z2ssfjPHxJTM5T_Ff1hDo1uQVnnIiejFY0ff5r-jFGY7Vwa4zSQTdJ6JJv5f2VS6uns7KNqWAheILLkbaWSZ"/>
         </div>
         <h4 class="text-lg font-bold text-white font-headline">Marcus Wong</h4>
-        <p class="text-tertiary-fixed text-xs font-bold uppercase tracking-widest mt-1 mb-3">Engineering Operations</p>
-        <p class="text-white/60 text-sm leading-relaxed">Scaling complex infrastructures with surgical precision — turning ambitious blueprints into resilient, running systems.</p>
+        <p class="text-tertiary-fixed text-xs font-bold uppercase tracking-widest mt-1 mb-3">營運工程主管</p>
+        <p class="text-white/60 text-sm leading-relaxed">以外科手術般的精準度擴展複雜的基礎架構 — 將雄心勃勃的藍圖轉化為高韌性的穩定運作系統。</p>
       </div>
     </div>
   </div>
@@ -310,70 +342,70 @@
     <div class="text-center mb-16 reveal">
       <div class="inline-flex items-center gap-3 text-on-surface-variant font-bold tracking-widest uppercase text-xs mb-6">
         <span class="w-10 h-[1px] bg-primary"></span>
-        Get in Touch
+        與我們聯繫
         <span class="w-10 h-[1px] bg-primary"></span>
       </div>
-      <h2 class="text-4xl sm:text-5xl md:text-6xl font-headline font-extrabold tracking-tighter text-primary leading-tight">Reach the Peak</h2>
-      <p class="mt-4 text-on-surface-variant text-lg font-light max-w-xl mx-auto">Share your vision, and we'll show you how to ground it in reality.</p>
+      <h2 class="text-4xl sm:text-5xl md:text-6xl font-headline font-extrabold tracking-tighter text-primary leading-tight">邁向巔峰</h2>
+      <p class="mt-4 text-on-surface-variant text-lg font-light max-w-xl mx-auto">與我們分享您的願景，我們將為您展示如何將其化為現實。</p>
     </div>
     <div class="grid md:grid-cols-2 gap-10 items-start">
       <!-- Contact info -->
       <div class="reveal space-y-6">
         <div class="p-8 rounded-2xl bg-primary text-white border border-white/20">
-          <h3 class="text-xl font-bold font-headline mb-6 text-tertiary-fixed">Contact Details</h3>
+          <h3 class="text-xl font-bold font-headline mb-6 text-tertiary-fixed">聯絡資訊</h3>
           <div class="space-y-5">
             <div class="flex gap-4 items-start">
               <span class="material-symbols-outlined text-tertiary-fixed mt-0.5">location_on</span>
               <div>
-                <p class="font-bold text-white text-sm">Office Location</p>
-                <p class="text-white/60 text-sm mt-1">Tech Hub Plaza, Level 42<br/>Jing'an District, Shanghai</p>
+                <p class="font-bold text-white text-sm">辦公地址</p>
+                <p class="text-white/60 text-sm mt-1">上海市 靜安區<br/>Tech Hub 科技廣場 42樓</p>
               </div>
             </div>
             <div class="flex gap-4 items-start">
               <span class="material-symbols-outlined text-tertiary-fixed mt-0.5">mail</span>
               <div>
-                <p class="font-bold text-white text-sm">Email Us</p>
+                <p class="font-bold text-white text-sm">發送郵件</p>
                 <p class="text-white/60 text-sm mt-1">hello@peakmind.tech</p>
               </div>
             </div>
             <div class="flex gap-4 items-start">
               <span class="material-symbols-outlined text-tertiary-fixed mt-0.5">call</span>
               <div>
-                <p class="font-bold text-white text-sm">Consultation Line</p>
+                <p class="font-bold text-white text-sm">諮詢專線</p>
                 <p class="text-white/60 text-sm mt-1">+86 (21) 555-0198</p>
               </div>
             </div>
           </div>
         </div>
         <div class="rounded-2xl overflow-hidden depth-shadow h-56">
-          <img alt="Map of Shanghai" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD7Ij7ITzerFHnkHW-b8UoZmk_GIjKRziiFxgYX-u8Jt9ZnYqhBv8YS1sli_gAsrdoJue6JkXzhAuMVv1PdCzxSQSpTW_dLOIv3CK2tbrVHscnf55x4834R7Vq83Kwtz3n-ccfi483HQEy66PdKJm5tSQoUTtbExIH0MXELvTLxo-epy6LXrXC3p-bsXZvDLnm8QI9NflbOqBLTdY-HHbD3wNg6aXMiyAzRShBmdKuhrLovEa07fATYmfJy70j3TTZtyiTS3nCMoRoW"/>
+          <img alt="PeakMind Headquarters" class="w-full h-full object-cover" src="/assets/images/about_hq_abstract.png"/>
         </div>
       </div>
       <!-- Contact form -->
       <div class="glass-card p-8 md:p-10 rounded-2xl reveal" style="transition-delay:0.1s">
-        <h3 class="text-2xl font-bold text-primary font-headline mb-2">Build Your Future</h3>
-        <p class="text-on-surface-variant text-sm mb-8">Describe your challenge and we'll respond within 24 hours.</p>
+        <h3 class="text-2xl font-bold text-primary font-headline mb-2">共築未來</h3>
+        <p class="text-on-surface-variant text-sm mb-8">簡單描述您的挑戰，我們將在 24 小時內回覆。</p>
         <form class="space-y-7">
           <div class="grid md:grid-cols-2 gap-6">
             <div>
-              <label for="contact-name" class="text-xs font-bold uppercase tracking-wider text-on-surface-variant mb-2 block">Name</label>
-              <input id="contact-name" class="input-line w-full py-2 text-sm placeholder:text-outline" placeholder="John Doe" type="text"/>
+              <label for="contact-name" class="text-xs font-bold uppercase tracking-wider text-on-surface-variant mb-2 block">姓名</label>
+              <input id="contact-name" class="input-line w-full py-2 text-sm placeholder:text-outline" placeholder="王大明" type="text"/>
             </div>
             <div>
-              <label for="contact-company" class="text-xs font-bold uppercase tracking-wider text-on-surface-variant mb-2 block">Company</label>
-              <input id="contact-company" class="input-line w-full py-2 text-sm placeholder:text-outline" placeholder="Global SME Ltd." type="text"/>
+              <label for="contact-company" class="text-xs font-bold uppercase tracking-wider text-on-surface-variant mb-2 block">公司名稱</label>
+              <input id="contact-company" class="input-line w-full py-2 text-sm placeholder:text-outline" placeholder="全球中小型企業有限公司" type="text"/>
             </div>
           </div>
           <div>
-            <label for="contact-email" class="text-xs font-bold uppercase tracking-wider text-on-surface-variant mb-2 block">Email</label>
-            <input id="contact-email" class="input-line w-full py-2 text-sm placeholder:text-outline" placeholder="john@company.com" type="email"/>
+            <label for="contact-email" class="text-xs font-bold uppercase tracking-wider text-on-surface-variant mb-2 block">電子郵件</label>
+            <input id="contact-email" class="input-line w-full py-2 text-sm placeholder:text-outline" placeholder="wang@company.com" type="email"/>
           </div>
           <div>
-            <label for="contact-message" class="text-xs font-bold uppercase tracking-wider text-on-surface-variant mb-2 block">What can we build for you?</label>
-            <textarea id="contact-message" class="input-line w-full py-2 text-sm placeholder:text-outline resize-none" placeholder="Describe your challenge..." rows="4"></textarea>
+            <label for="contact-message" class="text-xs font-bold uppercase tracking-wider text-on-surface-variant mb-2 block">我們能為您提供什麼幫助？</label>
+            <textarea id="contact-message" class="input-line w-full py-2 text-sm placeholder:text-outline resize-none" placeholder="描述您的挑戰..." rows="4"></textarea>
           </div>
           <button class="cta-btn w-full bg-primary text-white py-4 rounded-2xl font-headline font-bold text-base hover:bg-primary-deep active:scale-[0.98] transition-all flex items-center justify-center gap-2 cursor-pointer" type="submit">
-            <span>Get AI Insights</span>
+            <span>取得 AI 專屬洞察</span>
             <span class="material-symbols-outlined text-tertiary-fixed">bolt</span>
           </button>
         </form>
@@ -396,20 +428,20 @@
 <footer class="bg-[#faf8f5] w-full px-6 md:px-16 pb-4 md:pb-5 font-manrope text-xs tracking-widest uppercase text-slate-400 relative z-[2]" style="margin-top:-60px;padding-top:calc(60px + 1rem)">
   <div class="flex flex-col items-center gap-3 md:hidden pr-16 pb-4">
     <div class="flex gap-6">
-      <a class="text-slate-400 hover:text-primary transition-colors" href="/about.html">About</a>
-      <a class="text-slate-400 hover:text-primary transition-colors" href="/services.html">Services</a>
-      <a class="text-slate-400 hover:text-primary transition-colors" href="/portfolio.html">Portfolio</a>
-      <a class="text-slate-400 hover:text-primary transition-colors" href="/about.html#contact">Contact</a>
+      <a class="text-slate-400 hover:text-primary transition-colors" href="/about.html">關於</a>
+      <a class="text-slate-400 hover:text-primary transition-colors" href="/services.html">服務</a>
+      <a class="text-slate-400 hover:text-primary transition-colors" href="/portfolio.html">案例</a>
+      <a class="text-slate-400 hover:text-primary transition-colors" href="/about.html#contact">聯繫我們</a>
     </div>
-    <div class="text-slate-400 opacity-60">&copy; 2026 PeakMind Tech. Fluid Wisdom in Motion.</div>
+    <div class="text-slate-400 opacity-60">&copy; 2026 PeakMind. 流動的智慧</div>
   </div>
   <div class="hidden md:flex justify-between items-center gap-4 pr-24">
-    <div class="whitespace-nowrap">&copy; 2026 PeakMind Tech. Fluid Wisdom in Motion.</div>
+    <div class="whitespace-nowrap">&copy; 2026 PeakMind. 流動的智慧</div>
     <div class="flex gap-8">
-      <a class="text-slate-400 hover:text-primary transition-colors" href="/about.html">About</a>
-      <a class="text-slate-400 hover:text-primary transition-colors" href="/services.html">Services</a>
-      <a class="text-slate-400 hover:text-primary transition-colors" href="/portfolio.html">Portfolio</a>
-      <a class="text-slate-400 hover:text-primary transition-colors" href="/about.html#contact">Contact</a>
+      <a class="text-slate-400 hover:text-primary transition-colors" href="/about.html">關於</a>
+      <a class="text-slate-400 hover:text-primary transition-colors" href="/services.html">服務</a>
+      <a class="text-slate-400 hover:text-primary transition-colors" href="/portfolio.html">案例</a>
+      <a class="text-slate-400 hover:text-primary transition-colors" href="/about.html#contact">聯繫我們</a>
     </div>
   </div>
 </footer>
@@ -417,8 +449,8 @@
 <!-- FAB -->
 <div class="fixed bottom-6 right-6 z-50 group">
   <div class="absolute bottom-16 right-0 bg-white rounded-2xl p-4 shadow-2xl border border-slate-100 w-64 opacity-0 group-hover:opacity-100 transition-all duration-300 pointer-events-none">
-    <p class="text-sm text-primary font-bold mb-1">PeakMind AI</p>
-    <p class="text-xs text-on-surface-variant">Questions about AI integration? Let our consultants help you get started.</p>
+    <p class="text-sm text-primary font-bold mb-1">PeakMind 智能助理</p>
+    <p class="text-xs text-on-surface-variant">對 AI 系統導入有任何疑問嗎？讓我們的專業顧問團隊為您解答。</p>
   </div>
   <a href="/about.html#contact" class="w-14 h-14 bg-gradient-to-br from-tertiary-fixed to-tertiary-fixed-dim rounded-full flex items-center justify-center shadow-[0_8px_30px_rgba(233,193,118,0.4)] hover:scale-110 active:scale-95 transition-all duration-300 pulse-ring cursor-pointer">
     <span class="material-symbols-outlined text-primary text-2xl">auto_awesome</span>
