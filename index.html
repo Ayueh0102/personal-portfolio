@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html class="light overflow-x-hidden" lang="zh-Hant-TW"><head>
+<script>(function(){var ua=navigator.userAgent;if(/Safari/.test(ua)&&!/Chrome/.test(ua)&&!/Chromium/.test(ua)){document.documentElement.classList.add('is-safari');}})();</script>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
 <title>丘山科技 PeakMind Tech | AI 智慧製造解決方案</title>
@@ -162,15 +163,29 @@ a:focus-visible, button:focus-visible {
   transition: color 0.4s ease;
 }
 /* CTA button shimmer sweep */
-.cta-btn { position: relative; overflow: hidden; }
+.cta-btn {
+  position: relative; overflow: hidden;
+  will-change: transform;
+  -webkit-backface-visibility: hidden; backface-visibility: hidden;
+}
 .cta-btn::after {
-  content: ''; position: absolute; top: 0; left: -100%;
+  content: ''; position: absolute; top: 0; left: 0;
   width: 55%; height: 100%;
   background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
-  transform: skewX(-20deg); pointer-events: none;
+  transform: skewX(-20deg) translateX(-200%); pointer-events: none;
 }
 .cta-btn:hover::after { animation: cta-sweep 0.65s ease forwards; }
-@keyframes cta-sweep { to { left: 160%; } }
+@keyframes cta-sweep { to { transform: skewX(-20deg) translateX(500%); } }
+/* Safari: no shimmer, no scale (scale overflows overflow-hidden section → clips bottom) */
+.is-safari .cta-btn { overflow: visible; }
+.is-safari .cta-btn::after { display: none; }
+.is-safari .cta-btn:hover { transform: translateY(-4px); }
+.is-safari .cta-btn:active { transform: translateY(0px) scale(0.97); }
+/* Safari: reveal uses opacity-only (no translateY) → avoids multi-layer compositing flash */
+.is-safari .reveal { transform: none; }
+.is-safari .reveal.visible { transform: none; }
+/* Safari: pre-create glow layer so it doesn't pop in separately */
+.is-safari .cta-glow { will-change: opacity; }
 /* FAB pulse */
 .pulse-ring { animation: pulse-ring 2s cubic-bezier(0.4, 0, 0.6, 1) infinite; }
 @keyframes pulse-ring { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.5; transform: scale(1.05); } }
@@ -762,7 +777,7 @@ a:focus-visible, button:focus-visible {
 </p>
 
 <div class="relative inline-block group">
-<div class="absolute -inset-8 bg-tertiary-fixed/20 blur-3xl rounded-full group-hover:bg-tertiary-fixed/40 transition-all duration-500"></div>
+<div class="cta-glow absolute -inset-8 bg-tertiary-fixed/20 blur-3xl rounded-full group-hover:bg-tertiary-fixed/40 transition-all duration-500"></div>
 <a href="/about.html#contact" class="cta-btn relative inline-block px-10 py-5 sm:px-14 sm:py-6 bg-tertiary-fixed text-primary text-lg sm:text-xl font-bold rounded-full shadow-[0_20px_60px_rgba(233,193,118,0.3)] hover:scale-110 active:scale-95 transition-all duration-500 ease-out-quint glow-on-hover">
 預約免費諮詢
 </a>
