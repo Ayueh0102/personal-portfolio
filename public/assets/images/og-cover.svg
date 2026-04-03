@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
   <rect width="1200" height="630" fill="#1c3048"/>
-  <g transform="translate(450, 140) scale(1.8)">
+  <defs>
     <linearGradient id="og-navy" x1="100%" y1="0%" x2="20%" y2="100%">
       <stop offset="0%" stop-color="#1a2535"/>
       <stop offset="45%" stop-color="#2a4060"/>
@@ -13,12 +13,14 @@
       <stop offset="80%" stop-color="#e0b030"/>
       <stop offset="100%" stop-color="#c09020"/>
     </linearGradient>
+  </defs>
+  <svg x="410" y="60" width="380" height="290" viewBox="46 0 186 166">
     <path fill="url(#og-navy)" d="M133.21,27.7l25.67,43.24-51.93,83.52s-4.44,10.56-21.82,10.56-38.8-.1-38.8-.1L133.21,27.7Z"/>
     <path fill="url(#og-gold)" d="M115.15,163.44s48.96-78.88,50.35-82.82l48.67,82.23s9.3-.4,13.23-7.7c3.93-7.3,1.18-13.13,0-15.01-1.19-1.88-69.6-115.5-69.6-115.5,0,0-.91-1.51.44-2.22,1.36-.72,1.98.37,2.39,1.06.42.69,68.95,116.49,68.95,116.49,0,0,6.61,14.22-5.92,22.11-12.54,7.9-25.96-1.78-25.96-1.78,0,0-14.31-7.21-22.51-14.61-8.19-7.4-14.31-13.33-23-12.24-8.69,1.09-25.96,20.04-37.04,29.98Z"/>
     <path fill="#c8983a" d="M205.98,68.8c4.31,0,7.8,3.49,7.8,7.8s-3.49,7.8-7.8,7.8-7.8-3.49-7.8-7.8,3.49-7.8,7.8-7.8Z"/>
     <path fill="#1a2535" d="M148.43,0c3.6,0,6.52,2.92,6.52,6.52s-2.92,6.52-6.52,6.52-6.52-2.92-6.52-6.52,2.92-6.52,6.52-6.52Z"/>
-  </g>
-  <text x="600" y="490" text-anchor="middle" font-family="sans-serif" font-weight="800" font-size="48" fill="white">丘山科技有限公司</text>
-  <text x="600" y="540" text-anchor="middle" font-family="sans-serif" font-weight="400" font-size="24" fill="#e9c176">PeakMind Tech Co., Ltd.</text>
-  <text x="600" y="585" text-anchor="middle" font-family="sans-serif" font-weight="300" font-size="18" fill="rgba(255,255,255,0.5)">AI 智慧製造解決方案</text>
+  </svg>
+  <text x="600" y="420" text-anchor="middle" font-family="sans-serif" font-weight="800" font-size="52" fill="white">丘山科技有限公司</text>
+  <text x="600" y="478" text-anchor="middle" font-family="sans-serif" font-weight="400" font-size="26" fill="#e9c176">PeakMind Tech Co., Ltd.</text>
+  <text x="600" y="530" text-anchor="middle" font-family="sans-serif" font-weight="300" font-size="20" fill="rgba(255,255,255,0.5)">AI 智慧製造解決方案</text>
 </svg>
