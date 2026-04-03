@@ -1,9 +1,9 @@
 # Cloudflare Pages redirects
-# Handle trailing slashes
-/services  /services.html  200
-/portfolio  /portfolio.html  200
-/about  /about.html  200
-/en  /index-en.html  200
-/en/services  /services-en.html  200
-/en/portfolio  /portfolio-en.html  200
-/en/about  /about-en.html  200
+# Pretty URLs are handled automatically by Cloudflare Pages
+# (services.html → /services, etc.) — do NOT duplicate here
+
+# English shorthand routes
+/en  /index-en  301
+/en/services  /services-en  301
+/en/portfolio  /portfolio-en  301
+/en/about  /about-en  301
