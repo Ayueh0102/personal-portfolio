@@ -1,16 +1,19 @@
 node_modules/
-.playwright-mcp/
-stitch-html/
 dist/
+.playwright-mcp/
+.wrangler/
 .claude/
-
-# Screenshots / temp images
-*.png
-*.jpeg
-*.jpg
 
 # OS
 .DS_Store
 
 # Documents
 *.docx
+
+# Root-level temp images (prevent clutter)
+/*.png
+/*.jpeg
+/*.jpg
+
+# Python scripts
+/*.py
