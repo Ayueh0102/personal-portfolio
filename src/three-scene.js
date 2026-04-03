@@ -6,24 +6,6 @@
 import * as THREE from 'three';
 
 // ─────────────────────────────────────────────────────────────
-// FBM noise (no deps)
-// ─────────────────────────────────────────────────────────────
-function hash2(x, y) {
-  const n = Math.sin(x * 127.1 + y * 311.7) * 43758.5453;
-  return n - Math.floor(n);
-}
-function smoothNoise(x, y) {
-  const ix = Math.floor(x), iy = Math.floor(y);
-  const fx = x - ix, fy = y - iy;
-  const ux = fx * fx * (3 - 2 * fx), uy = fy * fy * (3 - 2 * fy);
-  return THREE.MathUtils.lerp(
-    THREE.MathUtils.lerp(hash2(ix, iy),   hash2(ix+1, iy),   ux),
-    THREE.MathUtils.lerp(hash2(ix, iy+1), hash2(ix+1, iy+1), ux),
-    uy
-  );
-}
-
-// ─────────────────────────────────────────────────────────────
 // Part 1 — Hero Mountain
 // ─────────────────────────────────────────────────────────────
 function initMountain() {
@@ -128,8 +110,8 @@ function initMountain() {
         float glowLine = smoothstep(lineWeight + 0.05, lineWeight, contour) + 
                          smoothstep(1.0 - lineWeight - 0.05, 1.0 - lineWeight, contour);
         
-        // Grid seamlessly tied to FBM physical map
-        float terrainTrackY = (vUv.y + uvOffset) * 4.0; 
+        // Grid tied to terrain UV space (static)
+        float terrainTrackY = (vUv.y + uvOffset) * 4.0;
         float gridY = fract(terrainTrackY * 4.0);
         float flowGrid = smoothstep(0.04, 0.0, gridY) + smoothstep(0.96, 1.0, gridY);
 
@@ -139,7 +121,7 @@ function initMountain() {
         float heightRatio = smoothstep(2.0, 30.0, vElevation);
         color = mix(color, peakColor, heightRatio * 0.85);
 
-        color *= 1.15; // Global brightness boost
+        color *= 1.60; // Global brightness boost
 
         float edgeX = smoothstep(0.0, 0.1, vUv.x) * smoothstep(1.0, 0.9, vUv.x);
         float fogFactor = smoothstep(30.0, 180.0, vDist);
@@ -163,10 +145,10 @@ function initMountain() {
         vertexShader,
         fragmentShader,
         uniforms: {
-          uvOffset:  { value: i }, // Offset sequentially starts at 0, 1, 2
-          baseColor: { value: new THREE.Color(0x284166) }, 
-          peakColor: { value: new THREE.Color(0xffe6b0) }, 
-          fogColor:  { value: new THREE.Color(0x1a2b45) }  
+          uvOffset:  { value: i },
+          baseColor: { value: new THREE.Color(0x284166) },
+          peakColor: { value: new THREE.Color(0xffe6b0) },
+          fogColor:  { value: new THREE.Color(0x1a2b45) }
         },
         transparent: true,
         side: THREE.FrontSide
@@ -210,18 +192,18 @@ function initMountain() {
   moonGroup.position.set(0, 42, -180);
   
   const moonGeo = new THREE.SphereGeometry(15, 64, 64);
-  const moonMat = new THREE.MeshBasicMaterial({ color: 0xfff3d0 });
+  const moonMat = new THREE.MeshBasicMaterial({ color: 0xfffbe8 });
   moonGroup.add(new THREE.Mesh(moonGeo, moonMat));
-  
+
   const glowGeo = new THREE.SphereGeometry(18, 32, 32);
   const glowMat = new THREE.MeshBasicMaterial({
-    color: 0xe9c176, transparent: true, opacity: 0.25, blending: THREE.AdditiveBlending
+    color: 0xe9c176, transparent: true, opacity: 0.60, blending: THREE.AdditiveBlending
   });
   moonGroup.add(new THREE.Mesh(glowGeo, glowMat));
 
   const auraGeo = new THREE.SphereGeometry(30, 32, 32);
   const auraMat = new THREE.MeshBasicMaterial({
-    color: 0x8bb4d6, transparent: true, opacity: 0.1, blending: THREE.AdditiveBlending
+    color: 0x8bb4d6, transparent: true, opacity: 0.18, blending: THREE.AdditiveBlending
   });
   moonGroup.add(new THREE.Mesh(auraGeo, auraMat));
 
@@ -252,7 +234,7 @@ function initMountain() {
     lastTime = t;
 
     // Physical Flight: Mesh moves forward (+Z). Gives perfect shape stability
-    const SPEED = 16.0; 
+    const SPEED = 16.0;
     for(let i=0; i<numChunks; i++) {
         const chunk = chunks[i];
         chunk.mesh.position.z += SPEED * dt;
@@ -272,8 +254,7 @@ function initMountain() {
     moonGroup.position.y = 42 - scrollY * 0.01 + Math.sin(t * 0.4) * 1.5;
 
     camera.position.x += (mouseX * 5 - camera.position.x) * 0.02;
-    const flightBob = Math.sin(t * 2.0) * 0.4;
-    camera.position.y += ((10 - mouseY * 4 + flightBob) - camera.position.y) * 0.05;
+    camera.position.y += ((10 - mouseY * 4) - camera.position.y) * 0.05;
     camera.lookAt(0, 8, -100);
 
     renderer.render(scene, camera);
