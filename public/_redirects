@@ -1,0 +1,9 @@
+# Cloudflare Pages redirects
+# Handle trailing slashes
+/services  /services.html  200
+/portfolio  /portfolio.html  200
+/about  /about.html  200
+/en  /index-en.html  200
+/en/services  /services-en.html  200
+/en/portfolio  /portfolio-en.html  200
+/en/about  /about-en.html  200
