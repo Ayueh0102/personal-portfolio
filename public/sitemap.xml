@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://www.peakmind.com.tw/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://www.peakmind.com.tw/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.peakmind.com.tw/index-en"/>
+    <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://www.peakmind.com.tw/index-en</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.peakmind.com.tw/index-en"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://www.peakmind.com.tw/"/>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://www.peakmind.com.tw/services</loc>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://www.peakmind.com.tw/services"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.peakmind.com.tw/services-en"/>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.peakmind.com.tw/services-en</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.peakmind.com.tw/services-en"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://www.peakmind.com.tw/services"/>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.peakmind.com.tw/portfolio</loc>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://www.peakmind.com.tw/portfolio"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.peakmind.com.tw/portfolio-en"/>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.peakmind.com.tw/portfolio-en</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.peakmind.com.tw/portfolio-en"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://www.peakmind.com.tw/portfolio"/>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.peakmind.com.tw/about</loc>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://www.peakmind.com.tw/about"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.peakmind.com.tw/about-en"/>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.peakmind.com.tw/about-en</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.peakmind.com.tw/about-en"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://www.peakmind.com.tw/about"/>
+    <priority>0.7</priority>
+  </url>
+</urlset>
