@@ -330,18 +330,7 @@ a:focus-visible, button:focus-visible {
 <!-- Main Content -->
 <main id="main-content" class="relative w-full z-[3]">
 
-<!-- Golden Ratio Vertical Curves (phi lines) -->
-<svg class="fixed inset-0 w-full h-full pointer-events-none z-[5] opacity-[0.04]" preserveAspectRatio="none" viewBox="0 0 1440 900" xmlns="http://www.w3.org/2000/svg">
-<!-- phi line at 38.2% -->
-<path id="phi-path-1" d="M550,0 C545,120 560,200 548,320 S540,480 555,600 S545,780 550,900" fill="none" stroke="#e9c176" stroke-width="1.5"/>
-<path d="M552,0 C558,150 542,280 555,400 S548,550 540,700 S560,820 553,900" fill="none" stroke="#e9c176" stroke-width="0.5" stroke-dasharray="4,8"/>
-<!-- phi line at 61.8% -->
-<path id="phi-path-2" d="M890,0 C895,100 880,240 892,360 S900,500 885,640 S895,800 890,900" fill="none" stroke="#2c3e54" stroke-width="1.5"/>
-<path d="M888,0 C882,130 898,260 885,400 S892,520 900,680 S880,800 888,900" fill="none" stroke="#2c3e54" stroke-width="0.5" stroke-dasharray="4,8"/>
-<!-- Intersection accent dots -->
-<circle cx="550" cy="345" r="3" fill="#e9c176" opacity="0.3"/>
-<circle cx="890" cy="556" r="3" fill="#2c3e54" opacity="0.3"/>
-</svg>
+<!-- phi lines removed — Three.js comet overlay replaces them -->
 
 <!-- 3D comet overlay injected by src/three-scene.js (replaces SVG phi-stars) -->
 
@@ -454,7 +443,7 @@ a:focus-visible, button:focus-visible {
 <!-- ═══════════════════════════════════════════════════ -->
 <!-- Wave Transition: Light → Dark (數據)                -->
 <!-- ═══════════════════════════════════════════════════ -->
-<div aria-hidden="true" class="relative w-full z-[4]" style="margin-top:-12px;margin-bottom:-12px;height:100px">
+<div aria-hidden="true" class="relative w-full z-[4] grain grain-wave" style="margin-top:-12px;margin-bottom:-12px;height:100px">
 <svg class="w-full block" style="height:100px" viewBox="0 0 1440 100" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
 <rect width="1440" height="100" fill="#f5f2ee"/>
 <path d="M0,18 C160,82 340,12 500,72 C660,98 820,8 980,68 C1110,92 1290,22 1440,50 L1440,100 L0,100 Z" fill="#0e1a2a"/>
@@ -499,7 +488,7 @@ a:focus-visible, button:focus-visible {
 <!-- ═══════════════════════════════════════════════════ -->
 <!-- Wave Transition: Dark (數據) → Light (流程)         -->
 <!-- ═══════════════════════════════════════════════════ -->
-<div aria-hidden="true" class="relative w-full z-[4]" style="margin-top:-12px;margin-bottom:-12px;height:90px">
+<div aria-hidden="true" class="relative w-full z-[4] grain-dark grain-wave" style="margin-top:-12px;margin-bottom:-12px;height:90px">
 <svg class="w-full block" style="height:90px" viewBox="0 0 1440 90" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
 <rect width="1440" height="90" fill="#1c3048"/>
 <path d="M0,68 C480,5 960,78 1440,28 L1440,90 L0,90 Z" fill="#f5f2ee"/>
@@ -597,7 +586,7 @@ a:focus-visible, button:focus-visible {
 <!-- ═══════════════════════════════════════════════════ -->
 <!-- Wave Transition: Light (流程) → Dark (AI 能力)      -->
 <!-- ═══════════════════════════════════════════════════ -->
-<div aria-hidden="true" class="relative w-full z-[4]" style="margin-top:-12px;margin-bottom:-12px;height:100px">
+<div aria-hidden="true" class="relative w-full z-[4] grain grain-wave" style="margin-top:-12px;margin-bottom:-12px;height:100px">
 <svg class="w-full block" style="height:100px" viewBox="0 0 1440 100" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
 <rect width="1440" height="100" fill="#f5f2ee"/>
 <path d="M0,30 C240,90 480,10 720,70 C960,100 1200,20 1440,55 L1440,100 L0,100 Z" fill="#0e1a2a"/>
@@ -691,7 +680,7 @@ a:focus-visible, button:focus-visible {
 <!-- ═══════════════════════════════════════════════════ -->
 <!-- Wave Transition: Dark (AI 能力) → Light (服務)      -->
 <!-- ═══════════════════════════════════════════════════ -->
-<div aria-hidden="true" class="relative w-full z-[4]" style="margin-top:-12px;margin-bottom:-12px;height:90px">
+<div aria-hidden="true" class="relative w-full z-[4] grain-dark grain-wave" style="margin-top:-12px;margin-bottom:-12px;height:90px">
 <svg class="w-full block" style="height:90px" viewBox="0 0 1440 90" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
 <rect width="1440" height="90" fill="#1c3048"/>
 <path d="M0,55 C360,10 720,75 1080,25 C1260,10 1380,45 1440,38 L1440,90 L0,90 Z" fill="#faf8f5"/>
@@ -1008,11 +997,13 @@ if (twEl) {
   function injectGrain(el, isDark, url, appendLast) {
     const div = document.createElement('div');
     div.setAttribute('aria-hidden', 'true');
-    div.style.cssText = 'position:absolute;inset:0;pointer-events:none;z-index:1;' +
-      'background-image:url(' + url + ');' +
+    const isWave = appendLast;
+    div.style.cssText = 'position:absolute;inset:0;pointer-events:none;z-index:2;' +
+      'background-image:url(' + (isWave ? lightUrl : url) + ');' +
       'background-repeat:repeat;background-size:128px;' +
       'background-position:' + grainOffset(el) + ';' +
-      (isDark ? 'mix-blend-mode:overlay;opacity:0.4;' : 'mix-blend-mode:multiply;opacity:0.5;');
+      (isWave ? 'mix-blend-mode:multiply;opacity:0.5;' :
+       isDark ? 'mix-blend-mode:overlay;opacity:0.4;' : 'mix-blend-mode:multiply;opacity:0.5;');
     el.style.position = 'relative';
     if (appendLast) {
       el.appendChild(div);
@@ -1022,7 +1013,7 @@ if (twEl) {
   }
 
   document.querySelectorAll('.grain, .grain-dark').forEach(el => {
-    injectGrain(el, el.classList.contains('grain-dark'), el.classList.contains('grain-dark') ? darkUrl : lightUrl);
+    injectGrain(el, el.classList.contains('grain-dark'), el.classList.contains('grain-dark') ? darkUrl : lightUrl, el.classList.contains('grain-wave'));
   });
 })();
 </script>
