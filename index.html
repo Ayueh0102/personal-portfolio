@@ -520,10 +520,22 @@ a:focus-visible, button:focus-visible {
 <h2 class="text-3xl sm:text-5xl font-headline font-extrabold tracking-tight text-primary mb-4">四步驟，啟動智造</h2>
 </div>
 
+<!-- 時間軸連接線 -->
+<div class="hidden md:block relative mb-8 reveal">
+  <div class="absolute left-[12.5%] right-[12.5%] top-1/2 h-px bg-gradient-to-r from-primary/20 via-primary/50 to-tertiary-fixed/60"></div>
+  <div class="flex justify-around">
+    <div class="w-3 h-3 rounded-full bg-primary ring-4 ring-primary/20 relative z-10"></div>
+    <div class="w-3 h-3 rounded-full bg-primary ring-4 ring-primary/20 relative z-10"></div>
+    <div class="w-3 h-3 rounded-full bg-primary ring-4 ring-primary/20 relative z-10"></div>
+    <div class="w-3 h-3 rounded-full bg-tertiary-fixed ring-4 ring-tertiary-fixed/20 relative z-10"></div>
+  </div>
+</div>
+
 <div class="grid grid-cols-1 md:grid-cols-4 gap-6">
 <!-- Step 1 -->
 <div class="relative group">
-<div class="bg-[#faf8f5] rounded-2xl p-8 shadow-sm hover:shadow-xl transition-all duration-300 border border-[#e8e4df] h-full card-3d reveal">
+<div class="bg-[#faf8f5] rounded-2xl p-8 shadow-sm hover:shadow-xl transition-all duration-300 border border-[#e8e4df] border-t-2 border-t-primary/60 h-full card-3d reveal overflow-hidden">
+<div class="absolute top-3 right-5 text-7xl font-black text-primary/[0.06] leading-none select-none pointer-events-none">01</div>
 <div class="w-12 h-12 rounded-xl bg-primary flex items-center justify-center text-tertiary-fixed mb-6">
 <span class="material-symbols-outlined">hearing</span>
 </div>
@@ -531,13 +543,14 @@ a:focus-visible, button:focus-visible {
 <h3 class="text-xl font-bold text-primary mb-3">深度診斷</h3>
 <p class="text-sm text-on-surface-variant leading-relaxed">盤點痛點、工作流程與資料資產，找出 AI 最高投報率的切入點。</p>
 </div>
-<div class="hidden md:block absolute top-1/2 -right-3 w-6 text-slate-300">
+<div class="hidden md:block absolute top-1/2 -right-3 w-6 text-primary/40 z-10">
 <span class="material-symbols-outlined">chevron_right</span>
 </div>
 </div>
 <!-- Step 2 -->
 <div class="relative group">
-<div class="bg-[#faf8f5] rounded-2xl p-8 shadow-sm hover:shadow-xl transition-all duration-300 border border-[#e8e4df] h-full card-3d reveal">
+<div class="bg-[#faf8f5] rounded-2xl p-8 shadow-sm hover:shadow-xl transition-all duration-300 border border-[#e8e4df] border-t-2 border-t-primary/60 h-full card-3d reveal overflow-hidden">
+<div class="absolute top-3 right-5 text-7xl font-black text-primary/[0.06] leading-none select-none pointer-events-none">02</div>
 <div class="w-12 h-12 rounded-xl bg-primary flex items-center justify-center text-tertiary-fixed mb-6">
 <span class="material-symbols-outlined">psychology</span>
 </div>
@@ -545,13 +558,14 @@ a:focus-visible, button:focus-visible {
 <h3 class="text-xl font-bold text-primary mb-3">模型訓練</h3>
 <p class="text-sm text-on-surface-variant leading-relaxed">以你的專屬數據訓練大型語言模型，部署為企業量身打造的 AI 代理。</p>
 </div>
-<div class="hidden md:block absolute top-1/2 -right-3 w-6 text-slate-300">
+<div class="hidden md:block absolute top-1/2 -right-3 w-6 text-primary/40 z-10">
 <span class="material-symbols-outlined">chevron_right</span>
 </div>
 </div>
 <!-- Step 3 -->
 <div class="relative group">
-<div class="bg-[#faf8f5] rounded-2xl p-8 shadow-sm hover:shadow-xl transition-all duration-300 border border-[#e8e4df] h-full card-3d reveal">
+<div class="bg-[#faf8f5] rounded-2xl p-8 shadow-sm hover:shadow-xl transition-all duration-300 border border-[#e8e4df] border-t-2 border-t-primary/60 h-full card-3d reveal overflow-hidden">
+<div class="absolute top-3 right-5 text-7xl font-black text-primary/[0.06] leading-none select-none pointer-events-none">03</div>
 <div class="w-12 h-12 rounded-xl bg-primary flex items-center justify-center text-tertiary-fixed mb-6">
 <span class="material-symbols-outlined">integration_instructions</span>
 </div>
@@ -559,13 +573,14 @@ a:focus-visible, button:focus-visible {
 <h3 class="text-xl font-bold text-primary mb-3">無縫整合</h3>
 <p class="text-sm text-on-surface-variant leading-relaxed">AI 直接嵌入既有系統，無需重建，兩週內即可上線。</p>
 </div>
-<div class="hidden md:block absolute top-1/2 -right-3 w-6 text-slate-300">
+<div class="hidden md:block absolute top-1/2 -right-3 w-6 text-primary/40 z-10">
 <span class="material-symbols-outlined">chevron_right</span>
 </div>
 </div>
 <!-- Step 4 -->
 <div class="relative group">
-<div class="bg-[#faf8f5] rounded-2xl p-8 shadow-sm hover:shadow-xl transition-all duration-300 border border-[#e8e4df] h-full card-3d reveal">
+<div class="bg-[#faf8f5] rounded-2xl p-8 shadow-sm hover:shadow-xl transition-all duration-300 border border-[#e8e4df] border-t-2 border-t-tertiary-fixed h-full card-3d reveal overflow-hidden">
+<div class="absolute top-3 right-5 text-7xl font-black leading-none select-none pointer-events-none" style="color: rgba(180, 115, 30, 0.22);">04</div>
 <div class="w-12 h-12 rounded-xl bg-tertiary-fixed flex items-center justify-center text-primary mb-6">
 <span class="material-symbols-outlined">trending_up</span>
 </div>
@@ -604,8 +619,8 @@ a:focus-visible, button:focus-visible {
 <div class="grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-6">
 <!-- Row 1: LLM (2col) + AI Agent (1col) -->
 <div class="md:col-span-2 glass-card-dark rounded-2xl p-8 md:p-10 bento-card reveal relative overflow-hidden group">
-<div class="absolute inset-0 bg-cover bg-center transition-transform duration-700 group-hover:scale-105 opacity-40 mix-blend-luminosity" style="background-image: url('./assets/images/bg_llm_realistic.png');"></div>
-<div class="absolute inset-0 bg-gradient-to-t from-[#09111b] via-[#09111b]/80 to-transparent"></div>
+<div class="absolute inset-0 bg-cover bg-center transition-transform duration-700 group-hover:scale-105 opacity-60 mix-blend-luminosity" style="background-image: url('./assets/images/bg_llm_realistic.png');"></div>
+<div class="absolute inset-0 bg-gradient-to-t from-[#09111b]/95 via-[#09111b]/40 to-transparent"></div>
 <div class="relative z-10">
 <span class="material-symbols-outlined text-4xl text-tertiary-fixed mb-5 block">psychology</span>
 <h4 class="text-xl md:text-2xl font-bold text-white mb-3 group-hover:text-tertiary-fixed transition-colors duration-300">客製化大型語言模型</h4>
@@ -613,8 +628,8 @@ a:focus-visible, button:focus-visible {
 </div>
 </div>
 <div class="glass-card-dark rounded-2xl p-8 bento-card reveal relative overflow-hidden group">
-<div class="absolute inset-0 bg-cover bg-center transition-transform duration-700 group-hover:scale-105 opacity-40 mix-blend-luminosity" style="background-image: url('./assets/images/bg_agent.png');"></div>
-<div class="absolute inset-0 bg-gradient-to-t from-[#09111b] via-[#09111b]/80 to-transparent"></div>
+<div class="absolute inset-0 bg-cover bg-center transition-transform duration-700 group-hover:scale-105 opacity-60 mix-blend-luminosity" style="background-image: url('./assets/images/bg_agent.png');"></div>
+<div class="absolute inset-0 bg-gradient-to-t from-[#09111b]/95 via-[#09111b]/40 to-transparent"></div>
 <div class="relative z-10">
 <span class="material-symbols-outlined text-4xl text-tertiary-fixed mb-5 block">smart_toy</span>
 <h4 class="text-xl font-bold text-white mb-3 group-hover:text-tertiary-fixed transition-colors duration-300">AI 智慧代理</h4>
@@ -624,8 +639,8 @@ a:focus-visible, button:focus-visible {
 
 <!-- Row 2: Predict (1col) + CV (2col) -->
 <div class="glass-card-dark rounded-2xl p-8 bento-card reveal relative overflow-hidden group">
-<div class="absolute inset-0 bg-cover bg-center transition-transform duration-700 group-hover:scale-105 opacity-40 mix-blend-luminosity" style="background-image: url('./assets/images/bg_predictive_realistic.png');"></div>
-<div class="absolute inset-0 bg-gradient-to-t from-[#09111b] via-[#09111b]/80 to-transparent"></div>
+<div class="absolute inset-0 bg-cover bg-center transition-transform duration-700 group-hover:scale-105 opacity-60 mix-blend-luminosity" style="background-image: url('./assets/images/bg_predictive_realistic.png');"></div>
+<div class="absolute inset-0 bg-gradient-to-t from-[#09111b]/95 via-[#09111b]/40 to-transparent"></div>
 <div class="relative z-10">
 <span class="material-symbols-outlined text-4xl text-tertiary-fixed mb-5 block">analytics</span>
 <h4 class="text-xl font-bold text-white mb-3 group-hover:text-tertiary-fixed transition-colors duration-300">預測分析</h4>
@@ -633,8 +648,8 @@ a:focus-visible, button:focus-visible {
 </div>
 </div>
 <div class="md:col-span-2 glass-card-dark rounded-2xl p-8 md:p-10 bento-card reveal relative overflow-hidden group">
-<div class="absolute inset-0 bg-cover bg-center transition-transform duration-700 group-hover:scale-105 opacity-40 mix-blend-luminosity" style="background-image: url('./assets/images/bg_vision.png');"></div>
-<div class="absolute inset-0 bg-gradient-to-t from-[#09111b] via-[#09111b]/80 to-transparent"></div>
+<div class="absolute inset-0 bg-cover bg-center transition-transform duration-700 group-hover:scale-105 opacity-60 mix-blend-luminosity" style="background-image: url('./assets/images/bg_vision.png');"></div>
+<div class="absolute inset-0 bg-gradient-to-t from-[#09111b]/95 via-[#09111b]/40 to-transparent"></div>
 <div class="relative z-10">
 <span class="material-symbols-outlined text-4xl text-tertiary-fixed mb-5 block">visibility</span>
 <h4 class="text-xl md:text-2xl font-bold text-white mb-3 group-hover:text-tertiary-fixed transition-colors duration-300">電腦視覺</h4>
@@ -644,8 +659,8 @@ a:focus-visible, button:focus-visible {
 
 <!-- Row 3: RAG (1col) + Automation (1col) + Decorative (1col) -->
 <div class="glass-card-dark rounded-2xl p-8 bento-card reveal relative overflow-hidden group">
-<div class="absolute inset-0 bg-cover bg-center transition-transform duration-700 group-hover:scale-105 opacity-40 mix-blend-luminosity" style="background-image: url('./assets/images/bg_rag.png');"></div>
-<div class="absolute inset-0 bg-gradient-to-t from-[#09111b] via-[#09111b]/80 to-transparent"></div>
+<div class="absolute inset-0 bg-cover bg-center transition-transform duration-700 group-hover:scale-105 opacity-60 mix-blend-luminosity" style="background-image: url('./assets/images/bg_rag.png');"></div>
+<div class="absolute inset-0 bg-gradient-to-t from-[#09111b]/95 via-[#09111b]/40 to-transparent"></div>
 <div class="relative z-10">
 <span class="material-symbols-outlined text-4xl text-tertiary-fixed mb-5 block">library_books</span>
 <h4 class="text-xl font-bold text-white mb-3 group-hover:text-tertiary-fixed transition-colors duration-300">RAG 知識庫</h4>
@@ -653,18 +668,19 @@ a:focus-visible, button:focus-visible {
 </div>
 </div>
 <div class="glass-card-dark rounded-2xl p-8 bento-card reveal relative overflow-hidden group">
-<div class="absolute inset-0 bg-cover bg-center transition-transform duration-700 group-hover:scale-105 opacity-40 mix-blend-luminosity" style="background-image: url('./assets/images/bg_automation.png');"></div>
-<div class="absolute inset-0 bg-gradient-to-t from-[#09111b] via-[#09111b]/80 to-transparent"></div>
+<div class="absolute inset-0 bg-cover bg-center transition-transform duration-700 group-hover:scale-105 opacity-60 mix-blend-luminosity" style="background-image: url('./assets/images/bg_automation.png');"></div>
+<div class="absolute inset-0 bg-gradient-to-t from-[#09111b]/95 via-[#09111b]/40 to-transparent"></div>
 <div class="relative z-10">
 <span class="material-symbols-outlined text-4xl text-tertiary-fixed mb-5 block">settings_suggest</span>
 <h4 class="text-xl font-bold text-white mb-3 group-hover:text-tertiary-fixed transition-colors duration-300">流程自動化</h4>
 <p class="text-sm text-slate-300 leading-relaxed">讓重複工作交給 AI 處理，釋放人才潛能。</p>
 </div>
 </div>
-<div class="glass-card-dark rounded-2xl p-8 flex items-center justify-center bento-card reveal">
+<div class="rounded-2xl p-8 flex items-center justify-center bento-card reveal" style="border: 1.5px dashed rgba(233,193,118,0.25); background: rgba(255,255,255,0.02);">
 <div class="text-center">
-<span class="material-symbols-outlined text-5xl text-tertiary-fixed/30 mb-3 block">auto_awesome</span>
-<p class="text-xs text-slate-500 tracking-widest uppercase font-bold">更多能力<br/>持續擴展中</p>
+<span class="material-symbols-outlined text-4xl mb-4 block" style="color: rgba(233,193,118,0.45);">auto_awesome</span>
+<p class="text-sm font-bold tracking-widest uppercase" style="color: rgba(233,193,118,0.5);">更多能力</p>
+<p class="text-xs mt-1" style="color: rgba(148,163,184,0.6);">持續擴展中</p>
 </div>
 </div>
 </div>
