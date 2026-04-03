@@ -251,11 +251,48 @@ a:focus-visible, button:focus-visible {
 <!-- Top Navigation Shell -->
 <div id="nav-wrapper" class="fixed top-0 left-0 right-0 z-50 mt-4 md:mt-6 px-4 md:px-8">
 <nav class="w-full flex justify-between items-center px-4 md:px-8 py-3 glass-nav rounded-full shadow-[0px_20px_40px_rgba(0,0,0,0.08)] font-medium text-sm">
-<a href="/" class="flex items-center gap-2 group cursor-pointer">
-<div class="w-8 h-8 rounded-lg overflow-hidden flex items-center justify-center bg-primary">
-<img alt="丘山科技 Logo" class="w-6 h-6 object-contain filter invert" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD2eXm3cnwqSSIamNz0Xov7HzIhuDRqBPJqdn_qVC4B6YXlzqbzhv7STz-udEYGuQKTW8XGTFENv-XwYjS5dUTwVc_xf4SMIZabL5eedFBTjQbtMGeORVBn-Auyn-eEcqvLwIun_gH6Oju7G6T0yB_VV_1HmIMBy1pVfIS8ZZ45Xj9h9zRrHVc97x9R2_E-jwckBL7IzLDQcDTuwARobnsJjFbSJRduwBRMJr9v9sILfrbp6_Nyl1ijaanQIlpAermtE7vRXf_c0zPI"/>
-</div>
-<span class="text-xl font-bold tracking-tight text-primary">丘山科技</span>
+<a class="flex items-center gap-4 hover:opacity-80 transition-opacity" href="#">
+<svg alt="丘山科技 Logo" class="h-10 w-auto drop-shadow-lg" viewBox="46 0 186 166" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <!-- 極致真實質感的 45度金屬反射漸層 -->
+    <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffe6a0"/>
+      <stop offset="30%" stop-color="#d39239"/>
+      <stop offset="35%" stop-color="#ffffff"/>
+      <stop offset="42%" stop-color="#ab6b1d"/>
+      <stop offset="70%" stop-color="#eebb6a"/>
+      <stop offset="100%" stop-color="#5a330a"/>
+    </linearGradient>
+    <!-- 原生 SVG 3D 金屬立體浮雕濾鏡 (Bevel and Emboss) -->
+    <filter id="metalBevel" filterUnits="objectBoundingBox" x="-20%" y="-20%" width="140%" height="140%">
+      <!-- 內倒角高光 (左側與上方) -->
+      <feGaussianBlur in="SourceAlpha" stdDeviation="1.5" result="blurLight"/>
+      <feOffset dx="-1.5" dy="-1.5" result="offsetLight"/>
+      <feComposite in="SourceAlpha" in2="offsetLight" operator="out" result="bevelLightCore"/>
+      <feColorMatrix in="bevelLightCore" type="matrix" values="0 0 0 0 1  0 0 0 0 0.95  0 0 0 0 0.8  0 0 0 0.9 0" result="bevelLight"/>
+      
+      <!-- 內倒角陰影 (右側與下方) -->
+      <feGaussianBlur in="SourceAlpha" stdDeviation="1.5" result="blurDark"/>
+      <feOffset dx="2" dy="2" result="offsetDark"/>
+      <feComposite in="SourceAlpha" in2="offsetDark" operator="out" result="bevelDarkCore"/>
+      <feColorMatrix in="bevelDarkCore" type="matrix" values="0 0 0 0 0.2  0 0 0 0 0.1  0 0 0 0 0  0 0 0 0.85 0" result="bevelDark"/>
+      
+      <!-- 合併底圖與高光暗部 -->
+      <feMerge>
+        <feMergeNode in="SourceGraphic"/>
+        <feMergeNode in="bevelLight"/>
+        <feMergeNode in="bevelDark"/>
+      </feMerge>
+    </filter>
+  </defs>
+  <g fill="url(#goldGrad)" filter="url(#metalBevel)">
+    <path d="M133.21,27.7l25.67,43.24-51.93,83.52s-4.44,10.56-21.82,10.56-38.8-.1-38.8-.1L133.21,27.7Z"/>
+    <path d="M115.15,163.44s48.96-78.88,50.35-82.82l48.67,82.23s9.3-.4,13.23-7.7c3.93-7.3,1.18-13.13,0-15.01-1.19-1.88-69.6-115.5-69.6-115.5,0,0-.91-1.51.44-2.22,1.36-.72,1.98.37,2.39,1.06.42.69,68.95,116.49,68.95,116.49,0,0,6.61,14.22-5.92,22.11-12.54,7.9-25.96-1.78-25.96-1.78,0,0-14.31-7.21-22.51-14.61-8.19-7.4-14.31-13.33-23-12.24-8.69,1.09-25.96,20.04-37.04,29.98Z"/>
+    <path d="M205.98,68.8c4.31,0,7.8,3.49,7.8,7.8s-3.49,7.8-7.8,7.8-7.8-3.49-7.8-7.8,3.49-7.8,7.8-7.8Z"/>
+    <path d="M148.43,0c3.6,0,6.52,2.92,6.52,6.52s-2.92,6.52-6.52,6.52-6.52-2.92-6.52-6.52,2.92-6.52,6.52-6.52Z"/>
+  </g>
+</svg>
+<span class="font-headline font-bold text-2xl tracking-wide text-white drop-shadow-md" style="letter-spacing: 0.1em;">PeakMind</span>
 </a>
 <div class="hidden md:flex items-center gap-8">
 <a class="text-primary font-bold border-b-2 border-primary pb-1 hover:scale-105 transition-transform duration-300 ease-out-quint" href="/">首頁</a>
@@ -397,7 +434,7 @@ a:focus-visible, button:focus-visible {
 <!-- 右側圖片 -->
 <div class="w-full md:w-1/2 relative">
 <div class="aspect-square bg-surface-container-high rounded-full overflow-hidden shadow-[0px_40px_80px_rgba(0,0,0,0.08)] ring-8 ring-white">
-<img class="w-full h-full object-cover scale-110" alt="山峰象徵丘山科技的遠大目標" style="filter: grayscale(1);" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCPu_WSkOXXOAkT_3TblwJ3Yo928xvrjGDJd-pXY8mDFk5TG9GDjtyYBldcHu8u5IR7s_uGUu25gkb4MRIM7isifZPDJiHNlyRQlVeL2EMLq40cAgzBv_VK_qykgfYs_4tvjo_WGTXgPqfaj6TFmYEJ5IJsRZ49kK0ZDSI9DsQGZEgmsl3hqqYpwIiev2HHodSgtXwH2--rCDLhLwtFcV6A2Y1krmAxygNWgtAfb8Z-I62-yjqi_z_9ELmmzCBGDaw0WZPA4u_go-t7"/>
+<img class="w-full h-full object-cover scale-110" alt="單一聖山象徵丘山科技的遠大目標與穩健基礎" style="filter: grayscale(1) contrast(1.15);" src="./assets/images/hero_mountain.png"/>
 </div>
 <!-- 引言 -->
 <div class="relative md:absolute md:-bottom-10 md:-left-10 glass-card p-6 md:p-10 rounded-2xl shadow-xl max-w-xs mt-6 md:mt-0 reveal">
