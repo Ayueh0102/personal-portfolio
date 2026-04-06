@@ -1,6 +1,6 @@
 # 丘山科技有限公司 | PeakMind Tech Co., Ltd.
 
-AI 智慧製造解決方案 — 為台灣製造業量身打造。
+為中小企業量身打造的 AI 解決方案 — AI Solutions Purpose-Built for SMEs.
 
 ## Live Sites
 
@@ -18,7 +18,7 @@ AI 智慧製造解決方案 — 為台灣製造業量身打造。
 - **Hosting**: Cloudflare Pages (auto-deploy on push)
 - **Form**: FormSubmit.co → peakmind0@peakmind.com.tw
 - **Analytics**: Google Analytics 4
-- **SEO**: sitemap.xml / robots.txt / Open Graph
+- **SEO**: sitemap.xml / robots.txt / Open Graph / Schema.org JSON-LD / `image_src` hint
 
 ## Project Structure
 
@@ -29,7 +29,8 @@ PeakMind/
 ├── portfolio.html / portfolio-en.html  # Portfolio
 ├── about.html / about-en.html          # About + Contact form
 ├── public/
-│   ├── assets/images/                  # All site images (16 + 3 team SVGs)
+│   ├── favicon.svg                     # App icon (512×512, radial gradient)
+│   ├── assets/images/                  # All site images (og-cover, logo, etc.)
 │   ├── _headers                        # Cloudflare security headers + cache
 │   ├── _redirects                      # /en/* shorthand routes
 │   ├── sitemap.xml
@@ -68,6 +69,7 @@ Push to `main` → Cloudflare Pages auto-builds and deploys.
 ## Design System
 
 - **Colors**: Navy `#2c3e54` / Gold `#e9c176`
-- **Logo**: SVG with navyGrad + brightGold + paperGrain + logoGlow filters
+- **Logo**: SVG with navyGrad + brightGold gradients
+- **Favicon**: `public/favicon.svg` — logo mark on 512×512 radial-gradient navy background
+- **OG Cover**: `public/assets/images/og-cover.svg` — 1200×630 social share card
 - **Fonts**: Manrope (headlines) / Noto Sans TC (body)
-- **Favicon**: 「岳」(contains both 丘 and 山)
