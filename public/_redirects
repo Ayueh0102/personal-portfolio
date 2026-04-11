@@ -1,9 +1,0 @@
-# Cloudflare Pages redirects
-# Pretty URLs are handled automatically by Cloudflare Pages
-# (services.html → /services, etc.) — do NOT duplicate here
-
-# English shorthand routes
-/en  /index-en  301
-/en/services  /services-en  301
-/en/portfolio  /portfolio-en  301
-/en/about  /about-en  301

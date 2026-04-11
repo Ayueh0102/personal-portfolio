@@ -1,19 +1,2 @@
 node_modules/
-dist/
-.playwright-mcp/
-.wrangler/
-.claude/
-
-# OS
-.DS_Store
-
-# Documents
-*.docx
-
-# Root-level temp images (prevent clutter)
-/*.png
-/*.jpeg
-/*.jpg
-
-# Python scripts
-/*.py
+*.png
