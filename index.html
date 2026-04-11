@@ -427,6 +427,20 @@ html.light-theme .lang-toggle, html.light-theme .theme-toggle { background: rgba
 }
 .pub-link:hover { color: var(--black); text-decoration: none; }
 
+.pub-tag {
+  display: inline-block;
+  font-family: var(--sans);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--mid);
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  padding: 1px 6px;
+  margin-bottom: 6px;
+}
+
 /* === EDUCATION === */
 .edu-courses {
   font-size: 0.85rem;
@@ -866,6 +880,16 @@ body.zh .skill-label {
     <div class="pub-item">
       <div class="pub-title">Optimizing Angular Response and Color Estimation for LCD In-Cell Ambient Light Sensor</div>
       <div class="pub-venue">National Taiwan University of Science and Technology</div>
+    </div>
+
+    <div class="pub-item">
+      <span class="pub-tag" data-lang="en">Independent Research · Vibe Research</span>
+      <span class="pub-tag" data-lang="zh">個人研究 · Vibe Research</span>
+      <div class="pub-title" data-lang="en">Discrete Representation Learning for Chinese Calligraphy Skeletons: From Distance Fields to Conditional Generation</div>
+      <div class="pub-title" data-lang="zh">中文書法骨架的離散表示學習：從距離場到條件式生成</div>
+      <div class="pub-venue" data-lang="en">Independent Researcher · AI Co-Authors · 2025</div>
+      <div class="pub-venue" data-lang="zh">獨立研究者 · AI 共同作者 · 2025</div>
+      <a class="pub-link" href="https://skeleton-vqvae-paper-production.up.railway.app" target="_blank">↗ Paper</a>
     </div>
   </div>
 
