@@ -414,6 +414,18 @@ html.light-theme .lang-toggle, html.light-theme .theme-toggle { background: rgba
   color: var(--mid);
   margin-top: 4px;
 }
+.pub-link {
+  font-family: var(--sans);
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--light);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  margin-top: 4px;
+  display: block;
+  text-decoration: none;
+}
+.pub-link:hover { color: var(--black); text-decoration: none; }
 
 /* === EDUCATION === */
 .edu-courses {
@@ -782,6 +794,14 @@ body.zh .skill-label {
   <div class="section">
     <h2 class="section-title" data-lang="en">Publications</h2>
     <h2 class="section-title" data-lang="zh">發表論文</h2>
+
+    <div class="pub-item">
+      <div class="pub-title" data-lang="en">An AI Erhu Learning Assistance System Based on Audio-Visual Similarity Analysis of Teacher and Student Performances</div>
+      <div class="pub-title" data-lang="zh">基於師生演奏之影音近似度分析的 AI 二胡學習輔助系統</div>
+      <div class="pub-venue" data-lang="en">M.Eng. Thesis · National Taiwan University of Science and Technology · 2024</div>
+      <div class="pub-venue" data-lang="zh">碩士論文 · 國立臺灣科技大學 · 2024</div>
+      <a class="pub-link" href="https://hdl.handle.net/11296/35c4kh" target="_blank">↗ NDLTD</a>
+    </div>
 
     <div class="pub-item">
       <div class="pub-title">Optimizing Angular Response and Color Estimation for LCD In-Cell Ambient Light Sensor</div>
