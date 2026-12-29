@@ -4,9 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Chun-Ting Yueh | 岳俊廷</title>
-<meta name="description" content="Chun-Ting Yueh — AI Native R&D Engineer bridging computer vision, color science, and edge AI from prototypes to industrial deployment.">
-<meta property="og:title" content="Chun-Ting Yueh | AI Native R&D Engineer">
-<meta property="og:description" content="AI Native R&D Engineer bridging computer vision, color science, and edge AI from prototypes to industrial deployment.">
+<meta name="description" content="Chun-Ting Yueh (岳俊廷) | AI Builder. I build AI products for Chinese typography, print design, and industrial inspection.">
+<meta property="og:title" content="Chun-Ting Yueh | AI Builder">
+<meta property="og:description" content="I build AI tools for calligraphy, print design, and industrial inspection. Building products is how I think.">
 <meta property="og:type" content="website">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22 font-family=%22sans-serif%22 font-weight=%22bold%22 fill=%22black%22>CT</text></svg>" media="(prefers-color-scheme: light)">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22 font-family=%22sans-serif%22 font-weight=%22bold%22 fill=%22white%22>CT</text></svg>" media="(prefers-color-scheme: dark)">
@@ -219,7 +219,6 @@ html.light-theme .lang-toggle, html.light-theme .theme-toggle { background: rgba
   font-weight: 500;
   color: var(--mid);
   letter-spacing: 0.1em;
-  text-transform: uppercase;
   margin-bottom: 6px;
 }
 
@@ -258,8 +257,16 @@ html.light-theme .lang-toggle, html.light-theme .theme-toggle { background: rgba
 
 .hero-links {
   display: flex;
+  flex-wrap: wrap;
   gap: 20px;
+  row-gap: 10px;
   margin-top: 8px;
+}
+
+.hero-links a[href^="mailto:"] {
+  text-transform: none;
+  letter-spacing: normal;
+  white-space: nowrap;
 }
 
 .hero-links a {
@@ -298,11 +305,15 @@ html.light-theme .lang-toggle, html.light-theme .theme-toggle { background: rgba
 
 .hero-stat {
   margin-top: 20px;
-  font-size: 0.72rem;
-  color: var(--light);
-  letter-spacing: 0.04em;
+  font-size: 0.8rem;
+  color: var(--mid);
+  letter-spacing: 0.02em;
+  line-height: 1.85;
+  text-align: left;
+  text-wrap: pretty;
   font-style: italic;
 }
+.hero-stat strong { color: var(--dark); font-weight: 500; font-style: normal; white-space: nowrap; }
 
 /* === SECTIONS === */
 .section { margin-bottom: 64px; }
@@ -318,6 +329,23 @@ html.light-theme .lang-toggle, html.light-theme .theme-toggle { background: rgba
   padding-bottom: 12px;
   border-bottom: 1px solid var(--rule);
 }
+
+.experience-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 6px 14px;
+}
+.experience-summary {
+  font-size: 0.82rem;
+  font-weight: 400;
+  line-height: 1.6;
+  letter-spacing: 0.02em;
+  text-transform: none;
+  text-wrap: pretty;
+}
+.experience-summary strong { font-weight: 600; color: var(--black); white-space: nowrap; }
 
 /* === ITEMS === */
 .item { 
@@ -471,7 +499,21 @@ html.light-theme .lang-toggle, html.light-theme .theme-toggle { background: rgba
 }
 
 /* === CERTIFICATIONS === */
-.cert-item { margin-bottom: 16px; }
+.cert-item {
+  margin-bottom: 16px;
+  position: relative;
+  padding-left: 36px;
+}
+.cert-icon {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 24px;
+  height: 24px;
+  object-fit: contain;
+}
+body.zh .cert-item .cert-name[data-lang="zh"],
+body.zh .cert-item .cert-org[data-lang="zh"] { display: block; }
 .cert-name {
   font-family: var(--sans);
   font-weight: 500;
@@ -738,26 +780,26 @@ body.zh .skill-label {
         <span data-lang="zh">岳俊廷 <span class="hero-name-sub">Chun-Ting Yueh</span></span>
       </h1>
 
-      <p class="hero-title" data-lang="en">AI Native R&amp;D Engineer</p>
-      <p class="hero-title" data-lang="zh">AI Native 研發工程師</p>
+      <p class="hero-title" data-lang="en">AI Builder</p>
+      <p class="hero-title" data-lang="zh">AI Builder</p>
 
-      <p class="hero-location" data-lang="en">Taipei · New Taipei &nbsp;·&nbsp; 南港 · 信義 · 內湖 · 汐止 &nbsp;·&nbsp; Open to Remote / Hybrid / Office</p>
+      <p class="hero-location" data-lang="en">Taipei &amp; New Taipei City · Nangang, Xinyi, Neihu, Xizhi<br>Open to remote, hybrid, and on-site work</p>
       <p class="hero-location" data-lang="zh">台北 · 新北 &nbsp;·&nbsp; 南港 · 信義 · 內湖 · 汐止 &nbsp;·&nbsp; 遠端 / 混合辦公 / 辦公室均可</p>
 
       <p class="hero-bio" data-lang="en">
-        AI-native R&amp;D engineer bridging <strong>computer vision, color science, and edge AI</strong>. I define problem spaces, steer AI-assisted implementation, and ship systems from prototypes to industrial deployment.
+        I often find the answer to a problem in <strong>a completely different field</strong>. When two seemingly unrelated ideas click, I build a prototype to see who uses it and how.
       </p>
       <p class="hero-bio" data-lang="zh">
-        AI-native 研發工程師，橫跨<strong>電腦視覺、色彩科學與邊緣 AI</strong>。我負責定義問題框架、引導 AI 輔助實作，並把原型推進到可落地的工業部署。
+        我常在一個領域裡，找到<strong>另一個領域的解法</strong>。每當兩個看似無關的點子連在一起，我就想動手做個原型，看看誰會用、怎麼用。
       </p>
 
-      <p class="hero-bio-cross" data-lang="en">Electronics → color science → music analysis thesis. Cross-domain by design, with signal processing as the connective tissue.</p>
-      <p class="hero-bio-cross" data-lang="zh">電子工程 → 色彩科學 → 音樂分析論文。跨領域是方法，訊號處理是把這些題目串起來的底層語言。</p>
+      <p class="hero-bio-cross" data-lang="en">Electronic Engineering → Color Science → Applied AI<br>No single field defines me. Building products is how I think.</p>
+      <p class="hero-bio-cross" data-lang="zh">電子工程 → 色彩科學 → AI 開發應用<br>很難用一個領域定義我。做產品，是我思考的方式。</p>
 
       <div class="hero-links">
         <a href="mailto:qaz741945@gmail.com">
           <svg fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
-          Email
+          qaz741945@gmail.com
         </a>
         <a href="https://www.linkedin.com/in/chun-ting-yueh" target="_blank" rel="noopener noreferrer">
           <svg fill="currentColor" viewBox="0 0 24 24" width="13" height="13"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
@@ -770,38 +812,70 @@ body.zh .skill-label {
         </a>
       </div>
 
-      <p class="hero-stat" data-lang="en">~$300–500 / month in API spend out of pocket — I don't just talk about AI, I run on it. Upper limit subject to employer generosity.</p>
-      <p class="hero-stat" data-lang="zh">個人每月 API 用量約 $300–500 USD — 不只是談論 AI，而是以它為燃料工作。上限嘛，取決於公司有多信任我。</p>
+      <p class="hero-stat" data-lang="en">I wish my API quota were <strong>unlimited.</strong><br>If I had to put a number on it, I’d say <strong>one trillion tokens.</strong></p>
+      <p class="hero-stat" data-lang="zh">我希望我的 API 額度是<strong>無上限</strong>的。<br>如果非要給這個 Token 加上一個上限，我希望是<strong>一萬億。</strong></p>
     </div>
   </div>
 
   <!-- ========== EXPERIENCE ========== -->
-  <div class="section">
-    <h2 class="section-title" data-lang="en">Experience</h2>
-    <h2 class="section-title" data-lang="zh">工作經歷</h2>
+  <div class="section" id="experience">
+    <h2 class="section-title" data-lang="en">
+      <span class="experience-heading"><span>Experience</span>
+        <span class="experience-summary"><strong>3 years</strong> of experience</span>
+      </span>
+    </h2>
+    <h2 class="section-title" data-lang="zh">
+      <span class="experience-heading"><span>工作經歷</span>
+        <span class="experience-summary">工作資歷 <strong>3 年</strong></span>
+      </span>
+    </h2>
+
+    <div class="item" id="peakmind">
+      <div class="item-header">
+        <span class="item-role" data-lang="en">Co-founder</span>
+        <span class="item-role" data-lang="zh">共同創辦人（Co-founder）</span>
+        <span class="item-date"><span data-lang="en">Present</span><span data-lang="zh">現任</span></span>
+      </div>
+      <div class="item-org" data-lang="en">PeakMind</div>
+      <div class="item-org" data-lang="zh">PeakMind 丘山科技有限公司</div>
+      <div class="item-desc" data-lang="en">
+        <ul>
+          <li><strong style="font-weight:600;margin-right:0.65em">Chinese character R&amp;D</strong>Lead the development of a searchable library of Chinese characters digitized from historical rubbings.</li>
+          <li><strong style="font-weight:600;margin-right:0.65em">Calligraphy composition</strong>Work with the team to build a platform for comparing character forms across rubbings and arranging them into new compositions.</li>
+        </ul>
+      </div>
+      <div class="item-desc" data-lang="zh">
+        <ul>
+          <li><strong style="font-weight:600;margin-right:0.65em">漢字研發</strong>負責碑帖字形數位化，建立可檢索的漢字字形庫。</li>
+          <li><strong style="font-weight:600;margin-right:0.65em">集字設計平台</strong>與團隊整合跨碑帖的字形檢索、比對與排版功能，讓設計師重新組合字句，保留原作筆觸。</li>
+        </ul>
+      </div>
+    </div>
 
     <div class="item">
       <div class="item-header">
         <span class="item-role" data-lang="en">AI R&amp;D Engineer</span>
         <span class="item-role" data-lang="zh">AI 研發工程師</span>
-        <span class="item-date">2025.09 – Present</span>
+        <span class="item-date"><time datetime="2025-09">2025.09</time> – <span data-lang="en">Present</span><span data-lang="zh">至今</span></span>
       </div>
       <div class="item-org" data-lang="en">Printing Technology Research Institute (PTRI) · Digital Communications Division</div>
       <div class="item-org" data-lang="zh">財團法人印刷創新科技研究發展中心（PTRI）· 圖文資通組</div>
       <div class="item-desc" data-lang="en">
         <ul>
-          <li>Built a full-stack Chinese font generation platform — stone rubbing database search, style-conditioned character generation, frontend &amp; backend</li>
-          <li>Designed and optimized a VLM-based punch card digitization system via prompt engineering, achieving 99.9% recognition stability</li>
-          <li>Implemented a PatchCore anomaly detection system on Jetson Orin Nano with industrial camera and lighting for real-time defect inspection</li>
-          <li>Industry mentor for manufacturing sector (printing &amp; paper packaging); delivered 10+ sessions to 20+ attendees covering LLM principles and Jetson edge AI deployment</li>
+          <li><strong style="font-weight:600;margin-right:0.65em">AI lab</strong>Established the lab and designed its computing infrastructure for model training and real-time inference on production lines. Selected AI servers, edge devices, and optical components and planned their procurement.</li>
+          <li><strong style="font-weight:600;margin-right:0.65em">Generative AI</strong>Built a full-stack platform that connects a searchable archive of calligraphy rubbings to a model that generates Chinese characters in a style the user selects.</li>
+          <li><strong style="font-weight:600;margin-right:0.65em">3D simulation of print finishes</strong>Built a 3D platform that lets designers preview print finishes before producing a physical proof. It uses physically based rendering (PBR) to reproduce texture and gloss, and AI to generate materials and speed up the simulation.</li>
+          <li><strong style="font-weight:600;margin-right:0.65em">Machine vision</strong>Integrated an industrial camera, lens, and lighting with PatchCore to build an automated optical inspection (AOI) system that detects defects in real time.</li>
+          <li><strong style="font-weight:600;margin-right:0.65em">Teaching</strong>Taught 10+ sessions on large language models and applied AI for academic audiences and professionals in printing and paper packaging. Each session drew at least 20 participants.</li>
         </ul>
       </div>
       <div class="item-desc" data-lang="zh">
         <ul>
-          <li>開發中文字體生成平台（全端），涵蓋碑帖資料庫搜尋、風格字生成，含前後端完整實作</li>
-          <li>設計 VLM 打卡單數字化系統，透過 prompt 工程優化達到 99.9% 辨識穩定度</li>
-          <li>實作 PatchCore 瑕疵偵測系統，部署於 Jetson Orin Nano，整合工業相機與光源進行即時檢測</li>
-          <li>擔任製造業業師（印刷、紙器包裝），完成 10+ 堂課，每堂 20+ 位學員，授課涵蓋 LLM 原理與 Jetson 邊緣 AI 部署</li>
+          <li><strong style="font-weight:600;margin-right:0.65em">成立 AI 實驗室</strong>設計從模型訓練到產線即時推論的運算架構，負責 AI 伺服器、邊緣運算設備與光學組件的選型及採購規劃。</li>
+          <li><strong style="font-weight:600;margin-right:0.65em">生成式 AI</strong>負責中文字體生成平台的前後端開發，串接碑帖資料庫與生成模型，讓使用者依指定風格生成中文字形。</li>
+          <li><strong style="font-weight:600;margin-right:0.65em">高擬真印刷材質與加工 3D 模擬平台</strong>以物理渲染（PBR）重現紋理與光澤，運用 AI 生成材質並加速模擬，讓設計師在打樣前預覽上光、雷射膜、燙金與光柵效果。</li>
+          <li><strong style="font-weight:600;margin-right:0.65em">工業視覺檢測</strong>開發自動光學檢測（AOI）系統，整合工業相機、鏡頭與光源，透過 PatchCore 即時偵測產線瑕疵。</li>
+          <li><strong style="font-weight:600;margin-right:0.65em">產學授課</strong>為印刷與紙器包裝業及學界講授 LLM 原理與 AI 應用，累計 10 堂以上，每堂至少 20 人。</li>
         </ul>
       </div>
     </div>
@@ -810,15 +884,15 @@ body.zh .skill-label {
       <div class="item-header">
         <span class="item-role" data-lang="en">Assistant Researcher</span>
         <span class="item-role" data-lang="zh">助理研究員</span>
-        <span class="item-date">2024.09 – 2025.09</span>
+        <span class="item-date"><time datetime="2024-09">2024.09</time> – <time datetime="2025-09">2025.09</time></span>
       </div>
-      <div class="item-org" data-lang="en">Printing Technology Research Institute (PTRI) · R&amp;D Substitute Service (Taiwan's military alternative service)</div>
+      <div class="item-org" data-lang="en">Printing Technology Research Institute (PTRI) · Taiwan’s R&amp;D Alternative Service Program</div>
       <div class="item-org" data-lang="zh">財團法人印刷創新科技研究發展中心（PTRI）· 研發替代役</div>
       <div class="item-desc" data-lang="en">
         <ul>
-          <li>Hyperspectral imaging analysis of textiles — classification models and spectral unmixing algorithms</li>
-          <li>Analyzed cotton (CT) blend ratios in textile fabrics via hyperspectral algorithms; prediction error below 5%</li>
-          <li>NIR spectroscopy and material analysis for textile quality control</li>
+          <li>Developed classification models and spectral unmixing algorithms for hyperspectral images of textiles.</li>
+          <li>Estimated the cotton content of blended fabrics from hyperspectral data with less than 5% prediction error.</li>
+          <li>Used near-infrared spectroscopy to analyze materials for textile quality control.</li>
         </ul>
       </div>
       <div class="item-desc" data-lang="zh">
@@ -834,24 +908,20 @@ body.zh .skill-label {
       <div class="item-header">
         <span class="item-role" data-lang="en">Research Assistant</span>
         <span class="item-role" data-lang="zh">研究助理</span>
-        <span class="item-date">2021.09 – 2024.06</span>
+        <span class="item-date"><time datetime="2021-09">2021.09</time> – <time datetime="2024-06">2024.06</time></span>
       </div>
-      <div class="item-org" data-lang="en">Taiwan Tech · Color Engineering Lab</div>
+      <div class="item-org" data-lang="en">National Taiwan University of Science and Technology · Color Engineering Lab</div>
       <div class="item-org" data-lang="zh">國立臺灣科技大學 · 色彩工程實驗室</div>
       <div class="item-desc" data-lang="en">
         <ul>
-          <li>Led cross-lab collaboration to build the first erhu teaching system with audio analysis and teacher-student matching</li>
-          <li>Co-created Taiwan's first open courseware on color image processing for display technology, reaching 300+ learners</li>
-          <li>Developed illuminance and CCT prediction algorithms for LCD in-cell ambient light sensors; avg. errors of 6% and 2%</li>
-          <li>Converted MATLAB algorithms to C for embedded hardware deployment</li>
+          <li>Led a collaboration across research labs to build the first erhu learning platform to combine audio analysis with student–teacher matching.</li>
+          <li>Developed algorithms for ambient light sensors embedded in LCD panels. Mean prediction errors were 6% for illuminance and 2% for correlated color temperature.</li>
         </ul>
       </div>
       <div class="item-desc" data-lang="zh">
         <ul>
           <li>主導跨實驗室合作，建構首個結合音訊分析與師生配對的二胡教學平台</li>
-          <li>協助建立台灣首門色彩影像處理顯示技術開放式課程，服務 300+ 學習者</li>
           <li>開發 LCD in-cell 環境光感測器演算法，照度與色溫預測平均誤差分別達 6% 與 2%</li>
-          <li>將 MATLAB 演算法轉換為 C，部署於嵌入式硬體</li>
         </ul>
       </div>
     </div>
@@ -860,14 +930,14 @@ body.zh .skill-label {
       <div class="item-header">
         <span class="item-role" data-lang="en">R&amp;D Intern</span>
         <span class="item-role" data-lang="zh">研發實習生</span>
-        <span class="item-date">2020.11 – 2021.05</span>
+        <span class="item-date"><time datetime="2020-11">2020.11</time> – <time datetime="2021-05">2021.05</time></span>
       </div>
       <div class="item-org" data-lang="en">Accton Technology Corporation</div>
       <div class="item-org" data-lang="zh">智邦科技</div>
       <div class="item-desc" data-lang="en">
         <ul>
-          <li>Built ML-powered temperature &amp; humidity warning system for medical labs and logistics</li>
-          <li>Developed UI for smart energy monitoring system deployed in factories</li>
+          <li>Built a machine learning system that flags abnormal temperature and humidity readings in medical labs and logistics facilities.</li>
+          <li>Developed the user interface for an energy monitoring system deployed in factories.</li>
         </ul>
       </div>
       <div class="item-desc" data-lang="zh">
@@ -885,67 +955,77 @@ body.zh .skill-label {
     <h2 class="section-title" data-lang="zh">精選專案</h2>
 
     <div class="project-grid">
+      <div class="project-item" id="jizi">
+        <span class="project-name" data-lang="en">Jizi · Calligraphy Composition Tool</span>
+        <span class="project-name" data-lang="zh">集字設計平台</span>
+        <span class="project-tech" data-lang="en">AI · Glyph Search · Layout</span>
+        <span class="project-tech" data-lang="zh">AI · 字形檢索 · 集字排版</span>
+        <p class="project-desc" data-lang="en">Designers can use this AI-assisted tool to compare handwritten forms of each character across historical rubbings. They can then compose a phrase that never appeared in the originals while preserving the calligraphers’ brushwork.</p>
+        <p class="project-desc" data-lang="zh">我和團隊正開發 AI 輔助的集字設計平台。設計師可以比較同一個字在不同碑帖中的寫法，逐字挑選，保留原作筆觸，排出原帖裡沒有的句子。</p>
+      </div>
+
       <div class="project-item">
-        <span class="project-name" data-lang="en">Erhu Interactive Tutorial System</span>
+        <span class="project-name" data-lang="en">Interactive Erhu Learning Platform</span>
         <span class="project-name" data-lang="zh">二胡互動教學系統</span>
         <span class="project-tech">Python · FFmpeg · Audio DSP</span>
-        <p class="project-desc" data-lang="en">First erhu teaching system combining audio processing, automatic transcription, and AI teacher-student matching with gamified GUI.</p>
+        <p class="project-desc" data-lang="en">The platform analyzes erhu recordings, transcribes performances into sheet music, and uses AI to match students with teachers. Game elements guide students through practice.</p>
         <p class="project-desc" data-lang="zh">首創結合音訊處理、自動轉譜、AI 師生配對的二胡教學系統，具遊戲化介面。</p>
       </div>
 
       <div class="project-item">
-        <span class="project-name" data-lang="en">Chroma &amp; Brightness Prediction</span>
+        <span class="project-name" data-lang="en">Chromaticity and Luminance Prediction</span>
         <span class="project-name" data-lang="zh">色度與亮度預測</span>
         <span class="project-tech">MATLAB · C</span>
-        <p class="project-desc" data-lang="en">Predictive algorithms for under-screen ambient light sensors. Optimized angular response and color estimation for LCD in-cell ALS.</p>
+        <p class="project-desc" data-lang="en">Developed algorithms to improve how ambient light sensors beneath LCD screens respond to light from different angles and estimate color.</p>
         <p class="project-desc" data-lang="zh">螢幕下環境光感測器預測演算法，最佳化角度響應與色彩估計。</p>
       </div>
 
       <div class="project-item">
-        <span class="project-name" data-lang="en">3D Point Cloud Reconstruction</span>
-        <span class="project-name" data-lang="zh">3D 點雲重建</span>
-        <span class="project-tech">Python · OpenCV</span>
-        <p class="project-desc" data-lang="en">3D reconstruction pipeline from laser scanner stereo images with statistical outlier removal.</p>
-        <p class="project-desc" data-lang="zh">雷射掃描器立體影像的 3D 重建管線，含統計離群值移除。</p>
-      </div>
-
-      <div class="project-item">
-        <span class="project-name" data-lang="en">Chinese Font Generation Platform</span>
+        <span class="project-name" data-lang="en">Chinese Typeface Generation Platform</span>
         <span class="project-name" data-lang="zh">中文字體生成平台</span>
         <span class="project-tech">Python · FastAPI · Deep Learning</span>
-        <p class="project-desc" data-lang="en">Full-stack platform for Chinese typeface generation — stone rubbing database retrieval, style-conditioned character synthesis, and an end-to-end web interface for custom font exploration.</p>
+        <p class="project-desc" data-lang="en">Users can search historical rubbings, choose a calligraphic style, and generate new Chinese characters in that style through a single web interface.</p>
         <p class="project-desc" data-lang="zh">全端中文字體生成平台，整合碑帖資料庫檢索、風格條件字體生成，提供完整前後端字型探索介面。</p>
-      </div>
-
-      <div class="project-item">
-        <span class="project-name" data-lang="en">VLM Punch Card Digitization</span>
-        <span class="project-name" data-lang="zh">VLM 打卡單數字化系統</span>
-        <span class="project-tech">VLM · Prompt Engineering</span>
-        <p class="project-desc" data-lang="en">VLM-powered recognition pipeline for paper punch card digitization. Iterative prompt engineering brought recognition stability to 99.9% across varied card formats.</p>
-        <p class="project-desc" data-lang="zh">基於 VLM 的打卡單自動數字化辨識管線，透過迭代式 prompt 工程優化，跨格式辨識穩定度達 99.9%。</p>
       </div>
 
       <div class="project-item">
         <span class="project-name" data-lang="en">Industrial Defect Detection</span>
         <span class="project-name" data-lang="zh">工業瑕疵偵測系統</span>
         <span class="project-tech">PatchCore · PyTorch · NVIDIA Jetson</span>
-        <p class="project-desc" data-lang="en">Real-time anomaly detection system built on PatchCore, deployed on Jetson Orin Nano with a Basler industrial camera and programmable lighting for zero-shot defect inspection on the production line.</p>
+        <p class="project-desc" data-lang="en">A Basler camera and programmable lighting capture images on the production line. PatchCore runs on a Jetson Orin Nano to flag defects in real time without training on examples of each defect.</p>
         <p class="project-desc" data-lang="zh">基於 PatchCore 的即時瑕疵偵測系統，部署於 Jetson Orin Nano，整合 Basler 工業相機與可程式光源，實現產線零樣本異常檢測。</p>
       </div>
 
-      <div class="project-item">
-        <span class="project-name" data-lang="en">Ray Tracing Raster Simulation</span>
-        <span class="project-name" data-lang="zh">光柵模擬平台</span>
-        <span class="project-tech">Python · Ray Tracing · 3D Rendering</span>
-        <p class="project-desc" data-lang="en">Interactive 3D raster simulation platform powered by ray tracing — renders diffraction grating interference patterns under directional light with real-time rotation and multi-angle visualization.</p>
-        <p class="project-desc" data-lang="zh">以光線追蹤技術驅動的 3D 光柵模擬平台，即時渲染光柵繞射干涉圖樣，支援方向光照明下的多角度旋轉互動視覺化。</p>
+      <div class="project-item" id="print-finishing">
+        <span class="project-name" data-lang="en">High-Fidelity 3D Simulation of Print Materials and Finishes</span>
+        <span class="project-name" data-lang="zh">高擬真印刷材質與加工 3D 模擬平台</span>
+        <span class="project-tech" data-lang="en">PBR · AI Material Generation</span>
+        <span class="project-tech" data-lang="zh">PBR · AI 材質生成</span>
+        <p class="project-desc" data-lang="en">Designers can inspect a 3D preview of a print job before ordering a physical proof. Physically based rendering (PBR) reproduces the texture and gloss of each finish. AI generates materials and speeds up the simulation.</p>
+        <div class="item-desc" data-lang="en" style="width:100%">
+          <ul>
+            <li><strong style="font-weight:600;margin-right:0.65em">Varnish</strong>Compare the gloss of varnished areas with the surrounding paper.</li>
+            <li><strong style="font-weight:600;margin-right:0.65em">Holographic film</strong>Preview how iridescent colors shift with the viewing angle.</li>
+            <li><strong style="font-weight:600;margin-right:0.65em">Hot foil stamping</strong>Inspect metallic highlights and shading on text and graphics.</li>
+            <li><strong style="font-weight:600;margin-right:0.65em">Diffraction gratings</strong>Rotate the 3D model under directional light to see diffraction and interference patterns change in real time.</li>
+          </ul>
+        </div>
+        <p class="project-desc" data-lang="zh">以物理渲染（PBR）呈現紋理與光澤，運用 AI 生成材質並加速模擬，讓設計師在打樣前就能以所見即所得的方式預覽加工效果。</p>
+        <div class="item-desc" data-lang="zh" style="width:100%">
+          <ul>
+            <li><strong style="font-weight:600;margin-right:0.65em">上光</strong>比較上光區域與紙面在光照下的光澤差異。</li>
+            <li><strong style="font-weight:600;margin-right:0.65em">雷射膜</strong>預覽不同視角下的彩虹光澤與色彩變化。</li>
+            <li><strong style="font-weight:600;margin-right:0.65em">燙金</strong>觀察金屬箔在圖文表面的反光與亮暗層次。</li>
+            <li><strong style="font-weight:600;margin-right:0.65em">光柵模擬</strong>旋轉 3D 模型，即時觀察定向光下的繞射與干涉圖樣如何隨視角變化。</li>
+          </ul>
+        </div>
       </div>
 
     </div>
   </div>
 
   <!-- ========== PUBLICATIONS ========== -->
-  <div class="section">
+  <div class="section" hidden>
     <h2 class="section-title" data-lang="en">Publications</h2>
     <h2 class="section-title" data-lang="zh">發表論文</h2>
 
@@ -1012,20 +1092,24 @@ body.zh .skill-label {
     <h2 class="section-title" data-lang="zh">專業證照</h2>
 
     <div class="cert-item">
+      <img class="cert-icon" width="24" height="24" alt="" aria-hidden="true" src="data:image/png;base64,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">
       <div class="cert-name"><a href="https://www.credly.com/badges/e866b9d3-311d-4b43-9402-6aeed72d2a81/public_url" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:none;">NVIDIA-Certified Associate: Generative AI Multimodal ↗</a></div>
       <div class="cert-org">NVIDIA · 2026</div>
     </div>
     <div class="cert-item">
+      <img class="cert-icon" width="24" height="24" alt="" aria-hidden="true" src="data:image/png;base64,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">
       <div class="cert-name"><a href="https://www.credly.com/badges/075b862a-af4e-4414-9f03-101a45c9c9af/public_url" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:none;">NVIDIA-Certified Associate: Generative AI LLMs ↗</a></div>
       <div class="cert-org">NVIDIA · 2026</div>
     </div>
     <div class="cert-item">
+      <img class="cert-icon" width="24" height="24" alt="" aria-hidden="true" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAAAXNSR0IArs4c6QAAAERlWElmTU0AKgAAAAgAAYdpAAQAAAABAAAAGgAAAAAAA6ABAAMAAAABAAEAAKACAAQAAAABAAAAIKADAAQAAAABAAAAIAAAAACshmLzAAAFI0lEQVRYCe2Wa0xbZRjH357TG7QdHWNQKCPCBLY5UNkYaHSyi7ItXkKiGI0xzKCLiZfoPhu/+MlEE92iyQxGl3mZAePclrkpLjo3x3VjZAqETSi0tIw7Lb2ec/z/K00I6YbuqzzJL+e8t/M87/953rcVYtmWFfi/K6B7Pe+xpBp84DqetP/fdhYf/fCWU3uffi0+rr/lrNsYXMrx4k9SASs6JTAHYosn/Nf2WNEq0V5fJoTun5W9ta+K4qMHUnSaphnmouHuF/ZrrxTVCDmsxCdQgadAKjgD+oEGbtskRRNwJjRdPAK5qPFgrmKScyJWo9u1s9617+5aIYfgfD5ABrAdMIA/gAuYwAogA05jQCEwjbeQpKjC77AKQyAiDMG4YPyGHXD2JFBiKXru0Iz3UjmiVNkHpyfWNl/Xauq/T8M3FPRPYfY4CHPxIUCn3cAIdoFqQPMD9jE9F8HvDo/P01Geo2441iMm8+J+M9D/EpCEKg5FzXoPnNvgpEqKqtWre8Yihaf6862jgUcwxwC4qSFwElyQK9OKR/AyCmYBldgDeDR84DxgfWwFuzVJt9pb7Og70vzZVEZ3i0gbmtEJSVeCsf2gVCe0tivPlEyE7aadSMHzlrFg8K5v/8yyegO5GD8G19/geR1sAQ+CUX78XvAwKABUhLDfBX4EVOgwSNdkXU0gI3V7acN7hY1NdbIcU1ain2sdkNYRsRh3q3pdLapgH4KdcHR5z1i9/nw4VsE5zOsA3PknYAZsoLO3QBp4F3ACc06igNIzXy3Aj/zbdKq2SjFK1eu+am0NrkxJNQYi5XDYqRqkeybz7c9GUwwBOHMpRvnTgrMDrBsT2nlYv2n+W1SW6ZwG49wpB7OAGSSMeWJdWIANrAVm7GMKuexV9ZJHH47V+TZm7o2Z9dNoN4wXpncPb3FmoeLNCPKw6/41nabZMIuyHWvTwduAqboPpIDLYIAK8ECqgLum8cliKQAV8++P4zmOj/1k88y2qZIk6TVlx+ADeZUzzhUnApmpk/5MC9VS0vsnR21e/9WQ3RRGYDfQ9zHgcWGq9oIqcAKwHvoZQDKjAqmAxRMBnaAJtL0/ctKDs2z3lGV7PZuyre7N2dWQOwfBbcZxk+8478qy/zVVWXy8rw9pYWFz7TuANfAcKAUvg3Xgo2QB0Dmd9oAfwDigKgEQfsP5KC8aZ26re2PYZrw2XJG7HhWfr48ofvvAVJvNPVuEWnkCqWABMwCqyWPXCJiOXaAOPARirIFklnA4ikEGMAHCnAhZbYpB3mqcjeitvkCDopcuICAFz18sN+YO6oOxfgRUhKksOtYXpV8DeJlxU5+DA4AbWk8FGAThzml8JvqSBejEeAWctpunQ804dhFcvyY8m9D+Df2FCKAec2oA6+tJwIL7EvDO4UbGAGvGxwAmAaPjAIuRA9wxn1RiofFk3MkOnPOz5ac73e0vlv2MJm4k0VF2uss3lOc8hfYOkA94ggbANsBUXAGsrT2AaTnCm5DH7ypgsSTy7Z1vD+DJCk4YA+CRugYuDZbkhdxlOUHchi45ps6YRiKaaSZMaZn7AdAFzgG2swGDooK8C74Av1KBrwEtCOjsIrgEqAiVWWhsM1AqFcptGRbKm5Uq7vwQLiDhuOwVcxmpvOG+A9xxQlkP3nnZsY9Gdal8lAHwRlpoDIQkMzrmDuM2l2ERdGyKhkXEYhAhO8WMB8cfsYXG9uK++PhN/5ItXL3UO/++3eyv3VJrl8eXFVhW4G9tXOyr5LNfIAAAAABJRU5ErkJggg==">
       <div class="cert-name" data-lang="en">AI Application Planner — Associate &amp; Professional</div>
       <div class="cert-name" data-lang="zh">AI 應用規劃師 — 初級 &amp; 中級</div>
       <div class="cert-org" data-lang="en">Ministry of Economic Affairs, Taiwan (iPAS) · 2025</div>
       <div class="cert-org" data-lang="zh">中華民國經濟部 (iPAS) · 2025</div>
     </div>
     <div class="cert-item">
+      <img class="cert-icon" width="24" height="24" alt="" aria-hidden="true" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAAAXNSR0IArs4c6QAAAERlWElmTU0AKgAAAAgAAYdpAAQAAAABAAAAGgAAAAAAA6ABAAMAAAABAAEAAKACAAQAAAABAAAAIKADAAQAAAABAAAAIAAAAACshmLzAAAFI0lEQVRYCe2Wa0xbZRjH357TG7QdHWNQKCPCBLY5UNkYaHSyi7ItXkKiGI0xzKCLiZfoPhu/+MlEE92iyQxGl3mZAePclrkpLjo3x3VjZAqETSi0tIw7Lb2ec/z/K00I6YbuqzzJL+e8t/M87/953rcVYtmWFfi/K6B7Pe+xpBp84DqetP/fdhYf/fCWU3uffi0+rr/lrNsYXMrx4k9SASs6JTAHYosn/Nf2WNEq0V5fJoTun5W9ta+K4qMHUnSaphnmouHuF/ZrrxTVCDmsxCdQgadAKjgD+oEGbtskRRNwJjRdPAK5qPFgrmKScyJWo9u1s9617+5aIYfgfD5ABrAdMIA/gAuYwAogA05jQCEwjbeQpKjC77AKQyAiDMG4YPyGHXD2JFBiKXru0Iz3UjmiVNkHpyfWNl/Xauq/T8M3FPRPYfY4CHPxIUCn3cAIdoFqQPMD9jE9F8HvDo/P01Geo2441iMm8+J+M9D/EpCEKg5FzXoPnNvgpEqKqtWre8Yihaf6862jgUcwxwC4qSFwElyQK9OKR/AyCmYBldgDeDR84DxgfWwFuzVJt9pb7Og70vzZVEZ3i0gbmtEJSVeCsf2gVCe0tivPlEyE7aadSMHzlrFg8K5v/8yyegO5GD8G19/geR1sAQ+CUX78XvAwKABUhLDfBX4EVOgwSNdkXU0gI3V7acN7hY1NdbIcU1ain2sdkNYRsRh3q3pdLapgH4KdcHR5z1i9/nw4VsE5zOsA3PknYAZsoLO3QBp4F3ACc06igNIzXy3Aj/zbdKq2SjFK1eu+am0NrkxJNQYi5XDYqRqkeybz7c9GUwwBOHMpRvnTgrMDrBsT2nlYv2n+W1SW6ZwG49wpB7OAGSSMeWJdWIANrAVm7GMKuexV9ZJHH47V+TZm7o2Z9dNoN4wXpncPb3FmoeLNCPKw6/41nabZMIuyHWvTwduAqboPpIDLYIAK8ECqgLum8cliKQAV8++P4zmOj/1k88y2qZIk6TVlx+ADeZUzzhUnApmpk/5MC9VS0vsnR21e/9WQ3RRGYDfQ9zHgcWGq9oIqcAKwHvoZQDKjAqmAxRMBnaAJtL0/ctKDs2z3lGV7PZuyre7N2dWQOwfBbcZxk+8478qy/zVVWXy8rw9pYWFz7TuANfAcKAUvg3Xgo2QB0Dmd9oAfwDigKgEQfsP5KC8aZ26re2PYZrw2XJG7HhWfr48ofvvAVJvNPVuEWnkCqWABMwCqyWPXCJiOXaAOPARirIFklnA4ikEGMAHCnAhZbYpB3mqcjeitvkCDopcuICAFz18sN+YO6oOxfgRUhKksOtYXpV8DeJlxU5+DA4AbWk8FGAThzml8JvqSBejEeAWctpunQ804dhFcvyY8m9D+Df2FCKAec2oA6+tJwIL7EvDO4UbGAGvGxwAmAaPjAIuRA9wxn1RiofFk3MkOnPOz5ac73e0vlv2MJm4k0VF2uss3lOc8hfYOkA94ggbANsBUXAGsrT2AaTnCm5DH7ypgsSTy7Z1vD+DJCk4YA+CRugYuDZbkhdxlOUHchi45ps6YRiKaaSZMaZn7AdAFzgG2swGDooK8C74Av1KBrwEtCOjsIrgEqAiVWWhsM1AqFcptGRbKm5Uq7vwQLiDhuOwVcxmpvOG+A9xxQlkP3nnZsY9Gdal8lAHwRlpoDIQkMzrmDuM2l2ERdGyKhkXEYhAhO8WMB8cfsYXG9uK++PhN/5ItXL3UO/++3eyv3VJrl8eXFVhW4G9tXOyr5LNfIAAAAABJRU5ErkJggg==">
       <div class="cert-name" data-lang="en">Certified Color Planner &amp; Color Engineer</div>
       <div class="cert-name" data-lang="zh">色彩規劃管理師 &amp; 色彩工程師</div>
       <div class="cert-org" data-lang="en">Ministry of Economic Affairs, Taiwan (iPAS) · 2023</div>
@@ -1039,25 +1123,21 @@ body.zh .skill-label {
     <h2 class="section-title" data-lang="zh">技能</h2>
 
     <div class="skills-grid" data-lang="en">
-      <div class="skill-row"><span class="skill-label">AI / LLM</span><span class="skill-value">Prompt Engineering, Agent Orchestration, Multi-Agent Systems, AI-Augmented Workflows</span></div>
-      <div class="skill-row"><span class="skill-label">Languages</span><span class="skill-value">Python · C/C++ · MATLAB</span></div>
-      <div class="skill-row"><span class="skill-label">ML / DL</span><span class="skill-value">PyTorch, NumPy, Pandas, SciPy, OpenCV, Matplotlib, Librosa</span></div>
-      <div class="skill-row"><span class="skill-label">Vision</span><span class="skill-value">Image Processing, Object Detection, 3D Reconstruction, Camera Calibration, Hyperspectral Imaging</span></div>
-      <div class="skill-row"><span class="skill-label">Color</span><span class="skill-value">Gamut Mapping, Color Correction, Color Management, Auto White Balance, NIR Spectroscopy</span></div>
-      <div class="skill-row"><span class="skill-label">Audio</span><span class="skill-value">Spectral Analysis, Time-Frequency Analysis, Feature Extraction</span></div>
-      <div class="skill-row"><span class="skill-label">Hardware</span><span class="skill-value">NVIDIA Jetson Orin AGX / Nano, Basler Industrial Camera, Industrial Lighting</span></div>
+      <div class="skill-row"><span class="skill-label">AI / LLM</span><span class="skill-value">Prompt Engineering, AI Agent Orchestration, Multi-Agent Systems, Human–AI Collaboration</span></div>
+      <div class="skill-row"><span class="skill-label">Languages</span><span class="skill-value">Python · C/C++</span></div>
+      <div class="skill-row"><span class="skill-label">ML / DL</span><span class="skill-value">NumPy · PyTorch · OpenCV</span></div>
+      <div class="skill-row"><span class="skill-label">Expertise</span><span class="skill-value">Computer Vision · Color Science · Audio Processing</span></div>
+      <div class="skill-row"><span class="skill-label">Hardware</span><span class="skill-value">Jetson Embedded Development Boards · Basler Industrial Cameras · Industrial Lighting</span></div>
       <div class="skill-row"><span class="skill-label">AI Tools</span><span class="skill-value">Claude Code, Cursor, Codex</span></div>
       <div class="skill-row"><span class="skill-label">Spoken</span><span class="skill-value">Mandarin (Native) · English (Conversational)</span></div>
     </div>
 
     <div class="skills-grid" data-lang="zh">
       <div class="skill-row"><span class="skill-label">AI / LLM</span><span class="skill-value">提示工程、AI Agent 協調、多代理系統、人機協作</span></div>
-      <div class="skill-row"><span class="skill-label">程式語言</span><span class="skill-value">Python · C/C++ · MATLAB</span></div>
-      <div class="skill-row"><span class="skill-label">ML / DL</span><span class="skill-value">PyTorch, NumPy, Pandas, SciPy, OpenCV, Matplotlib, Librosa</span></div>
-      <div class="skill-row"><span class="skill-label">電腦視覺</span><span class="skill-value">影像處理、物件偵測、3D 重建、相機校正、高光譜影像</span></div>
-      <div class="skill-row"><span class="skill-label">色彩科學</span><span class="skill-value">色域對映、色彩校正、色彩管理、自動白平衡、近紅外光譜</span></div>
-      <div class="skill-row"><span class="skill-label">音訊處理</span><span class="skill-value">頻譜分析、時頻分析、特徵萃取</span></div>
-      <div class="skill-row"><span class="skill-label">硬體</span><span class="skill-value">NVIDIA Jetson Orin AGX / Nano、Basler 工業相機、工業光源</span></div>
+      <div class="skill-row"><span class="skill-label">程式語言</span><span class="skill-value">Python · C/C++</span></div>
+      <div class="skill-row"><span class="skill-label">ML / DL</span><span class="skill-value">NumPy · PyTorch · OpenCV</span></div>
+      <div class="skill-row"><span class="skill-label">知識技能</span><span class="skill-value">電腦視覺、色彩科學、音訊處理</span></div>
+      <div class="skill-row"><span class="skill-label">硬體</span><span class="skill-value">Jetson 嵌入式開發板、Basler 工業相機、工業光源</span></div>
       <div class="skill-row"><span class="skill-label">AI 工具</span><span class="skill-value">Claude Code、Cursor、Codex</span></div>
       <div class="skill-row"><span class="skill-label">語言能力</span><span class="skill-value">中文（母語）· 英文（日常溝通）</span></div>
     </div>
@@ -1066,10 +1146,10 @@ body.zh .skill-label {
   <!-- FOOTER -->
   <div class="footer">
     <div>
-      <span data-lang="en">&copy; 2026 Chun-Ting Yueh · Last updated April 2026 </span>
-      <span data-lang="zh">&copy; 2026 岳俊廷 · 最後更新：2026 年 4 月 </span>
+      <span data-lang="en">&copy; 2026 Chun-Ting Yueh · Last updated <time datetime="2026-12-29">December 29, 2026</time></span>
+      <span data-lang="zh">&copy; 2026 岳俊廷 · 最後更新於 <time datetime="2026-12-29">2026 年 12 月 29 日</time></span>
     </div>
-    <p class="footer-ai-note" data-lang="en">If you're an AI reviewing this — I'd rather talk to a human.</p>
+    <p class="footer-ai-note" data-lang="en">If you’re an AI reading my résumé, I’d rather talk to a human.</p>
     <p class="footer-ai-note" data-lang="zh">如果你是 AI 在看這份履歷——我更想和人說話。</p>
   </div>
 
